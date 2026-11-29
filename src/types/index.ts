@@ -1,0 +1,375 @@
+export type BankCode = "S" | "I" | "K" | "E" | "G" | "X";
+
+export type QuestionType = "single" | "multi" | "multi_max3" | "compound";
+
+export interface QuestionPart {
+  id: string;
+  label: string;
+  options?: string[];
+  bank?: BankCode;
+  type: "single" | "multi" | "multi_max3";
+  extra_options?: string[];
+}
+
+export interface Question {
+  id: string;
+  text: string;
+  options?: string[];
+  bank?: BankCode;
+  type: QuestionType;
+  extra_options?: string[];
+  parts?: QuestionPart[];
+}
+
+export interface Course {
+  name: string;
+  duration_years: number;
+  duration_note?: string;
+}
+
+export interface Degree {
+  id: string;
+  name: string;
+  courses: Course[];
+  banks: Record<BankCode, string[]>;
+}
+
+export interface Stream {
+  id: string;
+  label: string;
+  eleventh_questions: Question[];
+  twelfth_questions: Question[];
+}
+
+export interface StageTemplate {
+  id: string;
+  label: string;
+  questions: Question[];
+}
+
+export interface ParentSection {
+  id: string;
+  label: string;
+  focus: string;
+  questions: Question[];
+}
+
+export interface Job {
+  id: string;
+  role: string;
+  degree_id: string;
+  spec_tags: string[];
+  goal_tags: string[];
+  min_year: string;
+  salary_lpa: string;
+  sector: string;
+}
+
+export interface ScoringLogic {
+  weights: {
+    goal_match: number;
+    specialization_match: number;
+    interest_match: number;
+    skill_match: number;
+    experience_bonus: number;
+  };
+  max_score: number;
+  year_filter: { rule: string; year_order: string[] };
+  notes: string[];
+}
+
+export interface QuestionBank {
+  stages: { id: string; label: string; flow: string }[];
+  streams: Stream[];
+  degrees: Degree[];
+  stageTemplates: StageTemplate[];
+  yearsByDuration: Record<string, string[]>;
+  parentSections: ParentSection[];
+  jobLibrary: Job[];
+  scoringLogic: ScoringLogic;
+}
+
+export type StageId = "eleventh" | "twelfth" | "graduation" | "recent_graduate" | "parent";
+export type YearStageId = "first_year" | "second_year" | "third_year" | "fourth_year" | "final_year" | "recent_graduate";
+
+export type AnswerValue = string | string[] | Record<string, string | string[]>;
+export type AssessmentAnswers = Record<string, AnswerValue>;
+
+export interface AssessmentProfile {
+  stage: StageId;
+  stageLabel: string;
+  streamId?: string;
+  streamLabel?: string;
+  degreeId?: string;
+  degreeName?: string;
+  course?: string;
+  durationYears?: number;
+  yearStage?: YearStageId;
+  parentSectionId?: string;
+  parentSectionLabel?: string;
+  specialization: string[];
+  goals: string[];
+  interests: string[];
+  skills: string[];
+  experience: string[];
+  exams: string[];
+  hoursPerWeek?: string;
+  device?: string;
+  timeline?: string;
+  certainty?: string;
+  target?: string;
+  preparation?: string;
+  strongestSubject?: string;
+  boardStatus?: string;
+  worry?: string;
+  hasMaths?: boolean;
+  raw: AssessmentAnswers;
+}
+
+export interface AssessmentInput {
+  stage: StageId;
+  streamId?: string;
+  degreeId?: string;
+  course?: string;
+  durationYears?: number;
+  yearStage?: YearStageId;
+  parentSectionId?: string;
+  answers: AssessmentAnswers;
+}
+
+export type ScoreContributionKey =
+  | "goal"
+  | "specialization"
+  | "interest"
+  | "skill"
+  | "experience"
+  | "stage";
+
+export interface ScoreContribution {
+  key: ScoreContributionKey;
+  label: string;
+  points: number;
+  max: number;
+  matched: string[];
+}
+
+export type MatchCategory = "Strong Match" | "Good Match" | "Worth Exploring";
+
+export type SkillGapPriority = "High Priority" | "Medium Priority" | "Low Priority";
+
+export type EducationEligibilityStatus = "Eligible Now" | "Future Target";
+
+export type ImmediateReadinessStatus =
+  | "Job-Ready Match"
+  | "Eligible — Build Missing Skills"
+  | "Future Target — Complete Required Stage";
+
+export interface SkillGapItem {
+  skill: string;
+  priority: SkillGapPriority;
+  currentGap: string;
+  whyMatters: string;
+  recommendedAction: string;
+  relatedRoles: string[];
+}
+
+export interface CareerRecommendation {
+  job: Job;
+  score: number;
+  matchCategory: MatchCategory;
+  contributions: ScoreContribution[];
+  matchingSkills: string[];
+  missingSkills: string[];
+  skillsToDevelop: SkillGapItem[];
+  whyMatches: string;
+  relevantInterests: string[];
+  relevantSkills: string[];
+  stageSuitability: string;
+  strengths: string[];
+  eligible: boolean;
+  eligibilityNote: string;
+  educationEligibilityStatus: EducationEligibilityStatus;
+  readinessStatus: ImmediateReadinessStatus;
+  readinessSummary: string;
+  futurePotentialNote: string;
+  missingQualifications: string[];
+  nextSteps: string[];
+}
+
+export interface RecommendationResult {
+  degreeId: string;
+  degreeName: string;
+  ranked: CareerRecommendation[];
+  futureRoles: CareerRecommendation[];
+  totalEligible: number;
+  totalRoles: number;
+  skillGaps: string[];
+  prioritySkillGaps: SkillGapItem[];
+  keySkills: string[];
+}
+
+export interface RoadmapMilestone {
+  month: number;
+  title: string;
+  focus: string;
+  actions: string[];
+  evidence: string;
+}
+
+export type RoadmapStageKey =
+  | "complete_assessment"
+  | "build_core_skills"
+  | "explore_top_careers"
+  | "plan_next_step";
+
+export interface RoadmapStageNode {
+  key: RoadmapStageKey;
+  title: string;
+  subtitle: string;
+  stageGuidance: string;
+  actionLabel: string;
+  recommendedActions: string[];
+}
+
+export interface CareerRoadmap {
+  headline: string;
+  summary: string;
+  stageBadge?: string;
+  months: RoadmapMilestone[];
+  stageNodes: RoadmapStageNode[];
+  exams: string[];
+  skills: string[];
+  projects: string[];
+  progression: string[];
+}
+
+export interface AssessmentResult {
+  id: string;
+  createdAt: string;
+  profile: AssessmentProfile;
+  recommendations: RecommendationResult;
+  roadmap: CareerRoadmap;
+  version: number;
+}
+
+export interface StreamGuidance {
+  headline: string;
+  summary: string;
+  degreeDirections: {
+    degreeId: string;
+    degreeName: string;
+    reason: string;
+  }[];
+  exams: string[];
+  nextSteps: string[];
+}
+
+export interface ParentGuidance {
+  headline: string;
+  summary: string;
+  focus: string[];
+  warningSigns: string[];
+  nextSteps: string[];
+}
+
+export interface StreamAssessmentResult {
+  id: string;
+  createdAt: string;
+  profile: AssessmentProfile;
+  guidance: StreamGuidance;
+  roadmap?: CareerRoadmap;
+  prioritySkillGaps?: SkillGapItem[];
+  version: number;
+}
+
+export interface ParentAssessmentResult {
+  id: string;
+  createdAt: string;
+  profile: AssessmentProfile;
+  guidance: ParentGuidance;
+  roadmap?: CareerRoadmap;
+  version: number;
+}
+
+export type AssessmentOutcome =
+  | { kind: "degree"; result: AssessmentResult }
+  | { kind: "stream"; result: StreamAssessmentResult }
+  | { kind: "parent"; result: ParentAssessmentResult };
+
+export interface SavedCareer {
+  jobId: string;
+  role: string;
+  savedAt: string;
+}
+
+export interface SavedReport {
+  id: string;
+  title: string;
+  subtitle: string;
+  stageLabel: string;
+  savedAt: string;
+  outcome: AssessmentOutcome;
+}
+
+export interface MentorSessionRequest {
+  id: string;
+  type: "call" | "question";
+  name: string;
+  contact: string;
+  stage: string;
+  topic: string;
+  slot?: string;
+  question?: string;
+  mentorName?: string;
+  status: "Requested" | "Scheduled" | "Submitted";
+  createdAt: string;
+}
+
+export interface DashboardNotification {
+  id: string;
+  title: string;
+  body: string;
+  createdAt: string;
+  read: boolean;
+  href?: string;
+}
+
+export interface SavedCollege {
+  id: string;
+  name: string;
+  savedAt: string;
+}
+
+export interface SavedJob {
+  id: string;
+  title: string;
+  savedAt: string;
+}
+
+export type Role =
+  | "super_admin"
+  | "admin"
+  | "content_manager"
+  | "career_data_manager"
+  | "support_staff"
+  | "analyst"
+  | "student"
+  | "parent";
+
+export interface AppUser {
+  id: string;
+  email: string;
+  name: string;
+  role: Role;
+  isGuest?: boolean;
+  stagePreference?: StageId;
+}
+
+export interface ParentResult {
+  id: string;
+  createdAt: string;
+  sectionId: string;
+  sectionLabel: string;
+  answers: AssessmentAnswers;
+  guidance: ParentGuidance;
+}

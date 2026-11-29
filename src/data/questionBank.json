@@ -1,0 +1,5502 @@
+{
+  "stages": [
+    {
+      "id": "eleventh",
+      "label": "In 11th",
+      "flow": "stream"
+    },
+    {
+      "id": "twelfth",
+      "label": "In 12th",
+      "flow": "stream"
+    },
+    {
+      "id": "graduation",
+      "label": "In College (Graduation)",
+      "flow": "degree"
+    },
+    {
+      "id": "recent_graduate",
+      "label": "Recent Graduate",
+      "flow": "degree"
+    },
+    {
+      "id": "parent",
+      "label": "Parent",
+      "flow": "parent"
+    }
+  ],
+  "streams": [
+    {
+      "id": "science_pcm",
+      "label": "Science PCM",
+      "eleventh_questions": [
+        {
+          "id": "pcm11_q1",
+          "text": "Why did you choose PCM?",
+          "options": [
+            "I enjoy Maths and problem solving",
+            "Family or school suggestion",
+            "Want to be an engineer",
+            "Marks allowed it",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm11_q2",
+          "text": "What do you want after 12th?",
+          "options": [
+            "Engineering (JEE)",
+            "CS and coding",
+            "Architecture",
+            "Defence (NDA)",
+            "Maths or science honours",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm11_q3",
+          "text": "What do you enjoy most?",
+          "options": [
+            "Solving problems",
+            "Coding",
+            "Drawing and design",
+            "Physics concepts",
+            "Maths",
+            "Building things"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm11_q4",
+          "text": "Where are you in your preparation?",
+          "options": [
+            "Just started",
+            "Studying regularly but no coaching",
+            "Joined coaching",
+            "Self study with online resources",
+            "Not started yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm11_q5",
+          "text": "What is your strongest subject right now?",
+          "options": [
+            "Physics",
+            "Chemistry",
+            "Maths",
+            "Equal in all",
+            "Struggling in all"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm11_q6",
+          "text": "How many hours a week can you give to extra preparation, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "pcm11_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "pcm11_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ],
+      "twelfth_questions": [
+        {
+          "id": "pcm12_q1",
+          "text": "What is your target after 12th?",
+          "options": [
+            "JEE Main and Advanced",
+            "JEE Main only",
+            "NDA or Defence",
+            "Architecture (NATA)",
+            "CS or BCA",
+            "Maths or science honours",
+            "Not decided yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm12_q2",
+          "text": "Where are you in JEE or entrance preparation?",
+          "options": [
+            "Giving first attempt this year",
+            "Will drop and try again",
+            "Not preparing for JEE, going for other options",
+            "Not started yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm12_q3",
+          "text": "How are your boards going?",
+          "options": [
+            "Doing well",
+            "Average, need to improve",
+            "Struggling",
+            "Just started focusing"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm12_q4",
+          "text": "What is your biggest worry right now?",
+          "options": [
+            "JEE score",
+            "Board percentage",
+            "Choosing the right college",
+            "Time management",
+            "No clarity on goal",
+            "Financial pressure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm12_q5",
+          "text": "What is your strongest subject?",
+          "options": [
+            "Physics",
+            "Chemistry",
+            "Maths",
+            "Equal in all",
+            "Struggling in all"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcm12_q6",
+          "text": "How many hours a day are you studying, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "pcm12_q6_hours",
+              "label": "Hours per day",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "6 to 8",
+                "More than 8"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "pcm12_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science_pcb",
+      "label": "Science PCB",
+      "eleventh_questions": [
+        {
+          "id": "pcb11_q1",
+          "text": "Why did you choose PCB?",
+          "options": [
+            "I want to be a doctor",
+            "Interest in biology",
+            "Family suggestion",
+            "Marks allowed it",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb11_q2",
+          "text": "What do you want after 12th?",
+          "options": [
+            "Medicine (NEET)",
+            "Pharmacy",
+            "Nursing",
+            "Biotechnology",
+            "Agriculture",
+            "Paramedical",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb11_q3",
+          "text": "What do you enjoy most?",
+          "options": [
+            "Understanding how the body works",
+            "Lab work",
+            "Helping people",
+            "Research",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb11_q4",
+          "text": "Where are you in your preparation?",
+          "options": [
+            "Just started",
+            "Studying regularly but no coaching",
+            "Joined coaching",
+            "Self study with online resources",
+            "Not started yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb11_q5",
+          "text": "What is your strongest subject right now?",
+          "options": [
+            "Biology",
+            "Chemistry",
+            "Physics",
+            "Equal in all",
+            "Struggling in all"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb11_q6",
+          "text": "How many hours a week can you give to extra preparation, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "pcb11_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "pcb11_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ],
+      "twelfth_questions": [
+        {
+          "id": "pcb12_q1",
+          "text": "What is your target after 12th?",
+          "options": [
+            "NEET (MBBS or BDS)",
+            "NEET (Pharmacy or Nursing)",
+            "Biotechnology",
+            "Agriculture",
+            "Paramedical",
+            "Not decided yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb12_q2",
+          "text": "Where are you in NEET preparation?",
+          "options": [
+            "Giving first attempt this year",
+            "Will drop and try again",
+            "Not preparing for NEET, going for other options",
+            "Not started yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb12_q3",
+          "text": "How are your boards going?",
+          "options": [
+            "Doing well",
+            "Average, need to improve",
+            "Struggling",
+            "Just started focusing"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb12_q4",
+          "text": "What is your biggest worry right now?",
+          "options": [
+            "NEET score",
+            "Board percentage",
+            "Seat availability",
+            "College fees",
+            "No clarity on goal",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb12_q5",
+          "text": "What is your strongest subject?",
+          "options": [
+            "Biology",
+            "Chemistry",
+            "Physics",
+            "Equal in all",
+            "Struggling in all"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcb12_q6",
+          "text": "How many hours a day are you studying, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "pcb12_q6_hours",
+              "label": "Hours per day",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "6 to 8",
+                "More than 8"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "pcb12_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "science_pcmb",
+      "label": "Science PCMB",
+      "eleventh_questions": [
+        {
+          "id": "pcmb11_q1",
+          "text": "Why did you choose PCMB?",
+          "options": [
+            "Keeping both engineering and medical options open",
+            "Not decided yet",
+            "School suggested it",
+            "Interest in both",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb11_q2",
+          "text": "Which direction are you leaning toward?",
+          "options": [
+            "Engineering (JEE)",
+            "Medicine (NEET)",
+            "Both equally",
+            "Not decided yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb11_q3",
+          "text": "What do you enjoy most?",
+          "options": [
+            "Maths and problem solving",
+            "Biology and life sciences",
+            "Physics concepts",
+            "Chemistry",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb11_q4",
+          "text": "Where are you in your preparation?",
+          "options": [
+            "Just started",
+            "Studying regularly but no coaching",
+            "Joined coaching",
+            "Preparing for both JEE and NEET",
+            "Not started yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb11_q5",
+          "text": "What is your strongest subject right now?",
+          "options": [
+            "Physics",
+            "Chemistry",
+            "Maths",
+            "Biology",
+            "Equal in all",
+            "Struggling in all"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb11_q6",
+          "text": "How many hours a week can you give to extra preparation, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "pcmb11_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "pcmb11_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ],
+      "twelfth_questions": [
+        {
+          "id": "pcmb12_q1",
+          "text": "Have you decided between JEE and NEET?",
+          "options": [
+            "Yes, going for JEE",
+            "Yes, going for NEET",
+            "Still deciding",
+            "Not going for either, other plan"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb12_q2",
+          "text": "Where are you in your preparation?",
+          "options": [
+            "Preparing seriously for one exam",
+            "Preparing for both",
+            "Just started",
+            "Not started yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb12_q3",
+          "text": "How are your boards going?",
+          "options": [
+            "Doing well",
+            "Average, need to improve",
+            "Struggling",
+            "Just started focusing"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb12_q4",
+          "text": "What is your biggest worry right now?",
+          "options": [
+            "Deciding between JEE and NEET",
+            "Score in chosen exam",
+            "Board percentage",
+            "Time",
+            "Financial pressure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb12_q5",
+          "text": "What is your strongest subject?",
+          "options": [
+            "Physics",
+            "Chemistry",
+            "Maths",
+            "Biology",
+            "Equal in all",
+            "Struggling in all"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pcmb12_q6",
+          "text": "How many hours a day are you studying, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "pcmb12_q6_hours",
+              "label": "Hours per day",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "6 to 8",
+                "More than 8"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "pcmb12_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commerce",
+      "label": "Commerce",
+      "eleventh_questions": [
+        {
+          "id": "com11_q1",
+          "text": "Why did you choose Commerce?",
+          "options": [
+            "Interest in business and finance",
+            "Want to do CA",
+            "Family business",
+            "Marks decided it",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com11_q2",
+          "text": "What do you want after 12th?",
+          "options": [
+            "CA, CMA or CS",
+            "BBA or MBA path",
+            "B.Com",
+            "Banking and finance jobs",
+            "Government exams",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com11_q3",
+          "text": "What do you enjoy most?",
+          "options": [
+            "Numbers and accounts",
+            "Business and marketing",
+            "Economics",
+            "Stock markets",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com11_q4",
+          "text": "Do you have Maths in your Commerce stream?",
+          "options": [
+            "Yes, I have Maths",
+            "No, I do not have Maths",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com11_q5",
+          "text": "What is your strongest subject right now?",
+          "options": [
+            "Accountancy",
+            "Business Studies",
+            "Economics",
+            "Maths",
+            "Equal in all",
+            "Struggling in all"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com11_q6",
+          "text": "How many hours a week can you give to extra preparation, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "com11_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "com11_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ],
+      "twelfth_questions": [
+        {
+          "id": "com12_q1",
+          "text": "What is your target after 12th?",
+          "options": [
+            "CA Foundation",
+            "BBA or MBA path",
+            "B.Com",
+            "CUET for top colleges",
+            "Banking exams",
+            "Government exams",
+            "Not decided yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com12_q2",
+          "text": "Have you registered or started preparing for any entrance exam?",
+          "options": [
+            "Yes, CA Foundation",
+            "Yes, CUET",
+            "Yes, other exam",
+            "Not yet but planning",
+            "Not going for any exam"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com12_q3",
+          "text": "How are your boards going?",
+          "options": [
+            "Doing well",
+            "Average, need to improve",
+            "Struggling",
+            "Just started focusing"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com12_q4",
+          "text": "What is your biggest worry right now?",
+          "options": [
+            "Board percentage",
+            "Entrance exam",
+            "Choosing between CA and degree",
+            "College fees",
+            "No clarity",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com12_q5",
+          "text": "What is your strongest subject?",
+          "options": [
+            "Accountancy",
+            "Business Studies",
+            "Economics",
+            "Maths",
+            "Equal in all",
+            "Struggling in all"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "com12_q6",
+          "text": "How many hours a day are you studying, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "com12_q6_hours",
+              "label": "Hours per day",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "6 to 8",
+                "More than 8"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "com12_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arts_humanities",
+      "label": "Arts and Humanities",
+      "eleventh_questions": [
+        {
+          "id": "arts11_q1",
+          "text": "Why did you choose Arts?",
+          "options": [
+            "Interest in history, politics or society",
+            "Want to prepare for UPSC",
+            "Want to do law",
+            "Creative interest",
+            "Marks decided it",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts11_q2",
+          "text": "What do you want after 12th?",
+          "options": [
+            "Government jobs (UPSC, State PSC)",
+            "Law (CLAT)",
+            "Journalism or media",
+            "Psychology",
+            "Teaching",
+            "Design or fine arts",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts11_q3",
+          "text": "What do you enjoy most?",
+          "options": [
+            "Reading and writing",
+            "Current affairs and politics",
+            "Speaking and debate",
+            "Creative work",
+            "Helping people",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts11_q4",
+          "text": "Which subject do you enjoy most?",
+          "options": [
+            "History",
+            "Political Science",
+            "Psychology",
+            "Sociology",
+            "English",
+            "Economics",
+            "Fine Arts or Music",
+            "Geography"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts11_q5",
+          "text": "Where are you in your preparation?",
+          "options": [
+            "Just attending classes",
+            "Reading extra on my own",
+            "Preparing for a specific entrance exam",
+            "Not started yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts11_q6",
+          "text": "How many hours a week can you give to extra preparation, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "arts11_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "arts11_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ],
+      "twelfth_questions": [
+        {
+          "id": "arts12_q1",
+          "text": "What is your target after 12th?",
+          "options": [
+            "CUET for BA Honours",
+            "Law (CLAT or AILET)",
+            "Journalism or mass comm",
+            "Design (NID, NIFT)",
+            "Government exams later",
+            "Not decided yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts12_q2",
+          "text": "Have you started preparing for any entrance exam?",
+          "options": [
+            "Yes, CLAT",
+            "Yes, CUET",
+            "Yes, NID or NIFT",
+            "Not yet but planning",
+            "Not going for any entrance exam"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts12_q3",
+          "text": "How are your boards going?",
+          "options": [
+            "Doing well",
+            "Average, need to improve",
+            "Struggling",
+            "Just started focusing"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts12_q4",
+          "text": "What is your biggest worry right now?",
+          "options": [
+            "Board percentage",
+            "Entrance exam score",
+            "Choosing the right degree",
+            "College fees",
+            "People questioning Arts choice",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts12_q5",
+          "text": "What is your strongest subject?",
+          "options": [
+            "History",
+            "Political Science",
+            "Psychology",
+            "English",
+            "Economics",
+            "Fine Arts",
+            "Equal in all"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "arts12_q6",
+          "text": "How many hours a day are you studying, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "arts12_q6_hours",
+              "label": "Hours per day",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "6 to 8",
+                "More than 8"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "arts12_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vocational",
+      "label": "Vocational",
+      "eleventh_questions": [
+        {
+          "id": "voc11_q1",
+          "text": "What is your vocational subject?",
+          "options": [
+            "IT and Computer Science",
+            "Healthcare and Paramedical",
+            "Tourism and Hospitality",
+            "Agriculture",
+            "Retail and Business",
+            "Beauty and Wellness",
+            "Other"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc11_q2",
+          "text": "Why did you choose this vocational subject?",
+          "options": [
+            "Personal interest",
+            "School only offered this",
+            "Want a skill-based job quickly",
+            "Family suggestion",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc11_q3",
+          "text": "What do you want after 12th?",
+          "options": [
+            "Job directly after 12th",
+            "Diploma or ITI",
+            "Polytechnic",
+            "Regular degree (B.Sc, BCA, BBA)",
+            "Government exam",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc11_q4",
+          "text": "What do you enjoy most in your vocational subject?",
+          "options": [
+            "Practical and hands-on work",
+            "Theory and concepts",
+            "Using technology",
+            "Working with people",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc11_q5",
+          "text": "Where are you right now?",
+          "options": [
+            "Just learning basics",
+            "Doing well in practicals",
+            "Struggling with theory",
+            "Looking for internship or apprenticeship",
+            "Not started preparing for next step"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc11_q6",
+          "text": "How many hours a week can you give to extra preparation, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "voc11_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "voc11_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ],
+      "twelfth_questions": [
+        {
+          "id": "voc12_q1",
+          "text": "What is your plan after 12th?",
+          "options": [
+            "Job directly using my vocational skill",
+            "Diploma or ITI in related field",
+            "Polytechnic",
+            "Regular degree",
+            "Government exam",
+            "Not decided yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc12_q2",
+          "text": "Have you started any certification or apprenticeship in your vocational area?",
+          "options": [
+            "Yes, doing a certification",
+            "Yes, apprenticeship or internship",
+            "Not yet but planning",
+            "No, just attending classes"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc12_q3",
+          "text": "How are your boards going?",
+          "options": [
+            "Doing well",
+            "Average, need to improve",
+            "Struggling",
+            "Just started focusing"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc12_q4",
+          "text": "What is your biggest worry?",
+          "options": [
+            "Getting a job after 12th",
+            "College or course fees",
+            "Whether vocational will be respected",
+            "No guidance",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc12_q5",
+          "text": "What is your strongest area in your vocational subject?",
+          "options": [
+            "Practical and hands-on work",
+            "Theory",
+            "Using technology",
+            "Working with people",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "voc12_q6",
+          "text": "How many hours a day are you studying, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "voc12_q6_hours",
+              "label": "Hours per day",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "6 to 8",
+                "More than 8"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "voc12_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "degrees": [
+    {
+      "id": "engineering",
+      "name": "Engineering",
+      "courses": [
+        {
+          "name": "B.Tech / B.E.",
+          "duration_years": 4
+        }
+      ],
+      "banks": {
+        "S": [
+          "CSE or IT",
+          "AI/ML or Data Science",
+          "ECE",
+          "EEE",
+          "Mechanical",
+          "Civil",
+          "Chemical",
+          "Biotechnology",
+          "Other branch"
+        ],
+        "I": [
+          "Coding",
+          "Building machines or hardware",
+          "CAD and design",
+          "Data and AI",
+          "Research",
+          "Managing projects",
+          "Starting a company"
+        ],
+        "K": [
+          "Programming",
+          "CAD",
+          "Electronics and circuits",
+          "Excel and data",
+          "Communication",
+          "None yet"
+        ],
+        "E": [
+          "College project",
+          "Internship",
+          "Hackathon",
+          "GitHub or portfolio",
+          "Certifications",
+          "Research paper",
+          "None yet"
+        ],
+        "G": [
+          "Software or IT job",
+          "Core engineering job",
+          "M.Tech or MS abroad",
+          "MBA",
+          "GATE, PSU or government jobs",
+          "Startup",
+          "Not sure"
+        ],
+        "X": [
+          "GATE",
+          "GRE or IELTS",
+          "CAT",
+          "PSU exams",
+          "Campus placement prep",
+          "Coding practice (DSA)",
+          "Skill certifications"
+        ]
+      }
+    },
+    {
+      "id": "medicine_healthcare",
+      "name": "Medicine and Healthcare",
+      "courses": [
+        {
+          "name": "MBBS",
+          "duration_years": 5,
+          "duration_note": "5.5 years, includes internship"
+        },
+        {
+          "name": "BDS",
+          "duration_years": 5
+        },
+        {
+          "name": "BAMS / BHMS",
+          "duration_years": 5,
+          "duration_note": "5.5 years"
+        },
+        {
+          "name": "B.Pharm",
+          "duration_years": 4
+        },
+        {
+          "name": "BPT",
+          "duration_years": 4,
+          "duration_note": "4.5 years"
+        },
+        {
+          "name": "B.Sc Nursing",
+          "duration_years": 4
+        },
+        {
+          "name": "BMLT and allied health",
+          "duration_years": 3,
+          "duration_note": "3 to 4 years"
+        }
+      ],
+      "banks": {
+        "S": [
+          "General clinical",
+          "Surgery side",
+          "Diagnostics and lab",
+          "Pharmacy",
+          "Physiotherapy and rehab",
+          "Nursing and patient care",
+          "Public health",
+          "Not sure yet"
+        ],
+        "I": [
+          "Treating patients",
+          "Surgery",
+          "Research",
+          "Public health",
+          "Hospital management",
+          "Pharma industry",
+          "Rehab and physiotherapy",
+          "Lab and diagnostics"
+        ],
+        "K": [
+          "Patient communication",
+          "Clinical skills",
+          "Lab techniques",
+          "Research and writing",
+          "Basic biostatistics",
+          "Medical coding",
+          "None yet"
+        ],
+        "E": [
+          "Clinical postings",
+          "Internship",
+          "Research project",
+          "Health camps or volunteering",
+          "Certifications (such as BLS)",
+          "None yet"
+        ],
+        "G": [
+          "PG specialization",
+          "Own practice or clinic",
+          "Hospital job",
+          "Pharma or clinical research",
+          "MPH or healthcare management",
+          "Study or work abroad",
+          "Not sure"
+        ],
+        "X": [
+          "NEET-PG or NEXT",
+          "USMLE or PLAB",
+          "GPAT",
+          "GRE or IELTS",
+          "State health exams",
+          "Clinical research certificates"
+        ]
+      }
+    },
+    {
+      "id": "computer_applications",
+      "name": "Computer Applications",
+      "courses": [
+        {
+          "name": "BCA",
+          "duration_years": 3
+        },
+        {
+          "name": "B.Sc Computer Science or IT",
+          "duration_years": 3
+        },
+        {
+          "name": "BCA Honours",
+          "duration_years": 4
+        }
+      ],
+      "banks": {
+        "S": [
+          "Web development",
+          "App development",
+          "Data and AI",
+          "Cybersecurity",
+          "Cloud and DevOps",
+          "Gaming and animation",
+          "Testing and QA",
+          "Not sure"
+        ],
+        "I": [
+          "Building apps and websites",
+          "Data and AI",
+          "Security",
+          "UI and design",
+          "Games",
+          "IT support",
+          "Starting a tech company"
+        ],
+        "K": [
+          "C, Java or Python",
+          "HTML, CSS and JavaScript",
+          "SQL",
+          "Git",
+          "Problem solving",
+          "Communication",
+          "None yet"
+        ],
+        "E": [
+          "Personal or college projects",
+          "Internship",
+          "GitHub profile",
+          "Hackathon",
+          "Freelancing",
+          "Cloud or Google certifications",
+          "None yet"
+        ],
+        "G": [
+          "Software job",
+          "MCA",
+          "MBA",
+          "Startup or freelancing",
+          "Government IT jobs",
+          "MS abroad",
+          "Not sure"
+        ],
+        "X": [
+          "NIMCET",
+          "CUET-PG",
+          "GATE",
+          "Cloud certifications (AWS, Azure)",
+          "DSA practice",
+          "Interview practice"
+        ]
+      }
+    },
+    {
+      "id": "commerce_finance",
+      "name": "Commerce and Finance",
+      "courses": [
+        {
+          "name": "B.Com",
+          "duration_years": 3
+        },
+        {
+          "name": "B.Com Honours",
+          "duration_years": 3,
+          "duration_note": "3 to 4 years"
+        },
+        {
+          "name": "BAF / BFM",
+          "duration_years": 3
+        },
+        {
+          "name": "B.Com with CA, CMA or CS",
+          "duration_years": 3
+        }
+      ],
+      "banks": {
+        "S": [
+          "Accounting and taxation",
+          "Banking and finance",
+          "Investments and stock markets",
+          "Insurance",
+          "Auditing",
+          "Financial analytics",
+          "Not sure"
+        ],
+        "I": [
+          "Accounting",
+          "Stock markets",
+          "Banking",
+          "Taxation",
+          "Financial analysis",
+          "Insurance",
+          "Business and entrepreneurship"
+        ],
+        "K": [
+          "Tally",
+          "Excel",
+          "Accounting basics",
+          "GST and taxation",
+          "Financial modeling basics",
+          "Communication",
+          "None yet"
+        ],
+        "E": [
+          "Internship (CA firm, bank, company)",
+          "CA, CMA or CS foundation cleared",
+          "Part-time accounting work",
+          "Online certifications",
+          "Stock market practice",
+          "None yet"
+        ],
+        "G": [
+          "CA, CMA or CFA",
+          "Banking jobs",
+          "Finance or analyst job",
+          "MBA or M.Com",
+          "Government exams",
+          "Own practice or business",
+          "Study abroad",
+          "Not sure"
+        ],
+        "X": [
+          "CA",
+          "CMA",
+          "CFA",
+          "ACCA",
+          "CS",
+          "IBPS or SBI exams",
+          "CAT",
+          "NISM certifications"
+        ]
+      }
+    },
+    {
+      "id": "business_management",
+      "name": "Business and Management",
+      "courses": [
+        {
+          "name": "BBA",
+          "duration_years": 3
+        },
+        {
+          "name": "BMS / BBM",
+          "duration_years": 3
+        },
+        {
+          "name": "BBA Honours",
+          "duration_years": 4
+        },
+        {
+          "name": "Integrated MBA",
+          "duration_years": 5
+        }
+      ],
+      "banks": {
+        "S": [
+          "Marketing",
+          "Finance",
+          "HR",
+          "Operations",
+          "Entrepreneurship",
+          "Business analytics",
+          "International business",
+          "Not sure"
+        ],
+        "I": [
+          "Selling and persuading",
+          "Numbers",
+          "Managing people",
+          "Creating content",
+          "Organizing events",
+          "Solving problems",
+          "Starting a business"
+        ],
+        "K": [
+          "English speaking",
+          "Excel",
+          "Social media",
+          "Design basics",
+          "Sales",
+          "Leadership",
+          "None yet"
+        ],
+        "E": [
+          "Club or event work",
+          "Internship",
+          "Live project",
+          "Freelance work",
+          "Helping in a family business",
+          "Certifications",
+          "None yet"
+        ],
+        "G": [
+          "MBA",
+          "Corporate job",
+          "Own startup",
+          "Family business",
+          "Government or banking exams",
+          "Study abroad",
+          "Not sure"
+        ],
+        "X": [
+          "CAT",
+          "XAT",
+          "CMAT",
+          "MAT",
+          "IPMAT",
+          "GMAT",
+          "Digital marketing or analytics certifications"
+        ]
+      }
+    },
+    {
+      "id": "science",
+      "name": "Science",
+      "courses": [
+        {
+          "name": "B.Sc Physics, Chemistry, Maths, Statistics",
+          "duration_years": 3
+        },
+        {
+          "name": "B.Sc Botany, Zoology, Life Sciences",
+          "duration_years": 3
+        },
+        {
+          "name": "B.Sc Biotechnology, Microbiology",
+          "duration_years": 3
+        },
+        {
+          "name": "B.Sc Honours",
+          "duration_years": 3,
+          "duration_note": "3 to 4 years"
+        }
+      ],
+      "banks": {
+        "S": [
+          "Physics",
+          "Chemistry",
+          "Mathematics",
+          "Statistics",
+          "Botany, Zoology or Life Sciences",
+          "Biotechnology",
+          "Microbiology",
+          "Other"
+        ],
+        "I": [
+          "Lab work",
+          "Research",
+          "Data and statistics",
+          "Teaching",
+          "Applied science in industry",
+          "Medical or health science",
+          "Technology"
+        ],
+        "K": [
+          "Lab techniques",
+          "Data analysis (Excel, Python, R)",
+          "Research writing",
+          "Mathematics",
+          "Communication",
+          "None yet"
+        ],
+        "E": [
+          "Lab internship",
+          "Research project",
+          "Summer fellowship",
+          "Tutoring or teaching",
+          "Science competitions",
+          "Certifications",
+          "None yet"
+        ],
+        "G": [
+          "M.Sc",
+          "PhD or research",
+          "Industry job (pharma, chemical, analytics)",
+          "Teaching or lectureship",
+          "Government exams",
+          "Study abroad",
+          "Not sure"
+        ],
+        "X": [
+          "CUET-PG",
+          "IIT JAM",
+          "CSIR-NET",
+          "GATE",
+          "UGC NET or SET",
+          "GRE",
+          "Python or data certifications"
+        ]
+      }
+    },
+    {
+      "id": "arts_humanities",
+      "name": "Arts and Humanities",
+      "courses": [
+        {
+          "name": "BA",
+          "duration_years": 3
+        },
+        {
+          "name": "BA Honours",
+          "duration_years": 3,
+          "duration_note": "3 to 4 years"
+        },
+        {
+          "name": "BA Journalism and Mass Communication",
+          "duration_years": 3
+        },
+        {
+          "name": "BA Psychology",
+          "duration_years": 3
+        }
+      ],
+      "banks": {
+        "S": [
+          "History",
+          "Political Science",
+          "English",
+          "Economics",
+          "Sociology",
+          "Psychology",
+          "Journalism and Mass Communication",
+          "Geography or Public Administration",
+          "Languages"
+        ],
+        "I": [
+          "Current affairs and civil services",
+          "Writing",
+          "Speaking and debate",
+          "Teaching",
+          "Media and content",
+          "Social work",
+          "Psychology and counseling",
+          "Research"
+        ],
+        "K": [
+          "Writing",
+          "English speaking",
+          "Research",
+          "Content creation",
+          "Computer basics",
+          "A foreign language",
+          "None yet"
+        ],
+        "E": [
+          "College magazine or blog",
+          "Debate or MUN",
+          "Media or NGO internship",
+          "Volunteering",
+          "Certifications",
+          "None yet"
+        ],
+        "G": [
+          "Government jobs (UPSC, State PSC, SSC)",
+          "MA",
+          "Teaching (B.Ed, TET, NET)",
+          "Media and content",
+          "NGO or social sector",
+          "Corporate roles (HR, communications)",
+          "Study abroad",
+          "Not sure"
+        ],
+        "X": [
+          "UPSC",
+          "State PSC",
+          "SSC",
+          "UGC NET",
+          "CTET or state TET",
+          "CUET-PG",
+          "IELTS"
+        ]
+      }
+    },
+    {
+      "id": "law",
+      "name": "Law",
+      "courses": [
+        {
+          "name": "BA LLB",
+          "duration_years": 5
+        },
+        {
+          "name": "BBA LLB",
+          "duration_years": 5
+        },
+        {
+          "name": "B.Com LLB",
+          "duration_years": 5
+        },
+        {
+          "name": "LLB",
+          "duration_years": 3,
+          "duration_note": "after graduation"
+        }
+      ],
+      "banks": {
+        "S": [
+          "Corporate law",
+          "Criminal law",
+          "Civil law",
+          "Constitutional and public law",
+          "Intellectual property",
+          "Cyber law",
+          "Family law",
+          "International law",
+          "Not sure"
+        ],
+        "I": [
+          "Courtroom advocacy",
+          "Corporate and contracts",
+          "Research and writing",
+          "Judiciary",
+          "Policy",
+          "Negotiation and mediation",
+          "Human rights"
+        ],
+        "K": [
+          "Legal writing and drafting",
+          "Legal research",
+          "Public speaking and moots",
+          "Reading case law",
+          "English",
+          "None yet"
+        ],
+        "E": [
+          "Moot court",
+          "Internship with advocate or firm",
+          "Legal aid clinic",
+          "Research paper",
+          "Debate or MUN",
+          "None yet"
+        ],
+        "G": [
+          "Litigation",
+          "Corporate law firm",
+          "Judiciary",
+          "LLM",
+          "Government legal services",
+          "In-house or compliance",
+          "Civil services",
+          "Study abroad",
+          "Not sure"
+        ],
+        "X": [
+          "CLAT-PG",
+          "AIBE",
+          "Judicial services exams",
+          "UGC NET Law",
+          "State PSC",
+          "IELTS or LSAT"
+        ]
+      }
+    },
+    {
+      "id": "design_craft",
+      "name": "Design and Craft",
+      "courses": [
+        {
+          "name": "B.Des",
+          "duration_years": 4
+        },
+        {
+          "name": "BFA",
+          "duration_years": 3,
+          "duration_note": "3 to 4 years"
+        },
+        {
+          "name": "B.Arch",
+          "duration_years": 5
+        },
+        {
+          "name": "Fashion Design",
+          "duration_years": 4
+        },
+        {
+          "name": "Animation and Multimedia",
+          "duration_years": 3
+        },
+        {
+          "name": "Interior Design",
+          "duration_years": 4
+        }
+      ],
+      "banks": {
+        "S": [
+          "UX and UI",
+          "Graphic and visual",
+          "Product and industrial",
+          "Fashion and textile",
+          "Interior",
+          "Animation and VFX",
+          "Architecture",
+          "Photography and film"
+        ],
+        "I": [
+          "Digital design",
+          "Making things by hand",
+          "Fashion",
+          "Storytelling and animation",
+          "Spaces and architecture",
+          "Branding",
+          "User research"
+        ],
+        "K": [
+          "Figma",
+          "Adobe tools",
+          "Sketching",
+          "3D or CAD",
+          "Photography or video",
+          "Communication",
+          "None yet"
+        ],
+        "E": [
+          "Portfolio projects",
+          "Studio internship",
+          "Freelance work",
+          "Design competitions",
+          "Exhibitions",
+          "Certifications",
+          "None yet"
+        ],
+        "G": [
+          "Design job at a company or studio",
+          "Freelancing",
+          "M.Des or higher studies",
+          "Own brand or studio",
+          "Study abroad",
+          "Not sure"
+        ],
+        "X": [
+          "NID DAT",
+          "UCEED",
+          "CEED",
+          "NIFT",
+          "NATA or JEE B.Arch",
+          "Portfolio review preparation",
+          "Tool certifications"
+        ]
+      }
+    },
+    {
+      "id": "agriculture_environment",
+      "name": "Agriculture and Environment",
+      "courses": [
+        {
+          "name": "B.Sc Agriculture",
+          "duration_years": 4
+        },
+        {
+          "name": "B.Tech Agricultural Engineering",
+          "duration_years": 4
+        },
+        {
+          "name": "B.Sc Horticulture or Forestry",
+          "duration_years": 4
+        },
+        {
+          "name": "B.Sc Environmental Science",
+          "duration_years": 3
+        },
+        {
+          "name": "B.Tech Food Technology",
+          "duration_years": 4
+        },
+        {
+          "name": "BVSc and Animal Husbandry",
+          "duration_years": 5,
+          "duration_note": "5.5 years"
+        }
+      ],
+      "banks": {
+        "S": [
+          "Agronomy",
+          "Horticulture",
+          "Soil science",
+          "Plant protection",
+          "Forestry",
+          "Environmental science",
+          "Food technology",
+          "Agribusiness",
+          "Veterinary and animal science"
+        ],
+        "I": [
+          "Farming practice",
+          "Research",
+          "Agribusiness and startups",
+          "Environment and sustainability",
+          "Food processing",
+          "Forestry and wildlife",
+          "Government schemes"
+        ],
+        "K": [
+          "Field work",
+          "Lab techniques",
+          "Data analysis",
+          "GIS and remote sensing",
+          "Talking to farmers",
+          "Agribusiness basics",
+          "None yet"
+        ],
+        "E": [
+          "Farm or field training",
+          "Research project",
+          "NGO or government scheme work",
+          "Agri startup",
+          "Certifications",
+          "None yet"
+        ],
+        "G": [
+          "Government jobs (agri officer, forest service)",
+          "M.Sc or PhD",
+          "Agribusiness company job",
+          "Own farm or agri startup",
+          "Environmental consulting",
+          "Study abroad",
+          "Not sure"
+        ],
+        "X": [
+          "ICAR AIEEA-PG",
+          "ICAR JRF or NET",
+          "State agriculture services",
+          "Indian Forest Service",
+          "NABARD Grade A",
+          "GATE",
+          "GIS certifications"
+        ]
+      }
+    },
+    {
+      "id": "education",
+      "name": "Education",
+      "courses": [
+        {
+          "name": "B.Ed",
+          "duration_years": 2
+        },
+        {
+          "name": "D.El.Ed",
+          "duration_years": 2
+        },
+        {
+          "name": "Integrated B.A. B.Ed or B.Sc B.Ed",
+          "duration_years": 4
+        },
+        {
+          "name": "B.El.Ed",
+          "duration_years": 4
+        },
+        {
+          "name": "B.P.Ed",
+          "duration_years": 3
+        }
+      ],
+      "banks": {
+        "S": [
+          "Primary teaching",
+          "Secondary teaching",
+          "Subject teaching (Maths, Science, English, Social Studies)",
+          "Special education",
+          "Physical education",
+          "Early childhood",
+          "Educational technology"
+        ],
+        "I": [
+          "Classroom teaching",
+          "Curriculum and content creation",
+          "Counseling",
+          "EdTech",
+          "Special needs education",
+          "School leadership",
+          "Coaching and tutoring"
+        ],
+        "K": [
+          "Classroom communication",
+          "Lesson planning",
+          "Subject knowledge",
+          "Digital teaching tools",
+          "English",
+          "None yet"
+        ],
+        "E": [
+          "Practice teaching",
+          "Tutoring",
+          "School internship",
+          "Content creation",
+          "Volunteering",
+          "None yet"
+        ],
+        "G": [
+          "Government school teacher",
+          "Private school teacher",
+          "Lecturer (NET)",
+          "EdTech job",
+          "Coaching or own tuition",
+          "M.Ed",
+          "Study abroad",
+          "Not sure"
+        ],
+        "X": [
+          "CTET",
+          "State TET",
+          "UGC NET or SET",
+          "KVS or NVS",
+          "DSSSB",
+          "M.Ed entrance",
+          "Digital teaching certifications"
+        ]
+      }
+    },
+    {
+      "id": "other_professional",
+      "name": "Other Professional Programs",
+      "courses": [
+        {
+          "name": "Hotel Management",
+          "duration_years": 3,
+          "duration_note": "3 to 4 years"
+        },
+        {
+          "name": "Aviation and Airline courses",
+          "duration_years": 3
+        },
+        {
+          "name": "Tourism and Travel",
+          "duration_years": 3
+        },
+        {
+          "name": "Event Management",
+          "duration_years": 3
+        },
+        {
+          "name": "Bachelor of Social Work",
+          "duration_years": 3
+        },
+        {
+          "name": "Sports Management and Sports Science",
+          "duration_years": 3
+        },
+        {
+          "name": "Culinary Arts",
+          "duration_years": 3
+        }
+      ],
+      "banks": {
+        "S": [
+          "Hospitality",
+          "Aviation",
+          "Tourism and travel",
+          "Event management",
+          "Social work",
+          "Sports management",
+          "Culinary",
+          "Other"
+        ],
+        "I": [
+          "Customer service",
+          "Travel",
+          "Events",
+          "Cooking",
+          "Aviation",
+          "Helping communities",
+          "Sports",
+          "Managing operations"
+        ],
+        "K": [
+          "Communication",
+          "English or a foreign language",
+          "Customer handling",
+          "Presentation and grooming",
+          "Technical skill of the field",
+          "Computer basics",
+          "None yet"
+        ],
+        "E": [
+          "Industry internship (hotel, airline, event)",
+          "Industrial training",
+          "Part-time job",
+          "Volunteering",
+          "Certifications",
+          "None yet"
+        ],
+        "G": [
+          "Job in the industry",
+          "Work abroad (cruise, hotel chains, airlines)",
+          "Own business",
+          "Higher studies",
+          "Government jobs",
+          "Not sure"
+        ],
+        "X": [
+          "NCHMCT JEE",
+          "Airline entrance tests",
+          "IELTS",
+          "Foreign language certificates",
+          "Industry certifications"
+        ]
+      }
+    }
+  ],
+  "stageTemplates": [
+    {
+      "id": "first_year",
+      "label": "First Year",
+      "questions": [
+        {
+          "id": "fy_q1",
+          "text": "Which branch or specialization are you in, or interested in?",
+          "bank": "S",
+          "type": "single"
+        },
+        {
+          "id": "fy_q2",
+          "text": "Why did you choose this degree?",
+          "options": [
+            "Personal interest",
+            "Family decision",
+            "Good scope and jobs",
+            "Marks decided it",
+            "Did not get first choice",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "fy_q3",
+          "text": "What do you want after graduation?",
+          "bank": "G",
+          "type": "single"
+        },
+        {
+          "id": "fy_q4",
+          "text": "What do you enjoy most?",
+          "bank": "I",
+          "type": "multi_max3"
+        },
+        {
+          "id": "fy_q5",
+          "text": "What can you do right now?",
+          "bank": "K",
+          "type": "multi"
+        },
+        {
+          "id": "fy_q6",
+          "text": "How many hours a week can you give to extra learning, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "fy_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "fy_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second_year",
+      "label": "Second Year",
+      "questions": [
+        {
+          "id": "sy_q1",
+          "text": "Have you chosen a specialization?",
+          "bank": "S",
+          "type": "single",
+          "extra_options": [
+            "Not yet"
+          ]
+        },
+        {
+          "id": "sy_q2",
+          "text": "What have you done outside classes?",
+          "bank": "E",
+          "type": "multi"
+        },
+        {
+          "id": "sy_q3",
+          "text": "What is your plan after graduation?",
+          "bank": "G",
+          "type": "single"
+        },
+        {
+          "id": "sy_q4",
+          "text": "What is your strongest skill right now?",
+          "bank": "K",
+          "type": "single"
+        },
+        {
+          "id": "sy_q5",
+          "text": "What do you feel you lack most?",
+          "options": [
+            "Confidence and communication",
+            "Technical skills",
+            "Practical experience",
+            "Contacts and guidance",
+            "Clarity on my goal",
+            "Money and resources"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "sy_q6",
+          "text": "How many hours a week can you give, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "sy_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "sy_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "third_year",
+      "label": "Third Year",
+      "questions": [
+        {
+          "id": "ty_q1",
+          "text": "Which focus area or electives are you going for?",
+          "bank": "S",
+          "type": "single"
+        },
+        {
+          "id": "ty_q2",
+          "text": "What experience do you have so far?",
+          "bank": "E",
+          "type": "multi"
+        },
+        {
+          "id": "ty_q3",
+          "text": "What is your plan after graduation, and how sure are you?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "ty_q3_goal",
+              "label": "Plan after graduation",
+              "bank": "G",
+              "type": "single"
+            },
+            {
+              "id": "ty_q3_sure",
+              "label": "How sure are you about this goal",
+              "options": [
+                "Very sure",
+                "Somewhat sure",
+                "Not sure"
+              ],
+              "type": "single"
+            }
+          ]
+        },
+        {
+          "id": "ty_q4",
+          "text": "What is your strongest skill?",
+          "bank": "K",
+          "type": "single"
+        },
+        {
+          "id": "ty_q5",
+          "text": "Which exam, test, or certification are you preparing for or planning?",
+          "bank": "X",
+          "type": "multi",
+          "extra_options": [
+            "None yet"
+          ]
+        },
+        {
+          "id": "ty_q6",
+          "text": "How many hours a week can you give, and what device do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "ty_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "ty_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fourth_year",
+      "label": "Fourth Year",
+      "questions": [
+        {
+          "id": "fry_q1",
+          "text": "What is your main focus area now?",
+          "bank": "S",
+          "type": "single"
+        },
+        {
+          "id": "fry_q2",
+          "text": "What experience do you have?",
+          "bank": "E",
+          "type": "multi"
+        },
+        {
+          "id": "fry_q3",
+          "text": "What is your plan after graduation?",
+          "bank": "G",
+          "type": "single"
+        },
+        {
+          "id": "fry_q4",
+          "text": "What is your strongest selling point?",
+          "bank": "K",
+          "type": "single"
+        },
+        {
+          "id": "fry_q5",
+          "text": "Where are you in your preparation?",
+          "options": [
+            "Not started yet",
+            "Preparing for exams (from list X)",
+            "Registered with placement cell",
+            "Applying to jobs or colleges",
+            "Have an offer or admission",
+            "Business idea ready"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "fry_q6",
+          "text": "How many hours a week can you give, and when do you need to start earning or studying further?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "fry_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "fry_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "fry_q6_timeline",
+              "label": "Timeline",
+              "options": [
+                "Within 6 months",
+                "6 to 12 months",
+                "More than 1 year"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "final_year",
+      "label": "Final Year",
+      "questions": [
+        {
+          "id": "finy_q1",
+          "text": "What are you aiming for right after graduation?",
+          "bank": "G",
+          "type": "single"
+        },
+        {
+          "id": "finy_q2",
+          "text": "What is your specialization, and what experience do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "finy_q2_spec",
+              "label": "Specialization",
+              "bank": "S",
+              "type": "single"
+            },
+            {
+              "id": "finy_q2_exp",
+              "label": "Experience",
+              "bank": "E",
+              "type": "multi"
+            }
+          ]
+        },
+        {
+          "id": "finy_q3",
+          "text": "Where are you in the process?",
+          "options": [
+            "Not started yet",
+            "Preparing for exams (from list X)",
+            "Registered with placement cell",
+            "Applying to jobs or colleges",
+            "Have an offer or admission",
+            "Business idea ready"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "finy_q4",
+          "text": "What is your strongest selling point?",
+          "bank": "K",
+          "type": "single"
+        },
+        {
+          "id": "finy_q5",
+          "text": "What worries you most?",
+          "options": [
+            "Interviews",
+            "Resume and profile",
+            "Exam score",
+            "No experience",
+            "No contacts",
+            "Financial pressure",
+            "Family expectations"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "finy_q6",
+          "text": "How many hours a week can you give, and when do you need to start earning or begin further studies?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "finy_q6_hours",
+              "label": "Hours per week",
+              "options": [
+                "Less than 3",
+                "3 to 6",
+                "7 to 10",
+                "More than 10"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "finy_q6_device",
+              "label": "Device",
+              "options": [
+                "Laptop",
+                "Smartphone only",
+                "Both"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "finy_q6_timeline",
+              "label": "Timeline",
+              "options": [
+                "Within 6 months",
+                "6 to 12 months",
+                "More than 1 year"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "recent_graduate",
+      "label": "Recent Graduate",
+      "questions": [
+        {
+          "id": "rg_q1",
+          "text": "When did you graduate?",
+          "options": [
+            "Less than 3 months ago",
+            "3 to 12 months ago",
+            "More than 1 year ago"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "rg_q2",
+          "text": "What are you doing right now?",
+          "options": [
+            "Job hunting",
+            "Preparing for exams or entrance",
+            "Working already",
+            "Running a business",
+            "Doing higher studies",
+            "Doing nothing yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "rg_q3",
+          "text": "What do you want in the next 12 months?",
+          "bank": "G",
+          "type": "single"
+        },
+        {
+          "id": "rg_q4",
+          "text": "What is your specialization, and what experience do you have?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "rg_q4_spec",
+              "label": "Specialization",
+              "bank": "S",
+              "type": "single"
+            },
+            {
+              "id": "rg_q4_exp",
+              "label": "Experience",
+              "bank": "E",
+              "type": "multi"
+            }
+          ]
+        },
+        {
+          "id": "rg_q5",
+          "text": "What is your strongest selling point?",
+          "bank": "K",
+          "type": "single"
+        },
+        {
+          "id": "rg_q6",
+          "text": "What is stopping you right now?",
+          "options": [
+            "Few or no interview calls",
+            "Weak interviews",
+            "No experience",
+            "Low exam score",
+            "No clarity on goal",
+            "Family or money pressure",
+            "Skills do not match jobs"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "rg_q7",
+          "text": "How long can you search, and are you open to relocating?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "rg_q7_window",
+              "label": "How long can you search before you need income",
+              "options": [
+                "1 to 3 months",
+                "3 to 6 months",
+                "6 to 12 months",
+                "No limit"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "rg_q7_relocate",
+              "label": "Open to relocating",
+              "options": [
+                "Yes",
+                "No"
+              ],
+              "type": "single"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "yearsByDuration": {
+    "2": [
+      "first_year",
+      "final_year"
+    ],
+    "3": [
+      "first_year",
+      "second_year",
+      "final_year"
+    ],
+    "4": [
+      "first_year",
+      "second_year",
+      "third_year",
+      "final_year"
+    ],
+    "5": [
+      "first_year",
+      "second_year",
+      "third_year",
+      "fourth_year",
+      "final_year"
+    ]
+  },
+  "parentSections": [
+    {
+      "id": "after_10th",
+      "label": "After 10th",
+      "focus": "Help choose the right stream",
+      "questions": [
+        {
+          "id": "p10_q1",
+          "text": "What is your child interested in?",
+          "options": [
+            "Science and technology",
+            "Business and money",
+            "Reading, writing and current affairs",
+            "Creative work (art, design, music)",
+            "Helping people",
+            "Not sure yet",
+            "My child is also confused"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p10_q2",
+          "text": "What do you expect from your child's career?",
+          "options": [
+            "A stable government job",
+            "A high paying corporate job",
+            "Own business or family business",
+            "Study abroad",
+            "Doctor or engineer",
+            "Whatever makes them happy",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p10_q3",
+          "text": "What is your child's strongest subject in 10th?",
+          "options": [
+            "Maths",
+            "Science",
+            "Social studies",
+            "English",
+            "All equal",
+            "Struggling in most"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p10_q4",
+          "text": "What is your budget for higher education?",
+          "options": [
+            "Up to 2 lakhs per year",
+            "2 to 5 lakhs per year",
+            "5 to 10 lakhs per year",
+            "More than 10 lakhs",
+            "Not sure yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p10_q5",
+          "text": "Does your family have a business your child may join?",
+          "options": [
+            "Yes, we want them to join",
+            "Yes, but it is their choice",
+            "No family business"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p10_q6",
+          "text": "How involved are you in your child's studies and career decisions?",
+          "options": [
+            "Very involved, I guide everything",
+            "Involved but I give them freedom",
+            "They decide, I support",
+            "I am not sure how to help"
+          ],
+          "type": "single"
+        }
+      ]
+    },
+    {
+      "id": "in_11th",
+      "label": "In 11th",
+      "focus": "Support stream and entrance prep",
+      "questions": [
+        {
+          "id": "p11_q1",
+          "text": "Which stream is your child in?",
+          "options": [
+            "Science PCM",
+            "Science PCB",
+            "Science PCMB",
+            "Commerce",
+            "Arts and Humanities",
+            "Vocational",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p11_q2",
+          "text": "Is your child clear about what they want after 12th?",
+          "options": [
+            "Yes, very clear",
+            "Somewhat clear",
+            "Not clear at all",
+            "They say they know but I am not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p11_q3",
+          "text": "What is your expectation for your child after 12th?",
+          "options": [
+            "Engineering or medicine",
+            "CA or finance",
+            "Government job",
+            "Business or MBA",
+            "Study abroad",
+            "Their choice",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p11_q4",
+          "text": "Is your child attending coaching or extra classes?",
+          "options": [
+            "Yes, offline coaching",
+            "Yes, online coaching",
+            "Self study only",
+            "No extra preparation yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p11_q5",
+          "text": "What is your biggest concern as a parent right now?",
+          "options": [
+            "My child is not studying enough",
+            "Too much pressure on them",
+            "Wrong stream choice",
+            "Financial planning for college",
+            "No guidance available",
+            "Not sure how to help"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p11_q6",
+          "text": "What is your budget for college and coaching?",
+          "options": [
+            "Up to 2 lakhs per year",
+            "2 to 5 lakhs per year",
+            "5 to 10 lakhs per year",
+            "More than 10 lakhs",
+            "Not decided yet"
+          ],
+          "type": "single"
+        }
+      ]
+    },
+    {
+      "id": "in_12th",
+      "label": "In 12th",
+      "focus": "College options and entrance exams",
+      "questions": [
+        {
+          "id": "p12_q1",
+          "text": "Which stream is your child in?",
+          "options": [
+            "Science PCM",
+            "Science PCB",
+            "Science PCMB",
+            "Commerce",
+            "Arts and Humanities",
+            "Vocational"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p12_q2",
+          "text": "What entrance exam is your child preparing for?",
+          "options": [
+            "JEE",
+            "NEET",
+            "CLAT",
+            "CUET",
+            "CA Foundation",
+            "NDA",
+            "No entrance exam",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p12_q3",
+          "text": "What is your expectation after 12th?",
+          "options": [
+            "Top engineering or medical college",
+            "Good degree college",
+            "CA or professional course",
+            "Government job path",
+            "Study abroad",
+            "Their choice",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p12_q4",
+          "text": "What is your biggest concern right now?",
+          "options": [
+            "Board exam performance",
+            "Entrance exam score",
+            "College fees and admission",
+            "My child has no direction",
+            "Too much stress on my child",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p12_q5",
+          "text": "What is your budget for college?",
+          "options": [
+            "Up to 2 lakhs per year",
+            "2 to 5 lakhs per year",
+            "5 to 10 lakhs per year",
+            "More than 10 lakhs",
+            "Not decided yet"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "p12_q6",
+          "text": "Have you started researching colleges or courses?",
+          "options": [
+            "Yes, we have a list ready",
+            "Somewhat, still exploring",
+            "No, not started yet",
+            "Need help with this"
+          ],
+          "type": "single"
+        }
+      ]
+    },
+    {
+      "id": "in_graduation",
+      "label": "In Graduation",
+      "focus": "Support college life and career",
+      "questions": [
+        {
+          "id": "pg_q1",
+          "text": "What degree and year is your child in?",
+          "type": "compound",
+          "parts": [
+            {
+              "id": "pg_q1_degree",
+              "label": "Degree",
+              "options": [
+                "Engineering",
+                "Medicine",
+                "Commerce",
+                "BBA or Management",
+                "Arts",
+                "Law",
+                "Science",
+                "Design",
+                "Other"
+              ],
+              "type": "single"
+            },
+            {
+              "id": "pg_q1_year",
+              "label": "Current year",
+              "options": [
+                "First year",
+                "Middle year",
+                "Final year",
+                "Recent graduate"
+              ],
+              "type": "single"
+            }
+          ]
+        },
+        {
+          "id": "pg_q2",
+          "text": "What is your expectation for your child after graduation?",
+          "options": [
+            "Good corporate job",
+            "Government job",
+            "MBA or higher studies",
+            "Study abroad",
+            "Own business or startup",
+            "Join family business",
+            "Their choice",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pg_q3",
+          "text": "Is your child clear about their goal?",
+          "options": [
+            "Yes, very clear and working toward it",
+            "Somewhat clear",
+            "Not clear, just going with the flow",
+            "They seem lost and I am worried"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pg_q4",
+          "text": "What is your biggest concern right now?",
+          "options": [
+            "No internship or experience",
+            "Poor academic performance",
+            "No job offers",
+            "My child is demotivated",
+            "Financial pressure",
+            "No guidance",
+            "Not sure how to help"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pg_q5",
+          "text": "Are you open to your child studying further after graduation?",
+          "options": [
+            "Yes, fully supportive",
+            "Yes, if it leads to a good job",
+            "Only if they get a scholarship",
+            "No, need them to start earning",
+            "Not sure"
+          ],
+          "type": "single"
+        },
+        {
+          "id": "pg_q6",
+          "text": "What is your budget for further studies if needed?",
+          "options": [
+            "Up to 2 lakhs",
+            "2 to 5 lakhs",
+            "5 to 10 lakhs",
+            "More than 10 lakhs",
+            "Not applicable"
+          ],
+          "type": "single"
+        }
+      ]
+    }
+  ],
+  "jobLibrary": [
+    {
+      "id": "eng_01",
+      "role": "Software Developer / SDE",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "CSE",
+        "IT",
+        "AI/ML",
+        "Data Science"
+      ],
+      "goal_tags": [
+        "Software job",
+        "Startup"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–18",
+      "sector": "IT / Tech"
+    },
+    {
+      "id": "eng_02",
+      "role": "Data Analyst",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "CSE",
+        "IT",
+        "AI/ML",
+        "Data Science"
+      ],
+      "goal_tags": [
+        "Software job",
+        "Startup"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–12",
+      "sector": "IT / Analytics"
+    },
+    {
+      "id": "eng_03",
+      "role": "Data Scientist",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "AI/ML",
+        "Data Science",
+        "CSE"
+      ],
+      "goal_tags": [
+        "Software job",
+        "MS abroad"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "6–20",
+      "sector": "IT / AI"
+    },
+    {
+      "id": "eng_04",
+      "role": "Machine Learning Engineer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "AI/ML",
+        "Data Science",
+        "CSE"
+      ],
+      "goal_tags": [
+        "Software job",
+        "MS abroad"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "7–22",
+      "sector": "IT / AI"
+    },
+    {
+      "id": "eng_05",
+      "role": "Frontend / Backend Developer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "CSE",
+        "IT"
+      ],
+      "goal_tags": [
+        "Software job",
+        "Startup"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–14",
+      "sector": "IT / Tech"
+    },
+    {
+      "id": "eng_06",
+      "role": "DevOps / Cloud Engineer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "CSE",
+        "IT"
+      ],
+      "goal_tags": [
+        "Software job"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–18",
+      "sector": "IT / Cloud"
+    },
+    {
+      "id": "eng_07",
+      "role": "Cybersecurity Analyst",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "CSE",
+        "IT",
+        "ECE"
+      ],
+      "goal_tags": [
+        "Software job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–15",
+      "sector": "IT / Security"
+    },
+    {
+      "id": "eng_08",
+      "role": "Embedded Systems Engineer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "ECE",
+        "EEE"
+      ],
+      "goal_tags": [
+        "Core engineering job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Electronics"
+    },
+    {
+      "id": "eng_09",
+      "role": "VLSI Design Engineer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "ECE",
+        "EEE"
+      ],
+      "goal_tags": [
+        "Core engineering job",
+        "MS abroad"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–14",
+      "sector": "Electronics"
+    },
+    {
+      "id": "eng_10",
+      "role": "Electrical Design Engineer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "EEE"
+      ],
+      "goal_tags": [
+        "Core engineering job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Power / Energy"
+    },
+    {
+      "id": "eng_11",
+      "role": "Mechanical Design Engineer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "Mechanical"
+      ],
+      "goal_tags": [
+        "Core engineering job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "Manufacturing"
+    },
+    {
+      "id": "eng_12",
+      "role": "CAD / CAM Engineer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "Mechanical",
+        "Civil"
+      ],
+      "goal_tags": [
+        "Core engineering job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Manufacturing"
+    },
+    {
+      "id": "eng_13",
+      "role": "Civil / Structural Engineer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "Civil"
+      ],
+      "goal_tags": [
+        "Core engineering job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "Infrastructure"
+    },
+    {
+      "id": "eng_14",
+      "role": "Construction Project Manager",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "Civil"
+      ],
+      "goal_tags": [
+        "Core engineering job"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "4–14",
+      "sector": "Infrastructure"
+    },
+    {
+      "id": "eng_15",
+      "role": "Process / Chemical Engineer",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "Chemical",
+        "Biotechnology"
+      ],
+      "goal_tags": [
+        "Core engineering job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "Chemical / Pharma"
+    },
+    {
+      "id": "eng_16",
+      "role": "Biotech Research Associate",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "Biotechnology"
+      ],
+      "goal_tags": [
+        "Core engineering job",
+        "M.Tech"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Pharma / Research"
+    },
+    {
+      "id": "eng_17",
+      "role": "Product Manager",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "CSE",
+        "IT",
+        "Mechanical"
+      ],
+      "goal_tags": [
+        "MBA",
+        "Startup"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "6–20",
+      "sector": "Tech / Product"
+    },
+    {
+      "id": "eng_18",
+      "role": "IT Consultant",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "CSE",
+        "IT"
+      ],
+      "goal_tags": [
+        "Software job",
+        "MBA"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–18",
+      "sector": "Consulting"
+    },
+    {
+      "id": "eng_19",
+      "role": "PSU Engineer (BHEL, ONGC, NTPC etc.)",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "All branches"
+      ],
+      "goal_tags": [
+        "GATE",
+        "PSU or government job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "5–12",
+      "sector": "Government / PSU"
+    },
+    {
+      "id": "eng_20",
+      "role": "GATE / M.Tech / MS Researcher",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "All branches"
+      ],
+      "goal_tags": [
+        "M.Tech or MS abroad"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "Stipend",
+      "sector": "Research / Academia"
+    },
+    {
+      "id": "eng_21",
+      "role": "Startup Founder / Technical Co-founder",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "CSE",
+        "IT",
+        "Mechanical",
+        "ECE"
+      ],
+      "goal_tags": [
+        "Startup"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Variable",
+      "sector": "Startup"
+    },
+    {
+      "id": "eng_22",
+      "role": "Campus Placement – Any Core Role",
+      "degree_id": "engineering",
+      "spec_tags": [
+        "All branches"
+      ],
+      "goal_tags": [
+        "Core engineering job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Various"
+    },
+    {
+      "id": "med_01",
+      "role": "MBBS Doctor / Junior Resident",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "General clinical",
+        "Surgery"
+      ],
+      "goal_tags": [
+        "Own practice",
+        "PG specialization"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "6–15",
+      "sector": "Healthcare"
+    },
+    {
+      "id": "med_02",
+      "role": "Specialist Doctor (after PG)",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "All specializations"
+      ],
+      "goal_tags": [
+        "PG specialization"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "12–40",
+      "sector": "Healthcare"
+    },
+    {
+      "id": "med_03",
+      "role": "Dentist (BDS Graduate)",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "BDS"
+      ],
+      "goal_tags": [
+        "Own practice",
+        "PG"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–12",
+      "sector": "Dental / Healthcare"
+    },
+    {
+      "id": "med_04",
+      "role": "Pharmacist",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "B.Pharm",
+        "Clinical"
+      ],
+      "goal_tags": [
+        "Hospital job",
+        "Pharma industry"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Pharma"
+    },
+    {
+      "id": "med_05",
+      "role": "Clinical Research Associate",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "Pharma or clinical research"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Pharma / Research"
+    },
+    {
+      "id": "med_06",
+      "role": "Medical Coder / Biller",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "BMLT",
+        "Allied health"
+      ],
+      "goal_tags": [
+        "Hospital job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–6",
+      "sector": "Healthcare IT"
+    },
+    {
+      "id": "med_07",
+      "role": "Lab Technician / BMLT",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "Diagnostics",
+        "BMLT"
+      ],
+      "goal_tags": [
+        "Diagnostics lab job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–5",
+      "sector": "Diagnostics"
+    },
+    {
+      "id": "med_08",
+      "role": "Physiotherapist",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "BPT",
+        "Rehab"
+      ],
+      "goal_tags": [
+        "Hospital job",
+        "Own clinic"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Rehab / Healthcare"
+    },
+    {
+      "id": "med_09",
+      "role": "Nurse (Staff Nurse / ICU Nurse)",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "Nursing"
+      ],
+      "goal_tags": [
+        "Hospital job",
+        "Study abroad"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Healthcare"
+    },
+    {
+      "id": "med_10",
+      "role": "Public Health Officer",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "Public health",
+        "MPH"
+      ],
+      "goal_tags": [
+        "MPH or healthcare management"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "4–10",
+      "sector": "Government / NGO"
+    },
+    {
+      "id": "med_11",
+      "role": "Healthcare Administrator / Manager",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "Hospital management",
+        "MPH"
+      ],
+      "goal_tags": [
+        "Healthcare management",
+        "MBA"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–14",
+      "sector": "Healthcare Mgmt"
+    },
+    {
+      "id": "med_12",
+      "role": "Pharma Sales / Medical Rep",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "B.Pharm",
+        "Clinical"
+      ],
+      "goal_tags": [
+        "Pharma industry"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–6",
+      "sector": "Pharma Sales"
+    },
+    {
+      "id": "med_13",
+      "role": "AYUSH Practitioner (BAMS / BHMS)",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "BAMS",
+        "BHMS"
+      ],
+      "goal_tags": [
+        "Own practice",
+        "Government"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "AYUSH / Healthcare"
+    },
+    {
+      "id": "med_14",
+      "role": "USMLE / PLAB Aspirant (Study Abroad)",
+      "degree_id": "medicine_healthcare",
+      "spec_tags": [
+        "MBBS",
+        "BDS"
+      ],
+      "goal_tags": [
+        "Study or work abroad"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "15–50",
+      "sector": "International"
+    },
+    {
+      "id": "ca_01",
+      "role": "Software Developer",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "Web development",
+        "App development"
+      ],
+      "goal_tags": [
+        "Software job",
+        "Startup"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–14",
+      "sector": "IT / Tech"
+    },
+    {
+      "id": "ca_02",
+      "role": "Web Developer (Frontend / Backend / Full-stack)",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "Web development"
+      ],
+      "goal_tags": [
+        "Software job",
+        "Freelancing"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–12",
+      "sector": "IT / Web"
+    },
+    {
+      "id": "ca_03",
+      "role": "Mobile App Developer (Android / iOS)",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "App development"
+      ],
+      "goal_tags": [
+        "Software job",
+        "Startup"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–14",
+      "sector": "Mobile"
+    },
+    {
+      "id": "ca_04",
+      "role": "Data Analyst",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "Data and AI"
+      ],
+      "goal_tags": [
+        "Software job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Analytics"
+    },
+    {
+      "id": "ca_05",
+      "role": "Business Intelligence Analyst",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "Data and AI"
+      ],
+      "goal_tags": [
+        "Software job"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "4–12",
+      "sector": "Analytics / BI"
+    },
+    {
+      "id": "ca_06",
+      "role": "UI / UX Designer",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "Web development",
+        "App development"
+      ],
+      "goal_tags": [
+        "Software job",
+        "Freelancing"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Design / Tech"
+    },
+    {
+      "id": "ca_07",
+      "role": "QA / Test Engineer",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "Testing and QA"
+      ],
+      "goal_tags": [
+        "Software job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "IT / QA"
+    },
+    {
+      "id": "ca_08",
+      "role": "Cybersecurity Analyst",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "Cybersecurity"
+      ],
+      "goal_tags": [
+        "Software job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–14",
+      "sector": "IT / Security"
+    },
+    {
+      "id": "ca_09",
+      "role": "Cloud Support / DevOps Associate",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "Cloud and DevOps"
+      ],
+      "goal_tags": [
+        "Software job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–14",
+      "sector": "IT / Cloud"
+    },
+    {
+      "id": "ca_10",
+      "role": "IT Support / System Administrator",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "IT job",
+        "Government IT"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–6",
+      "sector": "IT Support"
+    },
+    {
+      "id": "ca_11",
+      "role": "Freelance Developer",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "Web development",
+        "App development"
+      ],
+      "goal_tags": [
+        "Freelancing"
+      ],
+      "min_year": "second_year",
+      "salary_lpa": "Variable",
+      "sector": "Freelance"
+    },
+    {
+      "id": "ca_12",
+      "role": "MCA / Higher Studies",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "MCA",
+        "MS abroad"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "Stipend",
+      "sector": "Academia"
+    },
+    {
+      "id": "ca_13",
+      "role": "Government IT Officer",
+      "degree_id": "computer_applications",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "Government IT jobs"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "5–10",
+      "sector": "Government"
+    },
+    {
+      "id": "com_01",
+      "role": "Chartered Accountant (CA)",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Accounting",
+        "Auditing"
+      ],
+      "goal_tags": [
+        "CA, CMA or CFA"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "7–25",
+      "sector": "Finance / Audit"
+    },
+    {
+      "id": "com_02",
+      "role": "Cost and Management Accountant (CMA)",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Accounting",
+        "Auditing"
+      ],
+      "goal_tags": [
+        "CA, CMA or CFA"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–15",
+      "sector": "Finance / Cost"
+    },
+    {
+      "id": "com_03",
+      "role": "Company Secretary (CS)",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Accounting",
+        "Corporate"
+      ],
+      "goal_tags": [
+        "CA, CMA or CFA"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "4–12",
+      "sector": "Corporate / Legal"
+    },
+    {
+      "id": "com_04",
+      "role": "Financial Analyst",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Investments",
+        "Banking",
+        "Financial analytics"
+      ],
+      "goal_tags": [
+        "Finance or analyst job",
+        "MBA"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–14",
+      "sector": "Finance"
+    },
+    {
+      "id": "com_05",
+      "role": "Investment Analyst / Equity Research",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Investments",
+        "Stock markets"
+      ],
+      "goal_tags": [
+        "Finance or analyst job",
+        "CFA"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–18",
+      "sector": "Finance / Research"
+    },
+    {
+      "id": "com_06",
+      "role": "CFA Charterholder",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Investments",
+        "Financial analytics"
+      ],
+      "goal_tags": [
+        "CA, CMA or CFA"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "8–30",
+      "sector": "Asset Mgmt / Finance"
+    },
+    {
+      "id": "com_07",
+      "role": "ACCA / International Accountant",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Accounting"
+      ],
+      "goal_tags": [
+        "CA, CMA or CFA",
+        "Study abroad"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "6–20",
+      "sector": "Finance / International"
+    },
+    {
+      "id": "com_08",
+      "role": "Bank PO / Clerk (IBPS / SBI)",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Banking",
+        "Accounting"
+      ],
+      "goal_tags": [
+        "Banking jobs"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–8",
+      "sector": "Banking / PSU"
+    },
+    {
+      "id": "com_09",
+      "role": "Insurance Analyst / Actuary",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Finance",
+        "Insurance"
+      ],
+      "goal_tags": [
+        "Finance or analyst job"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–15",
+      "sector": "Insurance"
+    },
+    {
+      "id": "com_10",
+      "role": "Tax Consultant / GST Practitioner",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Accounting",
+        "Taxation"
+      ],
+      "goal_tags": [
+        "Own practice",
+        "Finance job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Tax / Consulting"
+    },
+    {
+      "id": "com_11",
+      "role": "Accounts Executive / Tally Operator",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Accounting"
+      ],
+      "goal_tags": [
+        "Finance or analyst job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–5",
+      "sector": "Accounting"
+    },
+    {
+      "id": "com_12",
+      "role": "Stock Market / Trading Analyst",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Investments",
+        "Stock markets"
+      ],
+      "goal_tags": [
+        "Finance or analyst job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–12",
+      "sector": "Capital Markets"
+    },
+    {
+      "id": "com_13",
+      "role": "NISM Certified Financial Planner",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "Investments",
+        "Banking"
+      ],
+      "goal_tags": [
+        "Finance or analyst job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Wealth Mgmt"
+    },
+    {
+      "id": "com_14",
+      "role": "MBA Finance Graduate",
+      "degree_id": "commerce_finance",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "MBA or M.Com"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "6–20",
+      "sector": "Finance / Corporate"
+    },
+    {
+      "id": "biz_01",
+      "role": "Digital Marketing Executive",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Marketing"
+      ],
+      "goal_tags": [
+        "Corporate job",
+        "Startup"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–8",
+      "sector": "Marketing / Digital"
+    },
+    {
+      "id": "biz_02",
+      "role": "Brand Manager",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Marketing"
+      ],
+      "goal_tags": [
+        "MBA",
+        "Corporate job"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–18",
+      "sector": "Marketing / FMCG"
+    },
+    {
+      "id": "biz_03",
+      "role": "Sales Executive / Business Development",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Marketing",
+        "Entrepreneurship"
+      ],
+      "goal_tags": [
+        "Corporate job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–8",
+      "sector": "Sales / BD"
+    },
+    {
+      "id": "biz_04",
+      "role": "HR Executive / Recruiter",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "HR"
+      ],
+      "goal_tags": [
+        "Corporate job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–7",
+      "sector": "HR"
+    },
+    {
+      "id": "biz_05",
+      "role": "HR Business Partner",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "HR"
+      ],
+      "goal_tags": [
+        "MBA",
+        "Corporate job"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–15",
+      "sector": "HR"
+    },
+    {
+      "id": "biz_06",
+      "role": "Operations Analyst / Executive",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Operations"
+      ],
+      "goal_tags": [
+        "Corporate job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "Operations"
+    },
+    {
+      "id": "biz_07",
+      "role": "Supply Chain / Logistics Executive",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Operations"
+      ],
+      "goal_tags": [
+        "Corporate job",
+        "MBA"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "Supply Chain"
+    },
+    {
+      "id": "biz_08",
+      "role": "Business Analyst",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Business analytics",
+        "Operations"
+      ],
+      "goal_tags": [
+        "Corporate job",
+        "MBA"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "4–14",
+      "sector": "Consulting / Tech"
+    },
+    {
+      "id": "biz_09",
+      "role": "Financial Analyst (Commerce side)",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Finance"
+      ],
+      "goal_tags": [
+        "Corporate job",
+        "MBA"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Finance"
+    },
+    {
+      "id": "biz_10",
+      "role": "Entrepreneur / Startup Founder",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Entrepreneurship",
+        "Marketing"
+      ],
+      "goal_tags": [
+        "Own startup",
+        "Family business"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Variable",
+      "sector": "Startup"
+    },
+    {
+      "id": "biz_11",
+      "role": "Management Trainee (MT Programme)",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "Corporate job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Corporate"
+    },
+    {
+      "id": "biz_12",
+      "role": "MBA Graduate (IIM / Top B-school)",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "MBA"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "10–40",
+      "sector": "Corporate / Consulting"
+    },
+    {
+      "id": "biz_13",
+      "role": "Product Manager",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Marketing",
+        "Business analytics"
+      ],
+      "goal_tags": [
+        "MBA",
+        "Startup"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "6–22",
+      "sector": "Tech / Product"
+    },
+    {
+      "id": "biz_14",
+      "role": "Bank PO / Government Exam",
+      "degree_id": "business_management",
+      "spec_tags": [
+        "Finance",
+        "All"
+      ],
+      "goal_tags": [
+        "Government or banking exams"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–8",
+      "sector": "Banking / PSU"
+    },
+    {
+      "id": "sci_01",
+      "role": "Research Scientist / JRF",
+      "degree_id": "science",
+      "spec_tags": [
+        "Physics",
+        "Chemistry",
+        "Biotechnology",
+        "Microbiology"
+      ],
+      "goal_tags": [
+        "PhD or research"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "Stipend",
+      "sector": "Research / Academia"
+    },
+    {
+      "id": "sci_02",
+      "role": "Data Analyst (Science background)",
+      "degree_id": "science",
+      "spec_tags": [
+        "Statistics",
+        "Mathematics",
+        "Biotechnology"
+      ],
+      "goal_tags": [
+        "Industry job",
+        "M.Sc"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Analytics"
+    },
+    {
+      "id": "sci_03",
+      "role": "Statistician / Data Scientist",
+      "degree_id": "science",
+      "spec_tags": [
+        "Statistics",
+        "Mathematics"
+      ],
+      "goal_tags": [
+        "Industry job",
+        "M.Sc"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–14",
+      "sector": "Analytics / Finance"
+    },
+    {
+      "id": "sci_04",
+      "role": "Quality Control / QA Analyst (Pharma)",
+      "degree_id": "science",
+      "spec_tags": [
+        "Chemistry",
+        "Biochemistry",
+        "Microbiology"
+      ],
+      "goal_tags": [
+        "Pharma industry"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Pharma / Chemical"
+    },
+    {
+      "id": "sci_05",
+      "role": "Lab Technician / Research Assistant",
+      "degree_id": "science",
+      "spec_tags": [
+        "All sciences"
+      ],
+      "goal_tags": [
+        "Industry job",
+        "M.Sc"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–6",
+      "sector": "Lab / Research"
+    },
+    {
+      "id": "sci_06",
+      "role": "Environmental Analyst / Consultant",
+      "degree_id": "science",
+      "spec_tags": [
+        "Environmental science",
+        "Botany"
+      ],
+      "goal_tags": [
+        "Industry job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Environment"
+    },
+    {
+      "id": "sci_07",
+      "role": "Biotechnology / Biotech Associate",
+      "degree_id": "science",
+      "spec_tags": [
+        "Biotechnology",
+        "Microbiology"
+      ],
+      "goal_tags": [
+        "Industry job",
+        "M.Sc"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Biotech / Pharma"
+    },
+    {
+      "id": "sci_08",
+      "role": "Science Teacher / Lecturer",
+      "degree_id": "science",
+      "spec_tags": [
+        "All sciences"
+      ],
+      "goal_tags": [
+        "Teaching or lectureship"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Education"
+    },
+    {
+      "id": "sci_09",
+      "role": "CSIR NET / UGC NET Qualified",
+      "degree_id": "science",
+      "spec_tags": [
+        "All sciences"
+      ],
+      "goal_tags": [
+        "Teaching or lectureship",
+        "PhD"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Stipend",
+      "sector": "Research / Education"
+    },
+    {
+      "id": "sci_10",
+      "role": "M.Sc / PhD Abroad (GRE route)",
+      "degree_id": "science",
+      "spec_tags": [
+        "Physics",
+        "Chemistry",
+        "Maths"
+      ],
+      "goal_tags": [
+        "Study abroad"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Stipend",
+      "sector": "International Research"
+    },
+    {
+      "id": "sci_11",
+      "role": "Actuary / Risk Analyst (Statistics)",
+      "degree_id": "science",
+      "spec_tags": [
+        "Statistics",
+        "Mathematics"
+      ],
+      "goal_tags": [
+        "Industry job"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–18",
+      "sector": "Finance / Insurance"
+    },
+    {
+      "id": "sci_12",
+      "role": "Government Scientist (DRDO, BARC, ISRO)",
+      "degree_id": "science",
+      "spec_tags": [
+        "Physics",
+        "Chemistry",
+        "Maths"
+      ],
+      "goal_tags": [
+        "Government exams"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–12",
+      "sector": "Government / Defence"
+    },
+    {
+      "id": "arts_01",
+      "role": "IAS / IPS / IFS Officer (UPSC)",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "Political Science",
+        "History",
+        "Public Admin"
+      ],
+      "goal_tags": [
+        "Government jobs (UPSC)"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "10–20",
+      "sector": "Government / IAS"
+    },
+    {
+      "id": "arts_02",
+      "role": "State Civil Services Officer",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "Political Science",
+        "History"
+      ],
+      "goal_tags": [
+        "Government jobs (State PSC)"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "6–14",
+      "sector": "Government"
+    },
+    {
+      "id": "arts_03",
+      "role": "SSC CGL / CHSL Officer",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "All subjects"
+      ],
+      "goal_tags": [
+        "Government jobs (SSC)"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–8",
+      "sector": "Government"
+    },
+    {
+      "id": "arts_04",
+      "role": "Content Writer / Copywriter",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "English",
+        "Journalism"
+      ],
+      "goal_tags": [
+        "Media and content",
+        "Freelancing"
+      ],
+      "min_year": "second_year",
+      "salary_lpa": "2–8",
+      "sector": "Media / Content"
+    },
+    {
+      "id": "arts_05",
+      "role": "Journalist / News Reporter",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "Journalism",
+        "English",
+        "Political Sci"
+      ],
+      "goal_tags": [
+        "Media and content"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Media / Journalism"
+    },
+    {
+      "id": "arts_06",
+      "role": "Digital Content Creator / Social Media",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "Journalism",
+        "English"
+      ],
+      "goal_tags": [
+        "Media and content",
+        "Startup"
+      ],
+      "min_year": "second_year",
+      "salary_lpa": "2–10",
+      "sector": "Digital Media"
+    },
+    {
+      "id": "arts_07",
+      "role": "Psychologist / Counselor",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "Psychology"
+      ],
+      "goal_tags": [
+        "MA",
+        "Social sector"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "3–10",
+      "sector": "Healthcare / Counseling"
+    },
+    {
+      "id": "arts_08",
+      "role": "HR Executive (Arts background)",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "Psychology",
+        "Sociology",
+        "English"
+      ],
+      "goal_tags": [
+        "Corporate roles"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–6",
+      "sector": "HR / Corporate"
+    },
+    {
+      "id": "arts_09",
+      "role": "Teacher / Lecturer (NET / SET)",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "All subjects"
+      ],
+      "goal_tags": [
+        "Teaching (B.Ed, TET, NET)"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "3–8",
+      "sector": "Education"
+    },
+    {
+      "id": "arts_10",
+      "role": "Social Worker / NGO Professional",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "Sociology",
+        "Political Science"
+      ],
+      "goal_tags": [
+        "NGO or social sector"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–6",
+      "sector": "NGO / Social"
+    },
+    {
+      "id": "arts_11",
+      "role": "Public Relations Executive",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "English",
+        "Journalism",
+        "Mass Comm"
+      ],
+      "goal_tags": [
+        "Corporate roles",
+        "Media"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–8",
+      "sector": "PR / Communications"
+    },
+    {
+      "id": "arts_12",
+      "role": "UGC NET / MA Researcher",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "All subjects"
+      ],
+      "goal_tags": [
+        "MA",
+        "Teaching"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Stipend",
+      "sector": "Academia"
+    },
+    {
+      "id": "arts_13",
+      "role": "Foreign Language Specialist / Translator",
+      "degree_id": "arts_humanities",
+      "spec_tags": [
+        "Languages"
+      ],
+      "goal_tags": [
+        "Corporate roles",
+        "Study abroad"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Language / Translation"
+    },
+    {
+      "id": "law_01",
+      "role": "Litigation Lawyer / Advocate",
+      "degree_id": "law",
+      "spec_tags": [
+        "Criminal",
+        "Civil",
+        "Constitutional"
+      ],
+      "goal_tags": [
+        "Litigation"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–20",
+      "sector": "Legal / Courts"
+    },
+    {
+      "id": "law_02",
+      "role": "Corporate Lawyer / In-house Counsel",
+      "degree_id": "law",
+      "spec_tags": [
+        "Corporate",
+        "Contracts",
+        "IPR"
+      ],
+      "goal_tags": [
+        "Corporate law firm"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "6–25",
+      "sector": "Corporate Legal"
+    },
+    {
+      "id": "law_03",
+      "role": "Associate at Law Firm",
+      "degree_id": "law",
+      "spec_tags": [
+        "All specializations"
+      ],
+      "goal_tags": [
+        "Corporate law firm"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–15",
+      "sector": "Legal / Law Firm"
+    },
+    {
+      "id": "law_04",
+      "role": "Legal Advisor / Compliance Officer",
+      "degree_id": "law",
+      "spec_tags": [
+        "Corporate",
+        "Cyber law",
+        "Constitutional"
+      ],
+      "goal_tags": [
+        "In-house or compliance"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–18",
+      "sector": "Corporate Compliance"
+    },
+    {
+      "id": "law_05",
+      "role": "Judicial Services Officer / Judge",
+      "degree_id": "law",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "Judiciary"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "7–15",
+      "sector": "Judiciary / Government"
+    },
+    {
+      "id": "law_06",
+      "role": "Government Legal Services",
+      "degree_id": "law",
+      "spec_tags": [
+        "Constitutional",
+        "Public law"
+      ],
+      "goal_tags": [
+        "Government legal services"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "6–14",
+      "sector": "Government"
+    },
+    {
+      "id": "law_07",
+      "role": "Cyber Law Specialist",
+      "degree_id": "law",
+      "spec_tags": [
+        "Cyber law",
+        "Corporate"
+      ],
+      "goal_tags": [
+        "Corporate law firm",
+        "Startup"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–18",
+      "sector": "Tech / Legal"
+    },
+    {
+      "id": "law_08",
+      "role": "Intellectual Property (IPR) Lawyer",
+      "degree_id": "law",
+      "spec_tags": [
+        "IPR",
+        "Corporate"
+      ],
+      "goal_tags": [
+        "Corporate law firm"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–20",
+      "sector": "IPR / Corporate"
+    },
+    {
+      "id": "law_09",
+      "role": "Legal Researcher / Policy Analyst",
+      "degree_id": "law",
+      "spec_tags": [
+        "Constitutional",
+        "International law"
+      ],
+      "goal_tags": [
+        "LLM",
+        "Civil services"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "4–10",
+      "sector": "Research / Policy"
+    },
+    {
+      "id": "law_10",
+      "role": "Civil Services via Law (UPSC)",
+      "degree_id": "law",
+      "spec_tags": [
+        "Constitutional",
+        "Public law"
+      ],
+      "goal_tags": [
+        "Civil services"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Variable",
+      "sector": "Government / IAS"
+    },
+    {
+      "id": "law_11",
+      "role": "AIBE Enrolled Advocate",
+      "degree_id": "law",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "Litigation",
+        "Any law career"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–10",
+      "sector": "Legal"
+    },
+    {
+      "id": "des_01",
+      "role": "UI / UX Designer",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "UX and UI",
+        "Digital design"
+      ],
+      "goal_tags": [
+        "Design job",
+        "Freelancing"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–16",
+      "sector": "Tech / Design"
+    },
+    {
+      "id": "des_02",
+      "role": "Graphic Designer",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "Graphic and visual"
+      ],
+      "goal_tags": [
+        "Design job",
+        "Freelancing"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Design / Branding"
+    },
+    {
+      "id": "des_03",
+      "role": "Product / Industrial Designer",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "Product and industrial"
+      ],
+      "goal_tags": [
+        "Design job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–12",
+      "sector": "Manufacturing / Design"
+    },
+    {
+      "id": "des_04",
+      "role": "Fashion Designer",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "Fashion and textile"
+      ],
+      "goal_tags": [
+        "Design job",
+        "Own brand"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Fashion"
+    },
+    {
+      "id": "des_05",
+      "role": "Interior Designer",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "Interior"
+      ],
+      "goal_tags": [
+        "Design job",
+        "Own studio"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Architecture / Interior"
+    },
+    {
+      "id": "des_06",
+      "role": "Architect",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "Architecture"
+      ],
+      "goal_tags": [
+        "Design job",
+        "Own studio"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–14",
+      "sector": "Architecture"
+    },
+    {
+      "id": "des_07",
+      "role": "3D Animator / VFX Artist",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "Animation and VFX"
+      ],
+      "goal_tags": [
+        "Design job",
+        "Freelancing"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Media / Animation"
+    },
+    {
+      "id": "des_08",
+      "role": "Brand Identity Designer",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "Graphic and visual",
+        "UX and UI"
+      ],
+      "goal_tags": [
+        "Design job",
+        "Freelancing"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–14",
+      "sector": "Branding"
+    },
+    {
+      "id": "des_09",
+      "role": "Motion Graphics Artist",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "Animation and VFX",
+        "Digital design"
+      ],
+      "goal_tags": [
+        "Design job",
+        "Freelancing"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Media / Motion"
+    },
+    {
+      "id": "des_10",
+      "role": "Photographer / Filmmaker",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "Photography and film"
+      ],
+      "goal_tags": [
+        "Freelancing",
+        "Own studio"
+      ],
+      "min_year": "second_year",
+      "salary_lpa": "2–10",
+      "sector": "Media / Photography"
+    },
+    {
+      "id": "des_11",
+      "role": "M.Des / NID / Design Research",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "M.Des or higher studies"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Stipend",
+      "sector": "Design Research"
+    },
+    {
+      "id": "des_12",
+      "role": "Freelance Designer",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "Freelancing"
+      ],
+      "min_year": "second_year",
+      "salary_lpa": "Variable",
+      "sector": "Freelance"
+    },
+    {
+      "id": "des_13",
+      "role": "Design Educator",
+      "degree_id": "design_craft",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "M.Des",
+        "Own studio"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "3–8",
+      "sector": "Education / Design"
+    },
+    {
+      "id": "agr_01",
+      "role": "Agriculture Officer (State Govt.)",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Agronomy",
+        "Horticulture",
+        "All agri"
+      ],
+      "goal_tags": [
+        "Government jobs"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–10",
+      "sector": "Government / Agriculture"
+    },
+    {
+      "id": "agr_02",
+      "role": "Indian Forest Service (IFS)",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Forestry",
+        "Environmental science"
+      ],
+      "goal_tags": [
+        "Government jobs (Forest Svc)"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "8–15",
+      "sector": "Government / Forest"
+    },
+    {
+      "id": "agr_03",
+      "role": "NABARD Grade A Officer",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Agribusiness",
+        "Agriculture"
+      ],
+      "goal_tags": [
+        "Government jobs"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "6–12",
+      "sector": "Banking / Agriculture"
+    },
+    {
+      "id": "agr_04",
+      "role": "Agri Business Manager",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Agribusiness"
+      ],
+      "goal_tags": [
+        "Agribusiness company job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–12",
+      "sector": "Agribusiness"
+    },
+    {
+      "id": "agr_05",
+      "role": "Farm Manager / Agri Entrepreneur",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Agronomy",
+        "Horticulture"
+      ],
+      "goal_tags": [
+        "Own farm or agri startup"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Variable",
+      "sector": "Startup / Farming"
+    },
+    {
+      "id": "agr_06",
+      "role": "Food Technologist",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Food technology"
+      ],
+      "goal_tags": [
+        "Food processing job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "Food Processing"
+    },
+    {
+      "id": "agr_07",
+      "role": "Environmental Consultant",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Environmental science"
+      ],
+      "goal_tags": [
+        "Environmental consulting"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "4–10",
+      "sector": "Environment"
+    },
+    {
+      "id": "agr_08",
+      "role": "Soil / Crop Scientist (Research)",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Agronomy",
+        "Soil science"
+      ],
+      "goal_tags": [
+        "M.Sc or PhD",
+        "Research"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Stipend",
+      "sector": "Research / Agriculture"
+    },
+    {
+      "id": "agr_09",
+      "role": "Veterinary Doctor / Officer",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Veterinary and animal science"
+      ],
+      "goal_tags": [
+        "Government jobs",
+        "Own clinic"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–12",
+      "sector": "Veterinary"
+    },
+    {
+      "id": "agr_10",
+      "role": "ICAR / JRF Researcher",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "All agri and environment"
+      ],
+      "goal_tags": [
+        "M.Sc or PhD"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Stipend",
+      "sector": "Research / ICAR"
+    },
+    {
+      "id": "agr_11",
+      "role": "Plant Protection / Pest Management",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Plant protection"
+      ],
+      "goal_tags": [
+        "Government jobs",
+        "Industry"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Agri / Government"
+    },
+    {
+      "id": "agr_12",
+      "role": "GIS / Remote Sensing Analyst",
+      "degree_id": "agriculture_environment",
+      "spec_tags": [
+        "Environmental science",
+        "Forestry"
+      ],
+      "goal_tags": [
+        "Industry job",
+        "Government"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "GIS / Environment"
+    },
+    {
+      "id": "edu_01",
+      "role": "Primary School Teacher (Govt.)",
+      "degree_id": "education",
+      "spec_tags": [
+        "Primary teaching"
+      ],
+      "goal_tags": [
+        "Government school teacher"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–7",
+      "sector": "Government / Education"
+    },
+    {
+      "id": "edu_02",
+      "role": "Secondary School Teacher (Govt.)",
+      "degree_id": "education",
+      "spec_tags": [
+        "Secondary teaching",
+        "Subject teaching"
+      ],
+      "goal_tags": [
+        "Government school teacher"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Government / Education"
+    },
+    {
+      "id": "edu_03",
+      "role": "Private School Teacher",
+      "degree_id": "education",
+      "spec_tags": [
+        "All teaching areas"
+      ],
+      "goal_tags": [
+        "Private school teacher"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–7",
+      "sector": "Private Education"
+    },
+    {
+      "id": "edu_04",
+      "role": "College Lecturer (NET / SET qualified)",
+      "degree_id": "education",
+      "spec_tags": [
+        "All subjects"
+      ],
+      "goal_tags": [
+        "Lecturer",
+        "NET"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "4–10",
+      "sector": "Higher Education"
+    },
+    {
+      "id": "edu_05",
+      "role": "Special Educator",
+      "degree_id": "education",
+      "spec_tags": [
+        "Special education"
+      ],
+      "goal_tags": [
+        "Govt or private school"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Special Education"
+    },
+    {
+      "id": "edu_06",
+      "role": "Physical Education Teacher",
+      "degree_id": "education",
+      "spec_tags": [
+        "Physical education"
+      ],
+      "goal_tags": [
+        "Govt or private school"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–7",
+      "sector": "Sports / PE"
+    },
+    {
+      "id": "edu_07",
+      "role": "Curriculum Designer / Content Creator",
+      "degree_id": "education",
+      "spec_tags": [
+        "All teaching areas"
+      ],
+      "goal_tags": [
+        "EdTech job"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "4–10",
+      "sector": "EdTech"
+    },
+    {
+      "id": "edu_08",
+      "role": "EdTech Executive / Online Tutor",
+      "degree_id": "education",
+      "spec_tags": [
+        "All teaching areas"
+      ],
+      "goal_tags": [
+        "EdTech job"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "EdTech"
+    },
+    {
+      "id": "edu_09",
+      "role": "School Counselor",
+      "degree_id": "education",
+      "spec_tags": [
+        "Early childhood",
+        "Special education"
+      ],
+      "goal_tags": [
+        "Private school",
+        "NGO"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "3–8",
+      "sector": "Counseling"
+    },
+    {
+      "id": "edu_10",
+      "role": "KVS / NVS / DSSSB Teacher",
+      "degree_id": "education",
+      "spec_tags": [
+        "All subjects"
+      ],
+      "goal_tags": [
+        "Government school teacher"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–9",
+      "sector": "Government / KVS NVS"
+    },
+    {
+      "id": "edu_11",
+      "role": "Coaching Institute Educator",
+      "degree_id": "education",
+      "spec_tags": [
+        "All subjects"
+      ],
+      "goal_tags": [
+        "Coaching or own tuition"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–8",
+      "sector": "Coaching / Private"
+    },
+    {
+      "id": "edu_12",
+      "role": "M.Ed Researcher / School Principal",
+      "degree_id": "education",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "M.Ed",
+        "School leadership"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–14",
+      "sector": "Education Leadership"
+    },
+    {
+      "id": "oth_01",
+      "role": "Hotel / Resort Manager",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Hospitality"
+      ],
+      "goal_tags": [
+        "Job in the industry"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–10",
+      "sector": "Hospitality"
+    },
+    {
+      "id": "oth_02",
+      "role": "Front Office / Guest Relations Executive",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Hospitality",
+        "Customer service"
+      ],
+      "goal_tags": [
+        "Job in the industry"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–6",
+      "sector": "Hospitality"
+    },
+    {
+      "id": "oth_03",
+      "role": "Cabin Crew / Flight Attendant",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Aviation"
+      ],
+      "goal_tags": [
+        "Job in the industry"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Aviation"
+    },
+    {
+      "id": "oth_04",
+      "role": "Airport Operations Executive",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Aviation",
+        "Tourism and travel"
+      ],
+      "goal_tags": [
+        "Job in the industry"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–8",
+      "sector": "Aviation"
+    },
+    {
+      "id": "oth_05",
+      "role": "Travel Consultant / Tour Operator",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Tourism and travel"
+      ],
+      "goal_tags": [
+        "Job in the industry",
+        "Own business"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–7",
+      "sector": "Travel"
+    },
+    {
+      "id": "oth_06",
+      "role": "Event Manager / Coordinator",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Event management"
+      ],
+      "goal_tags": [
+        "Job in the industry",
+        "Own business"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–8",
+      "sector": "Events"
+    },
+    {
+      "id": "oth_07",
+      "role": "Social Worker / NGO Professional",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Social work"
+      ],
+      "goal_tags": [
+        "Government jobs",
+        "NGO"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–6",
+      "sector": "Social Sector"
+    },
+    {
+      "id": "oth_08",
+      "role": "Sports Coach / Trainer",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Sports management"
+      ],
+      "goal_tags": [
+        "Job in the industry"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "2–7",
+      "sector": "Sports"
+    },
+    {
+      "id": "oth_09",
+      "role": "Chef / Culinary Professional",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Culinary arts",
+        "Hospitality"
+      ],
+      "goal_tags": [
+        "Job in the industry",
+        "Own business"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "3–9",
+      "sector": "F&B / Hospitality"
+    },
+    {
+      "id": "oth_10",
+      "role": "Cruise Ship Professional",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Hospitality",
+        "Aviation"
+      ],
+      "goal_tags": [
+        "Work abroad"
+      ],
+      "min_year": "final_year",
+      "salary_lpa": "4–12",
+      "sector": "International / Cruise"
+    },
+    {
+      "id": "oth_11",
+      "role": "Hotel Chain (International)",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "Hospitality"
+      ],
+      "goal_tags": [
+        "Work abroad"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "5–15",
+      "sector": "International Hospitality"
+    },
+    {
+      "id": "oth_12",
+      "role": "Higher Studies (MBA / Specialized PG)",
+      "degree_id": "other_professional",
+      "spec_tags": [
+        "All"
+      ],
+      "goal_tags": [
+        "Higher studies"
+      ],
+      "min_year": "recent_graduate",
+      "salary_lpa": "Variable",
+      "sector": "Higher Education"
+    }
+  ],
+  "scoringLogic": {
+    "weights": {
+      "goal_match": 40,
+      "specialization_match": 30,
+      "interest_match": 10,
+      "skill_match": 5,
+      "experience_bonus": 5
+    },
+    "max_score": 100,
+    "year_filter": {
+      "rule": "Hide roles where min_year is beyond the student's current academic stage.",
+      "year_order": [
+        "second_year",
+        "third_year",
+        "fourth_year",
+        "final_year",
+        "recent_graduate"
+      ]
+    },
+    "notes": [
+      "Weights are preserved exactly as specified in the source prompt.",
+      "The Job Library document describes goal and specialization as High, interests and skills as Medium, and experience as Low. It does not restate numeric weights; the numeric weights are the ones supplied in the build brief and are preserved here unchanged.",
+      "A role's min_year of 'second_year' is available from second year onward; 'final_year' from final year onward; 'recent_graduate' only after graduation.",
+      "Roles beyond the current stage are hidden from the ranked list and may be shown separately as future roles."
+    ]
+  }
+}

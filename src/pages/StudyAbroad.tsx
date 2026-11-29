@@ -1,0 +1,1510 @@
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  BookOpen,
+  Building2,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Globe,
+  Globe2,
+  GraduationCap,
+  Landmark,
+  MapPin,
+  Search,
+  ShieldCheck,
+  SlidersHorizontal,
+  Sparkles,
+  Trophy,
+  Users,
+  WalletCards,
+  X,
+} from "lucide-react";
+import { Badge } from "../components/ui";
+import {
+  annualCostINR,
+  BUDGET_RANGES,
+  COUNTRIES,
+  FIELD_MATRIX,
+  FX,
+  UNIVERSITIES,
+  type StudyCountry,
+  type University,
+} from "../data/studyAbroad.js";
+import { modalBackdropVariants, modalPanelVariants } from "../lib/motion";
+import {
+  InteractiveButtonCard,
+  InteractiveCard,
+  InteractiveLinkCard,
+} from "../components/InteractiveCard";
+import { safeExternalUrl } from "../lib/text";
+
+type View = "landing" | "universities" | "explore" | "plan";
+
+const PAGE_SIZE = 12;
+
+const countryName = (id: string) => COUNTRIES.find((country) => country.id === id)?.name ?? id;
+
+const studyLevels = [
+  "Bachelor's after Class 12",
+  "Master's after graduation",
+  "MBA / Management",
+  "PhD / Research",
+  "Still exploring",
+];
+
+const goals = [
+  "Software Engineering",
+  "AI / Machine Learning",
+  "Data Science",
+  "Mechanical",
+  "Electrical / Electronics",
+  "Finance",
+  "Design",
+  "Renewable Energy / Sustainability",
+  "Not sure yet",
+];
+
+function formatINR(value: number) {
+  if (!Number.isFinite(value)) return "Flexible";
+  if (value >= 10000000) return `₹${(value / 10000000).toFixed(1)}Cr`;
+  return `₹${Math.round(value / 100000)}L`;
+}
+
+// 5 Core destination cards matching the reference image layout
+const PRIMARY_DESTINATIONS = [
+  {
+    id: "usa",
+    name: "USA",
+    countryId: "usa",
+    fullName: "United States",
+    image: "/images/study-abroad/dest-usa.jpg",
+  },
+  {
+    id: "uk",
+    name: "UK",
+    countryId: "uk",
+    fullName: "United Kingdom",
+    image: "/images/study-abroad/dest-uk.jpg",
+  },
+  {
+    id: "germany",
+    name: "Germany",
+    countryId: "germany",
+    fullName: "Germany",
+    image: "/images/study-abroad/dest-germany.jpg",
+  },
+  {
+    id: "canada",
+    name: "Canada",
+    countryId: "canada",
+    fullName: "Canada",
+    image: "/images/study-abroad/dest-canada.jpg",
+  },
+  {
+    id: "australia",
+    name: "Australia",
+    countryId: "australia",
+    fullName: "Australia",
+    image: "/images/study-abroad/dest-australia.jpg",
+  },
+];
+
+// Verified Scholarships database
+const VERIFIED_SCHOLARSHIPS = [
+  {
+    id: "fulbright",
+    country: "USA",
+    countryId: "usa",
+    name: "Fulbright-Nehru Master's Fellowships",
+    provider: "USIEF / US Department of State",
+    coverage: "Full tuition, living stipend, airfare & health insurance",
+    eligibility: "Indian graduates with 3+ years professional work experience; leadership potential.",
+    url: "https://www.usief.org.in",
+  },
+  {
+    id: "chevening",
+    country: "UK",
+    countryId: "uk",
+    name: "Chevening Scholarships",
+    provider: "UK Foreign, Commonwealth & Development Office",
+    coverage: "Fully funded: 100% university tuition fees, monthly living stipend, return flights",
+    eligibility: "Indian passport holders with min 2 years work experience applying to 1-year master's.",
+    url: "https://www.chevening.org",
+  },
+  {
+    id: "commonwealth",
+    country: "UK",
+    countryId: "uk",
+    name: "Commonwealth Master's Scholarships",
+    provider: "Commonwealth Scholarship Commission",
+    coverage: "Full tuition fees, monthly allowance (£1,347–£1,652/mo), airfare",
+    eligibility: "High-achieving students from Commonwealth countries unable to afford UK study.",
+    url: "https://cscuk.fcdo.gov.uk",
+  },
+  {
+    id: "daad",
+    country: "Germany",
+    countryId: "germany",
+    name: "DAAD Study Scholarships for Master's",
+    provider: "German Academic Exchange Service",
+    coverage: "€992/month living stipend, travel allowance, health insurance",
+    eligibility: "Graduates with excellent academic records in engineering, science & humanities.",
+    url: "https://www.daad.de",
+  },
+  {
+    id: "deutschlandstipendium",
+    country: "Germany",
+    countryId: "germany",
+    name: "Deutschlandstipendium Merit Award",
+    provider: "Federal Government & Private Sponsors",
+    coverage: "€300/month income-independent merit funding for at least 2 semesters",
+    eligibility: "Outstanding first-year or enrolled students across all disciplines in Germany.",
+    url: "https://www.deutschlandstipendium.de",
+  },
+  {
+    id: "pearson",
+    country: "Canada",
+    countryId: "canada",
+    name: "Lester B. Pearson International Scholarship",
+    provider: "University of Toronto",
+    coverage: "Full tuition, books, incidental fees, and full residence support for 4 years",
+    eligibility: "Exceptional academic achievers and recognized school leaders applying for undergrad.",
+    url: "https://future.utoronto.ca/pearson",
+  },
+  {
+    id: "ontario-trillium",
+    country: "Canada",
+    countryId: "canada",
+    name: "Ontario Graduate & Trillium Awards",
+    provider: "Government of Ontario & Partner Universities",
+    coverage: "Up to CAD $40,000 per year for international doctoral students",
+    eligibility: "Doctoral students with international top-tier research merit.",
+    url: "https://www.ouac.on.ca",
+  },
+  {
+    id: "australia-awards",
+    country: "Australia",
+    countryId: "australia",
+    name: "Australia Awards Scholarships",
+    provider: "Department of Foreign Affairs and Trade (DFAT)",
+    coverage: "Full tuition, return air travel, establishment allowance, contribution to living expenses",
+    eligibility: "Targeted postgraduate applicants with CGPA 7.5+ committed to national development.",
+    url: "https://www.dfat.gov.au",
+  },
+  {
+    id: "rtp",
+    country: "Australia",
+    countryId: "australia",
+    name: "Research Training Program (RTP)",
+    provider: "Australian Commonwealth Government",
+    coverage: "Full tuition fee offset + annual living allowance stipend (AUD $30,000+)",
+    eligibility: "Master by Research or PhD candidates at participating Australian universities.",
+    url: "https://www.education.gov.au/research-block-grants/research-training-program",
+  },
+];
+
+function CountryCard({
+  country,
+  onOpenUniversities,
+}: {
+  country: StudyCountry;
+  onOpenUniversities?: (countryId: string) => void;
+}) {
+  const universityCount = UNIVERSITIES.filter((university) => university.countryId === country.id).length;
+  const annualCost = annualCostINR(country);
+  const tuitionMin = Math.round(country.tuitionRange.min * (FX[country.currency] || 83));
+
+  return (
+    <InteractiveCard
+      as="article"
+      size="large"
+      className="overflow-hidden rounded-[20px] border border-[#E3E9F2] bg-white shadow-sm transition-[box-shadow,border-color] duration-200 hover:border-[#CBD5E1] hover:shadow-md"
+    >
+      <div className="grid lg:grid-cols-[220px_1fr]">
+        <div className="flex min-h-40 flex-col justify-between bg-[#E9F0FB] p-5">
+          <div>
+            <p className="text-[48px] leading-none" aria-hidden="true">
+              {String.fromCodePoint(
+                ...country.code
+                  .toUpperCase()
+                  .split("")
+                  .map((character) => 127397 + character.charCodeAt(0)),
+              )}
+            </p>
+            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.12em] text-[#1D6AE5]">
+              {country.region}
+            </p>
+          </div>
+          <div>
+            <p className="text-xs text-[#52627C]">{universityCount} universities listed</p>
+            {onOpenUniversities && universityCount > 0 ? (
+              <button
+                type="button"
+                onClick={() => onOpenUniversities(country.id)}
+                className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-[#1D6AE5] hover:underline"
+              >
+                <span>View {country.name} universities</span>
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        <div className="p-5 sm:p-6">
+          <div className="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 className="text-[24px] font-semibold tracking-tight text-[#0B1729]">{country.name}</h2>
+              <p className="mt-1 text-sm text-[#52627C]">
+                {country.postStudyRoute} · {country.postStudyDuration}
+              </p>
+            </div>
+            {safeExternalUrl(country.sourceUrl) ? (
+              <a
+                href={safeExternalUrl(country.sourceUrl)!}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-xs font-medium text-[#1D6AE5] underline underline-offset-4"
+              >
+                Official source
+              </a>
+            ) : null}
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-[14px] border border-[#E3E9F2] bg-[#F5F7FA] p-3">
+              <p className="text-[11px] uppercase tracking-wide text-[#52627C]">Est. annual total</p>
+              <p className="mt-1 font-semibold text-[#0B1729]">{formatINR(annualCost)}</p>
+            </div>
+            <div className="rounded-[14px] border border-[#E3E9F2] bg-[#F5F7FA] p-3">
+              <p className="text-[11px] uppercase tracking-wide text-[#52627C]">Tuition from</p>
+              <p className="mt-1 font-semibold text-[#0B1729]">{formatINR(tuitionMin)}</p>
+            </div>
+            <div className="rounded-[14px] border border-[#E3E9F2] bg-[#F5F7FA] p-3">
+              <p className="text-[11px] uppercase tracking-wide text-[#52627C]">Post-study route</p>
+              <p className="mt-1 text-sm font-semibold text-[#0B1729]">{country.postStudyDuration}</p>
+            </div>
+          </div>
+
+          <div className="mt-5 grid gap-5 md:grid-cols-2">
+            <div>
+              <p className="text-xs font-semibold text-[#0B1729]">Career strengths</p>
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {country.careerStrengths.slice(0, 5).map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-[#E3E9F2] bg-white px-2.5 py-1 text-xs text-[#2A3A55]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-xs font-semibold text-[#0B1729]">Work while studying</p>
+              <p className="mt-2 text-xs leading-5 text-[#2A3A55]">{country.workWhileStudying}</p>
+            </div>
+          </div>
+
+          {country.importantWarnings.length > 0 ? (
+            <p className="mt-5 border-t border-[#E3E9F2] pt-4 text-xs leading-5 text-[#52627C]">
+              <strong className="text-[#0B1729]">Important:</strong> {country.importantWarnings.join("; ")}
+            </p>
+          ) : null}
+        </div>
+      </div>
+    </InteractiveCard>
+  );
+}
+
+function UniversityCard({ university }: { university: University }) {
+  return (
+    <InteractiveCard
+      as="article"
+      size="default"
+      className="group flex h-full flex-col justify-between rounded-[20px] border border-[#E3E9F2] bg-white p-5 transition-[box-shadow,border-color] duration-200 hover:border-[#CBD5E1] hover:shadow-card"
+    >
+      <div>
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#1D6AE5]">
+              {countryName(university.countryId)}
+            </p>
+            <h3 className="mt-1 text-[17px] font-semibold leading-snug tracking-tight text-[#0B1729]">
+              {university.name}
+            </h3>
+          </div>
+          <span
+            aria-hidden="true"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E9F0FB] text-[#1D6AE5]"
+          >
+            <Building2 className="h-4 w-4" />
+          </span>
+        </div>
+        <p className="mt-1.5 flex items-center gap-1.5 text-xs text-[#52627C]">
+          <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+          {university.city}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {university.ownership ? <Badge>{university.ownership}</Badge> : null}
+          {university.institutionKind && university.institutionKind !== "University" ? (
+            <Badge>{university.institutionKind}</Badge>
+          ) : null}
+          {university.reputation ? <Badge tone="accent">{university.reputation}</Badge> : null}
+        </div>
+
+        {university.strengths && university.strengths.length ? (
+          <p className="mt-3 line-clamp-2 text-xs leading-5 text-[#52627C]">
+            {university.strengths.slice(0, 5).join(" · ")}
+          </p>
+        ) : null}
+        {university.tuitionByProgram ? (
+          <p className="mt-2 text-xs font-medium text-[#2A3A55]">{university.tuitionByProgram}</p>
+        ) : null}
+      </div>
+      <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#E3E9F2] pt-3">
+        <Link
+          to={`/study-abroad/universities/${university.id}`}
+          className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D6AE5] hover:underline"
+        >
+          Details
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+        {safeExternalUrl(university.website) ? (
+          <a
+            href={safeExternalUrl(university.website)!}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 text-xs text-[#52627C] hover:text-[#0B1729]"
+          >
+            Website
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        ) : null}
+      </div>
+    </InteractiveCard>
+  );
+}
+
+export default function StudyAbroad() {
+  const [searchParams] = useSearchParams();
+  const initialViewParam = searchParams.get("view");
+  const initialView: View =
+    initialViewParam === "universities" ||
+    initialViewParam === "explore" ||
+    initialViewParam === "plan"
+      ? initialViewParam
+      : "landing";
+
+  const [view, setView] = useState<View>(initialView);
+  const [query, setQuery] = useState("");
+  const [region, setRegion] = useState("all");
+  const [studyLevel, setStudyLevel] = useState("");
+  const [goal, setGoal] = useState("");
+  const [budgetId, setBudgetId] = useState("");
+  const [sort, setSort] = useState("default");
+  const [uniQuery, setUniQuery] = useState("");
+  const [uniCountry, setUniCountry] = useState(() => {
+    const viewParam = searchParams.get("view");
+    const countryParam = searchParams.get("country");
+    if (viewParam === "universities" && countryParam && COUNTRIES.some((c) => c.id === countryParam)) {
+      return countryParam;
+    }
+    return "all";
+  });
+  const [uniSort, setUniSort] = useState("name");
+  const [uniPage, setUniPage] = useState(1);
+
+  // Modals / Detail drawers for destinations and scholarships
+  const [selectedCountry, setSelectedCountry] = useState<StudyCountry | null>(() => {
+    const viewParam = searchParams.get("view");
+    const countryParam = searchParams.get("country");
+    if (viewParam === "universities") return null;
+    return countryParam ? COUNTRIES.find((c) => c.id === countryParam) ?? null : null;
+  });
+  const [showScholarships, setShowScholarships] = useState(
+    () => searchParams.get("scholarships") === "true",
+  );
+  const [scholarshipFilter, setScholarshipFilter] = useState("all");
+
+  useEffect(() => {
+    const viewParam = searchParams.get("view");
+    const countryParam = searchParams.get("country");
+
+    if (viewParam === "universities" || viewParam === "explore" || viewParam === "plan") {
+      setView(viewParam);
+      if (viewParam === "universities" && countryParam && COUNTRIES.some((c) => c.id === countryParam)) {
+        setUniCountry(countryParam);
+        setUniPage(1);
+      }
+    } else if (!viewParam && searchParams.toString() === "") {
+      setView("landing");
+    }
+
+    if (countryParam && viewParam !== "universities") {
+      const matched = COUNTRIES.find((c) => c.id === countryParam);
+      if (matched) setSelectedCountry(matched);
+    }
+
+    if (searchParams.get("scholarships") === "true") {
+      setShowScholarships(true);
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (!selectedCountry && !showScholarships) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedCountry(null);
+        setShowScholarships(false);
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [selectedCountry, showScholarships]);
+
+  const filteredCountries = useMemo(() => {
+    const search = query.trim().toLowerCase();
+    const list = COUNTRIES.filter((country) => {
+      if (region !== "all" && country.region !== region) return false;
+      if (!search) return true;
+      const haystack = [
+        country.name,
+        country.region,
+        country.currency,
+        ...country.careerStrengths,
+        ...country.studyStrengths,
+        country.cityNote,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(search);
+    });
+    return [...list].sort((a, b) => {
+      if (sort === "cost") return annualCostINR(a) - annualCostINR(b);
+      if (sort === "name") return a.name.localeCompare(b.name);
+      return 0;
+    });
+  }, [query, region, sort]);
+
+  const rankedCountries = useMemo(() => {
+    const budget = BUDGET_RANGES.find((item) => item.id === budgetId);
+    return [...COUNTRIES]
+      .sort((a, b) => {
+        const fieldA = goal && goal !== "Not sure yet" ? FIELD_MATRIX[goal]?.[a.id] ?? 5 : 5;
+        const fieldB = goal && goal !== "Not sure yet" ? FIELD_MATRIX[goal]?.[b.id] ?? 5 : 5;
+        const affordabilityA = budget?.maxINR ? (annualCostINR(a) <= budget.maxINR ? 5 : -5) : 0;
+        const affordabilityB = budget?.maxINR ? (annualCostINR(b) <= budget.maxINR ? 5 : -5) : 0;
+        return fieldB + affordabilityB - (fieldA + affordabilityA);
+      })
+      .slice(0, 6);
+  }, [goal, budgetId]);
+
+  const filteredUniversities = useMemo(() => {
+    const search = uniQuery.trim().toLowerCase();
+    const list = UNIVERSITIES.filter((university) => {
+      if (uniCountry !== "all" && university.countryId !== uniCountry) return false;
+      if (!search) return true;
+      const haystack = [
+        university.name,
+        university.city,
+        countryName(university.countryId),
+        university.ownership,
+        university.type,
+        university.institutionKind,
+        university.reputation,
+        ...(university.strengths ?? []),
+        ...(university.programs ?? []),
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return haystack.includes(search);
+    });
+    return [...list].sort((a, b) => {
+      if (uniSort === "country") {
+        return (
+          countryName(a.countryId).localeCompare(countryName(b.countryId)) ||
+          a.name.localeCompare(b.name)
+        );
+      }
+      return a.name.localeCompare(b.name);
+    });
+  }, [uniQuery, uniCountry, uniSort]);
+
+  const uniTotalPages = Math.max(1, Math.ceil(filteredUniversities.length / PAGE_SIZE));
+  const uniSafePage = Math.min(uniPage, uniTotalPages);
+  const visibleUniversities = filteredUniversities.slice(
+    (uniSafePage - 1) * PAGE_SIZE,
+    uniSafePage * PAGE_SIZE,
+  );
+
+  const featuredUniversities = useMemo(() => {
+    const seen = new Set<string>();
+    const out: University[] = [];
+    for (const university of UNIVERSITIES) {
+      if (seen.has(university.countryId)) continue;
+      seen.add(university.countryId);
+      out.push(university);
+      if (out.length === 6) break;
+    }
+    return out;
+  }, []);
+
+  const filteredScholarshipsList = useMemo(() => {
+    if (scholarshipFilter === "all") return VERIFIED_SCHOLARSHIPS;
+    return VERIFIED_SCHOLARSHIPS.filter((s) => s.countryId === scholarshipFilter);
+  }, [scholarshipFilter]);
+
+  const selectedCountryUniversities = useMemo(() => {
+    if (!selectedCountry) return [];
+    return UNIVERSITIES.filter((university) => university.countryId === selectedCountry.id);
+  }, [selectedCountry]);
+
+  const openCountryUniversities = (countryId: string) => {
+    setUniCountry(countryId);
+    setUniQuery("");
+    setUniPage(1);
+    setSelectedCountry(null);
+    setView("universities");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  // Handle clicking a destination card
+  const handleDestinationClick = (countryId: string) => {
+    const found = COUNTRIES.find((c) => c.id === countryId);
+    if (found) {
+      setSelectedCountry(found);
+    }
+  };
+
+  // View: Study Plan Builder
+  if (view === "plan") {
+    return (
+      <div className="container-content py-10 sm:py-14">
+        <button
+          type="button"
+          onClick={() => setView("landing")}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#52627C] hover:text-[#0B1729]"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to overview
+        </button>
+        <header className="mt-6 border-b border-[#E3E9F2] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">Study plan builder</p>
+          <h1 className="mt-2 text-[32px] font-semibold tracking-tight text-[#0B1729] sm:text-[44px]">
+            Find a destination for your profile
+          </h1>
+          <p className="mt-3 max-w-2xl leading-7 text-[#52627C]">
+            Compare course fit, estimated cost and post-study options. This is planning guidance, not
+            admission or visa advice.
+          </p>
+        </header>
+
+        <div className="mt-8 grid gap-8 lg:grid-cols-[340px_1fr]">
+          <aside className="h-fit rounded-[20px] border border-[#E3E9F2] bg-[#F5F7FA] p-5 lg:sticky lg:top-24">
+            <label className="block">
+              <span className="text-sm font-semibold text-[#0B1729]">What are you planning to study?</span>
+              <select
+                className="field mt-2"
+                value={studyLevel}
+                onChange={(event) => setStudyLevel(event.target.value)}
+              >
+                <option value="">Choose your level</option>
+                {studyLevels.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </select>
+            </label>
+            <label className="mt-5 block">
+              <span className="text-sm font-semibold text-[#0B1729]">Career direction</span>
+              <select
+                className="field mt-2"
+                value={goal}
+                onChange={(event) => setGoal(event.target.value)}
+              >
+                <option value="">Choose a direction</option>
+                {goals.map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </select>
+            </label>
+            <label className="mt-5 block">
+              <span className="text-sm font-semibold text-[#0B1729]">Realistic study budget</span>
+              <select
+                className="field mt-2"
+                value={budgetId}
+                onChange={(event) => setBudgetId(event.target.value)}
+              >
+                <option value="">Choose a budget</option>
+                {BUDGET_RANGES.map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </aside>
+
+          <div>
+            {studyLevel || goal || budgetId ? (
+              <>
+                <p className="mb-4 text-sm text-[#52627C]">
+                  {rankedCountries.length} destinations ranked from your selections
+                </p>
+                <div className="space-y-5">
+                  {rankedCountries.map((country) => (
+                    <CountryCard
+                      key={country.id}
+                      country={country}
+                      onOpenUniversities={openCountryUniversities}
+                    />
+                  ))}
+                </div>
+              </>
+            ) : (
+              <div className="rounded-[20px] border border-dashed border-[#CBD5E1] p-10 text-center">
+                <SlidersHorizontal className="mx-auto h-8 w-8 text-[#1D6AE5]" />
+                <h2 className="mt-4 text-xl font-semibold text-[#0B1729]">Add your preferences</h2>
+                <p className="mt-2 text-sm text-[#52627C]">Choose at least one option to rank destinations.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // View: University Directory
+  if (view === "universities") {
+    const start = filteredUniversities.length ? (uniSafePage - 1) * PAGE_SIZE + 1 : 0;
+    const end = Math.min(uniSafePage * PAGE_SIZE, filteredUniversities.length);
+    return (
+      <div className="container-content py-10 sm:py-14">
+        <button
+          type="button"
+          onClick={() => setView("landing")}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#52627C] hover:text-[#0B1729]"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to overview
+        </button>
+        <header className="mt-6 border-b border-[#E3E9F2] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">
+            {uniCountry === "all"
+              ? "Global university directory"
+              : `${countryName(uniCountry)} university directory`}
+          </p>
+          <h1 className="mt-2 text-[32px] font-semibold tracking-tight text-[#0B1729] sm:text-[44px]">
+            {uniCountry === "all"
+              ? "Explore universities"
+              : `Universities in ${countryName(uniCountry)}`}
+          </h1>
+          <p className="mt-3 max-w-2xl leading-7 text-[#52627C]">
+            {uniCountry === "all"
+              ? `Browse ${UNIVERSITIES.length} verified institutions across ${COUNTRIES.length} destinations. Tuition, entry and scholarship details appear only where the source record published them.`
+              : `Showing ${filteredUniversities.length} verified institutions in ${countryName(uniCountry)}. Select any university for admissions, programs and campus details.`}
+          </p>
+          {uniCountry !== "all" ? (
+            <button
+              type="button"
+              onClick={() => {
+                setUniCountry("all");
+                setUniPage(1);
+              }}
+              className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#DCE6F5] bg-[#F5F8FE] px-3.5 py-1.5 text-xs font-semibold text-[#1D6AE5] transition hover:bg-[#E9F1FD]"
+            >
+              <span>Show all {UNIVERSITIES.length} universities</span>
+              <X className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          ) : null}
+        </header>
+
+        <div className="mt-6 grid gap-3 rounded-[20px] border border-[#E3E9F2] bg-[#F5F7FA] p-4 sm:grid-cols-[1fr_220px_180px]">
+          <label className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52627C]" />
+            <span className="sr-only">Search universities</span>
+            <input
+              className="field pl-9"
+              value={uniQuery}
+              onChange={(event) => {
+                setUniQuery(event.target.value);
+                setUniPage(1);
+              }}
+              placeholder="University, city or strength"
+            />
+          </label>
+          <label>
+            <span className="sr-only">Country</span>
+            <select
+              className="field"
+              value={uniCountry}
+              onChange={(event) => {
+                setUniCountry(event.target.value);
+                setUniPage(1);
+              }}
+            >
+              <option value="all">All countries</option>
+              {COUNTRIES.map((country) => (
+                <option key={country.id} value={country.id}>
+                  {country.name}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span className="sr-only">Sort</span>
+            <select
+              className="field"
+              value={uniSort}
+              onChange={(event) => setUniSort(event.target.value)}
+            >
+              <option value="name">Name A-Z</option>
+              <option value="country">Country A-Z</option>
+            </select>
+          </label>
+        </div>
+
+        <p className="mt-4 text-xs text-[#52627C]">
+          Showing {start}–{end} of {filteredUniversities.length} universities
+        </p>
+
+        {visibleUniversities.length ? (
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {visibleUniversities.map((university) => (
+              <UniversityCard key={university.id} university={university} />
+            ))}
+          </div>
+        ) : (
+          <div className="mt-4 rounded-[20px] border border-dashed border-[#CBD5E1] p-10 text-center">
+            <Search className="mx-auto h-8 w-8 text-[#1D6AE5]" aria-hidden="true" />
+            <h2 className="mt-4 text-xl font-semibold text-[#0B1729]">No universities match</h2>
+            <p className="mt-2 text-sm text-[#52627C]">
+              Try a different search term or reset the country filter.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setUniQuery("");
+                setUniCountry("all");
+                setUniPage(1);
+              }}
+              className="mt-5 inline-flex items-center gap-2 rounded-control border border-[#CBD5E1] bg-white px-4 py-2 text-sm font-semibold text-[#0B1729] hover:bg-[#F5F7FA]"
+            >
+              Clear filters
+            </button>
+          </div>
+        )}
+
+        {uniTotalPages > 1 ? (
+          <div className="mt-8 flex items-center justify-between gap-3">
+            <button
+              type="button"
+              disabled={uniSafePage <= 1}
+              onClick={() => setUniPage((page) => Math.max(1, page - 1))}
+              className="inline-flex h-10 items-center gap-1 rounded-control border border-[#E3E9F2] px-3 text-sm font-medium text-[#2A3A55] transition-colors hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="h-4 w-4" aria-hidden="true" /> Previous
+            </button>
+            <span className="text-xs text-[#52627C]">
+              Page {uniSafePage} of {uniTotalPages}
+            </span>
+            <button
+              type="button"
+              disabled={uniSafePage >= uniTotalPages}
+              onClick={() => setUniPage((page) => Math.min(uniTotalPages, page + 1))}
+              className="inline-flex h-10 items-center gap-1 rounded-control border border-[#E3E9F2] px-3 text-sm font-medium text-[#2A3A55] transition-colors hover:bg-[#F5F7FA] disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Next <ChevronRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+
+  // View: Country Explorer
+  if (view === "explore") {
+    const regions = ["all", ...Array.from(new Set(COUNTRIES.map((country) => country.region)))];
+    return (
+      <div className="container-content py-10 sm:py-14">
+        <button
+          type="button"
+          onClick={() => setView("landing")}
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[#52627C] hover:text-[#0B1729]"
+        >
+          <ArrowLeft className="h-4 w-4" /> Back to overview
+        </button>
+        <header className="mt-6 border-b border-[#E3E9F2] pb-8">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">Global study directory</p>
+          <h1 className="mt-2 text-[32px] font-semibold tracking-tight text-[#0B1729] sm:text-[44px]">
+            Explore study destinations
+          </h1>
+          <p className="mt-3 max-w-2xl leading-7 text-[#52627C]">
+            Compare tuition ranges, living costs, work rights and post-study routes across {COUNTRIES.length}{" "}
+            destinations.
+          </p>
+        </header>
+
+        <div className="mt-6 grid gap-3 rounded-[20px] border border-[#E3E9F2] bg-[#F5F7FA] p-4 sm:grid-cols-[1fr_220px_160px]">
+          <label className="relative">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#52627C]" />
+            <span className="sr-only">Search countries</span>
+            <input
+              className="field pl-9"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="Country, city or career"
+            />
+          </label>
+          <label>
+            <span className="sr-only">Region</span>
+            <select className="field" value={region} onChange={(event) => setRegion(event.target.value)}>
+              {regions.map((item) => (
+                <option key={item} value={item}>
+                  {item === "all" ? "All regions" : item}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <span className="sr-only">Sort</span>
+            <select className="field" value={sort} onChange={(event) => setSort(event.target.value)}>
+              <option value="default">Recommended</option>
+              <option value="cost">Lowest cost</option>
+              <option value="name">Name A-Z</option>
+            </select>
+          </label>
+        </div>
+        <p className="mt-4 text-xs text-[#52627C]">
+          Showing {filteredCountries.length} of {COUNTRIES.length} destinations
+        </p>
+
+        <div className="mt-4 space-y-5">
+          {filteredCountries.map((country) => (
+            <CountryCard
+              key={country.id}
+              country={country}
+              onOpenUniversities={openCountryUniversities}
+            />
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  // PRIMARY VIEW: Beautiful iOS layout matching the exact attached reference
+  return (
+    <div className="min-h-screen bg-white text-[#0B1729] antialiased">
+      {/* 1. EXPLORE DESTINATIONS SECTION (Matches Phone Screen 1) */}
+      <section className="container-content py-7 sm:py-10 lg:py-14">
+        {/* Section Header */}
+        <div className="max-w-2xl">
+          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">
+            EXPLORE DESTINATIONS
+          </p>
+          <h1 className="mt-2 text-[34px] sm:text-[42px] lg:text-[48px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#0B1729]">
+            Dream Bigger.
+            <br />
+            Go Global.
+          </h1>
+          <p className="mt-2.5 text-[16px] sm:text-[17px] font-normal leading-[1.6] text-[#52627C]">
+            Discover top study destinations and find the perfect place for your future.
+          </p>
+        </div>
+
+        {/* 2-Column Destination Grid */}
+        <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-3">
+          {PRIMARY_DESTINATIONS.map((dest) => (
+            <InteractiveButtonCard
+              key={dest.id}
+              type="button"
+              size="compact"
+              onClick={() => handleDestinationClick(dest.countryId)}
+              className="group relative aspect-[4/3] w-full overflow-hidden rounded-[20px] sm:rounded-[24px] bg-[#E3E9F2] shadow-sm transition-shadow duration-200 hover:shadow-md"
+              aria-label={`Explore ${dest.fullName}`}
+            >
+              {/* Landmark Photograph */}
+              <img
+                src={dest.image}
+                alt={dest.fullName}
+                className="h-full w-full object-cover object-center transition-transform duration-300 ease-out group-hover:scale-105"
+                loading="eager"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
+
+              {/* Translucent Bottom Glass Pill */}
+              <div className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-between rounded-full bg-black/40 px-3 py-1.5 backdrop-blur-md transition-colors group-hover:bg-black/55 sm:inset-x-3 sm:bottom-3 sm:px-3.5 sm:py-2">
+                <span className="flex items-center gap-1 text-[13px] font-semibold tracking-tight text-white sm:text-[14px]">
+                  {dest.name} →
+                </span>
+                <span className="flex h-5 w-5 items-center justify-center rounded-full bg-white/20 text-white transition-transform group-hover:translate-x-0.5">
+                  <ArrowRight className="h-3 w-3 stroke-[2.2]" />
+                </span>
+              </div>
+            </InteractiveButtonCard>
+          ))}
+
+          {/* Card 6: "More Countries" with Globe Icon */}
+          <InteractiveButtonCard
+            type="button"
+            size="compact"
+            onClick={() => setView("explore")}
+            className="group flex aspect-[4/3] w-full flex-col items-center justify-center rounded-[20px] border border-[#E2E8F0]/80 bg-[#F0F4F8] p-4 text-center shadow-sm transition-[background-color,box-shadow] duration-200 hover:bg-[#E8EFF6] hover:shadow-md sm:rounded-[24px]"
+            aria-label="View more countries"
+          >
+            <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white/80 text-[#0B1729] shadow-xs transition-transform group-hover:scale-110 sm:h-12 sm:w-12">
+              <Globe className="h-6 w-6 stroke-[1.6] text-[#0B1729]" />
+            </div>
+            <div className="mt-2.5">
+              <span className="block text-[14px] font-bold leading-tight text-[#0B1729] sm:text-[15px]">
+                More
+              </span>
+              <span className="flex items-center justify-center gap-1 text-[14px] font-bold leading-tight text-[#0B1729] sm:text-[15px]">
+                Countries <ArrowRight className="h-3 w-3 stroke-[2.2] transition-transform group-hover:translate-x-0.5" />
+              </span>
+            </div>
+          </InteractiveButtonCard>
+        </div>
+
+        {/* Light-Blue Promotional Banner: "Your Global Education Partner" */}
+        <div className="relative mt-5 overflow-hidden rounded-[22px] border border-[#D5E3F5] bg-gradient-to-r from-[#DFEEFD] via-[#E8F2FC] to-[#EFF6FD] p-5 shadow-sm sm:mt-7 sm:p-7">
+          {/* Subtle World Map Silhouette Watermark SVG */}
+          <svg
+            className="pointer-events-none absolute right-4 top-1/2 h-44 w-auto -translate-y-1/2 opacity-20 text-[#1D6AE5]"
+            viewBox="0 0 1000 500"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M150,120 Q180,80 230,100 T310,110 T380,180 T290,240 T210,210 Z" />
+            <path d="M230,260 Q270,270 290,320 T280,410 T240,430 T220,350 Z" />
+            <path d="M470,80 Q530,60 590,90 T640,150 T560,180 T480,130 Z" />
+            <path d="M480,200 Q540,210 570,280 T560,380 T500,390 T470,290 Z" />
+            <path d="M620,100 Q720,70 820,110 T900,200 T820,270 T710,230 T640,160 Z" />
+            <path d="M740,310 Q830,300 870,350 T830,420 T760,400 Z" />
+          </svg>
+
+          <div className="relative z-10 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="max-w-md">
+              <h2 className="text-[19px] sm:text-[22px] font-semibold leading-[1.25] tracking-[-0.02em] text-[#0B1729]">
+                Your Global
+                <br />
+                Education Partner
+              </h2>
+              <p className="mt-1 text-[14px] font-normal text-[#4A5D78]">
+                Study anywhere. Achieve more.
+              </p>
+            </div>
+
+            {/* Realistic Passenger Airplane Graphic */}
+            <div className="flex shrink-0 items-center justify-end">
+              <img
+                src="/images/study-abroad/airplane-banner.png"
+                alt="Airplane flying global"
+                width={208}
+                height={117}
+                loading="lazy"
+                decoding="async"
+                className="w-32 object-contain mix-blend-multiply drop-shadow-sm select-none sm:w-44 md:w-52"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 2. TOP UNIVERSITIES SECTION (Matches Phone Screen 2) */}
+      <section className="container-content py-6 sm:py-10 lg:py-12 border-t border-[#E3E9F2]/60">
+        {/* Section Header */}
+        <div className="max-w-2xl">
+          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">
+            TOP UNIVERSITIES
+          </p>
+          <h2 className="mt-2 text-[30px] sm:text-[38px] lg:text-[42px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#0B1729]">
+            Find Your
+            <br />
+            Dream University
+          </h2>
+          <p className="mt-2.5 text-[16px] sm:text-[17px] font-normal leading-[1.6] text-[#52627C]">
+            Explore world-renowned universities, courses and programs.
+          </p>
+        </div>
+
+        {/* Large University Campus Photograph with Smooth Rounded Corners */}
+        <div className="relative mt-5 aspect-[16/10] sm:aspect-[16/9] w-full overflow-hidden rounded-[22px] sm:rounded-[26px] bg-[#E3E9F2] shadow-sm">
+          <img
+            src="/images/study-abroad/campus-hero.jpg"
+            alt="World-renowned historic university campus palace"
+            className="h-full w-full object-cover object-center"
+            loading="lazy"
+          />
+        </div>
+
+        {/* Three Equally Spaced Feature Columns with Elegant Navy Icons & Subtle Dividers */}
+        <div className="mt-5 grid grid-cols-3 divide-x divide-[#E3E9F2] rounded-[18px] border border-[#E3E9F2] bg-white py-4 shadow-xs sm:py-5">
+          {/* Column 1: Top Global Rankings */}
+          <div className="flex flex-col items-center justify-center px-2 text-center">
+            <Trophy className="h-6 w-6 stroke-[1.75] text-[#0B1729] sm:h-7 sm:w-7" />
+            <p className="mt-2 text-[12px] font-bold leading-tight text-[#0B1729] sm:text-[14px]">
+              Top Global
+              <br />
+              Rankings
+            </p>
+          </div>
+
+          {/* Column 2: Wide Range of Courses */}
+          <div className="flex flex-col items-center justify-center px-2 text-center">
+            <BookOpen className="h-6 w-6 stroke-[1.75] text-[#0B1729] sm:h-7 sm:w-7" />
+            <p className="mt-2 text-[12px] font-bold leading-tight text-[#0B1729] sm:text-[14px]">
+              Wide Range
+              <br />
+              of Courses
+            </p>
+          </div>
+
+          {/* Column 3: Easy Admission Guidance */}
+          <div className="flex flex-col items-center justify-center px-2 text-center">
+            <ShieldCheck className="h-6 w-6 stroke-[1.75] text-[#0B1729] sm:h-7 sm:w-7" />
+            <p className="mt-2 text-[12px] font-bold leading-tight text-[#0B1729] sm:text-[14px]">
+              Easy Admission
+              <br />
+              Guidance
+            </p>
+          </div>
+        </div>
+
+        {/* Quick University Directory Showcase */}
+        <div className="mt-8">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h3 className="text-[20px] font-bold tracking-tight text-[#0B1729]">
+                Featured Institutions
+              </h3>
+              <p className="text-xs text-[#52627C]">
+                Verified universities from {COUNTRIES.length} study destinations
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setView("universities")}
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-[#1D6AE5] hover:underline"
+            >
+              View directory ({UNIVERSITIES.length}) <ArrowRight className="h-3.5 w-3.5" />
+            </button>
+          </div>
+
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredUniversities.slice(0, 3).map((university) => (
+              <UniversityCard key={university.id} university={university} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. SCHOLARSHIPS & FUNDING SECTION (Matches Lower Half of Screen 2) */}
+      <section className="container-content py-8 sm:py-12 border-t border-[#E3E9F2]/60">
+        <div className="relative overflow-hidden rounded-[24px] border border-[#E3E9F2] bg-white p-5 shadow-xs sm:p-8">
+          <div className="grid items-center gap-6 md:grid-cols-[1fr_220px] lg:grid-cols-[1fr_260px]">
+            {/* Left Content Area */}
+            <div>
+              <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">
+                SCHOLARSHIPS &amp; FUNDING
+              </p>
+              <h2 className="mt-2 text-[26px] sm:text-[32px] lg:text-[36px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#0B1729]">
+                Turn Your Dreams
+                <br />
+                Into Reality
+              </h2>
+              <p className="mt-2 text-[15px] sm:text-[16px] font-normal leading-[1.55] text-[#52627C]">
+                Discover scholarship opportunities and financial aid options.
+              </p>
+
+              {/* Dark Navy Rounded CTA Button */}
+              <div className="mt-5 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setShowScholarships(true)}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm transition-[transform,background-color] duration-150 ease-out hover:bg-[#1a2d4b] active:scale-[0.98]"
+                >
+                  <span>Explore Scholarships</span>
+                  <ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" aria-hidden="true" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setView("plan")}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[#CBD5E1] bg-white px-5 py-3 text-xs sm:text-sm font-semibold text-[#0B1729] transition hover:bg-[#F5F7FA] active:scale-[0.98]"
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-[#1D6AE5]" />
+                  <span>Build Study Plan</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Right Image: Realistic Graduation Cap & Books */}
+            <div className="flex items-center justify-center">
+              <img
+                src="/images/study-abroad/graduation-cap-books.png"
+                alt="Graduation Cap and Academic Books"
+                width={208}
+                height={208}
+                loading="lazy"
+                decoding="async"
+                className="w-36 sm:w-44 lg:w-52 object-contain mix-blend-multiply drop-shadow-sm select-none"
+              />
+            </div>
+          </div>
+
+          {/* Light-Blue Rounded Guidance Banner: "Get Expert Guidance" */}
+          <InteractiveLinkCard
+            to="/mentor"
+            size="large"
+            className="group mt-6 flex items-center gap-3.5 rounded-[18px] border border-[#D5E3F5] bg-[#E8F1FC] p-4 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#BFD6F3] hover:bg-[#DFEDFA] hover:shadow-sm sm:p-5"
+          >
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1D6AE5]/15 text-[#1D6AE5] sm:h-12 sm:w-12">
+              <Users className="h-6 w-6 stroke-[2]" />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-[15px] font-bold text-[#0B1729] sm:text-[16px]">
+                Get Expert Guidance
+              </p>
+              <p className="text-xs text-[#52627C] sm:text-sm">
+                From our NAVORA mentors
+              </p>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-[#1D6AE5] transition-transform group-hover:translate-x-1" />
+          </InteractiveLinkCard>
+        </div>
+      </section>
+
+      {/* FOOTER NOTICE */}
+      <section className="container-content pb-14 pt-4 text-center">
+        <p className="mx-auto max-w-3xl text-xs leading-6 text-[#52627C]">
+          Tuition, living costs, admission requirements and immigration rules can change. NAVORA
+          provides verified decision support, not a guarantee of admission or visa approval. Always
+          verify requirements with relevant university and government authorities.
+        </p>
+      </section>
+
+      {/* DESTINATION DETAIL MODAL / DRAWER (OPTION 1 HYBRID: COUNTRY OVERVIEW + TOP UNIVERSITIES) */}
+      <AnimatePresence>
+        {selectedCountry && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${selectedCountry.name} overview and top universities`}
+            variants={modalBackdropVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            onClick={() => setSelectedCountry(null)}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1729]/50 p-0 sm:p-4 backdrop-blur-xs"
+          >
+            <motion.div
+              variants={modalPanelVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              onClick={(event) => event.stopPropagation()}
+              className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-[26px] sm:rounded-[26px] bg-white p-6 sm:p-8 shadow-overlay"
+            >
+              <button
+                type="button"
+                onClick={() => setSelectedCountry(null)}
+                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FA] text-[#52627C] transition-[transform,background-color,color] duration-150 hover:bg-[#EAF0F8] hover:text-[#0B1729] active:scale-95"
+                aria-label="Close details"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+            <div className="flex items-center gap-3 pr-10">
+              <span className="text-4xl" aria-hidden="true">
+                {String.fromCodePoint(
+                  ...selectedCountry.code
+                    .toUpperCase()
+                    .split("")
+                    .map((c) => 127397 + c.charCodeAt(0)),
+                )}
+              </span>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">
+                  Study Destination
+                </p>
+                <h3 className="text-2xl font-bold text-[#0B1729]">{selectedCountry.name}</h3>
+              </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <div className="rounded-[14px] border border-[#E3E9F2] bg-[#F5F7FA] p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#52627C]">
+                  Est. Annual Cost
+                </p>
+                <p className="mt-1 text-base font-bold text-[#0B1729]">
+                  {formatINR(annualCostINR(selectedCountry))}
+                </p>
+              </div>
+              <div className="rounded-[14px] border border-[#E3E9F2] bg-[#F5F7FA] p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#52627C]">
+                  Post-Study Work
+                </p>
+                <p className="mt-1 text-sm font-bold text-[#0B1729]">
+                  {selectedCountry.postStudyDuration}
+                </p>
+              </div>
+              <div className="col-span-2 sm:col-span-1 rounded-[14px] border border-[#E3E9F2] bg-[#F5F7FA] p-3">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#52627C]">
+                  Work Rights
+                </p>
+                <p className="mt-1 text-xs font-semibold text-[#0B1729]">
+                  {selectedCountry.workWhileStudying}
+                </p>
+              </div>
+            </div>
+
+            {/* Top Universities in Selected Country (Hybrid Preview) */}
+            <div className="mt-6 rounded-[18px] border border-[#DCE6F5] bg-[#F8FBFF] p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1D6AE5]">
+                    Verified Institutions
+                  </p>
+                  <h4 className="mt-0.5 text-[16px] font-bold text-[#0B1729]">
+                    Top Universities in {selectedCountry.name}
+                  </h4>
+                </div>
+                <span className="rounded-full bg-[#E9F0FB] px-2.5 py-1 text-[11px] font-semibold text-[#1D6AE5]">
+                  {selectedCountryUniversities.length} total
+                </span>
+              </div>
+
+              {selectedCountryUniversities.length > 0 ? (
+                <>
+                  <div className="mt-3.5 grid gap-2.5 sm:grid-cols-2">
+                    {selectedCountryUniversities.slice(0, 6).map((university) => (
+                      <InteractiveLinkCard
+                        key={university.id}
+                        to={`/study-abroad/universities/${university.id}`}
+                        size="default"
+                        onClick={() => setSelectedCountry(null)}
+                        className="group flex items-start justify-between gap-2.5 rounded-[14px] border border-[#E3E9F2] bg-white p-3 transition-[border-color,box-shadow] duration-200 hover:border-[#1466E8]/45 hover:shadow-xs"
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-[13.5px] font-semibold text-[#0B1729] group-hover:text-[#1D6AE5]">
+                            {university.name}
+                          </p>
+                          <p className="mt-0.5 flex items-center gap-1 truncate text-[11.5px] text-[#52627C]">
+                            <MapPin className="h-3 w-3 shrink-0 text-[#1D6AE5]" aria-hidden="true" />
+                            <span className="truncate">{university.city}</span>
+                          </p>
+                          {university.ownership || university.reputation ? (
+                            <p className="mt-1 truncate text-[10.5px] font-medium text-[#64748B]">
+                              {[university.ownership, university.reputation].filter(Boolean).join(" · ")}
+                            </p>
+                          ) : null}
+                        </div>
+                        <ArrowRight
+                          className="mt-0.5 h-4 w-4 shrink-0 text-[#94A3B8] transition-transform group-hover:translate-x-0.5 group-hover:text-[#1D6AE5]"
+                          aria-hidden="true"
+                        />
+                      </InteractiveLinkCard>
+                    ))}
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => openCountryUniversities(selectedCountry.id)}
+                    className="mt-4 flex w-full items-center justify-center gap-2 rounded-full bg-[#1466E8] px-5 py-3 text-xs sm:text-sm font-semibold text-white shadow-[0_8px_18px_-6px_rgba(20,102,232,0.5)] transition hover:bg-[#1054C4] active:scale-[0.99]"
+                  >
+                    <span>
+                      View all {selectedCountryUniversities.length} {selectedCountry.name} Universities
+                    </span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </>
+              ) : (
+                <p className="mt-3 text-xs text-[#52627C]">
+                  No universities listed for {selectedCountry.name} yet. Browse the full directory for
+                  other destinations.
+                </p>
+              )}
+            </div>
+
+            <div className="mt-5 space-y-4 text-xs sm:text-sm text-[#2A3A55]">
+              <div>
+                <p className="font-semibold text-[#0B1729]">Career Strengths</p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {selectedCountry.careerStrengths.map((item) => (
+                    <span
+                      key={item}
+                      className="rounded-full border border-[#E3E9F2] bg-[#F5F7FA] px-2.5 py-1 text-xs text-[#0B1729]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div>
+                <p className="font-semibold text-[#0B1729]">Visa &amp; Financial Requirement</p>
+                <p className="mt-1 leading-relaxed text-[#52627C]">
+                  {selectedCountry.visaFinancialRequirement}
+                </p>
+              </div>
+
+              {selectedCountry.scholarshipAvailability ? (
+                <div>
+                  <p className="font-semibold text-[#0B1729]">Scholarships</p>
+                  <p className="mt-1 leading-relaxed text-[#52627C]">
+                    {selectedCountry.scholarshipAvailability}
+                  </p>
+                </div>
+              ) : null}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#E3E9F2] pt-4">
+              {safeExternalUrl(selectedCountry.sourceUrl) ? (
+                <a
+                  href={safeExternalUrl(selectedCountry.sourceUrl)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D6AE5] underline underline-offset-4"
+                >
+                  Official Government Portal <ExternalLink className="h-3 w-3" />
+                </a>
+              ) : (
+                <span />
+              )}
+
+              <button
+                type="button"
+                onClick={() => openCountryUniversities(selectedCountry.id)}
+                className="rounded-full bg-[#0B1729] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1a2d4b]"
+              >
+                Browse {selectedCountry.name} Directory
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* SCHOLARSHIPS & FUNDING MODAL / DRAWER */}
+      <AnimatePresence>
+        {showScholarships && (
+          <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Verified Global Scholarships"
+            variants={modalBackdropVariants}
+            initial="initial"
+            animate="animate"
+            exit="exit"
+            onClick={() => setShowScholarships(false)}
+            className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0B1729]/50 p-0 sm:p-4 backdrop-blur-xs"
+          >
+            <motion.div
+              variants={modalPanelVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              onClick={(event) => event.stopPropagation()}
+              className="relative max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-t-[26px] sm:rounded-[26px] bg-white p-6 sm:p-8 shadow-overlay"
+            >
+              <button
+                type="button"
+                onClick={() => setShowScholarships(false)}
+                className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F7FA] text-[#52627C] transition-[transform,background-color,color] duration-150 hover:bg-[#EAF0F8] hover:text-[#0B1729] active:scale-95"
+                aria-label="Close scholarships"
+              >
+                <X className="h-5 w-5" />
+              </button>
+
+            <div className="flex items-center gap-3">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-[#1D6AE5]/15 text-[#1D6AE5]">
+                <Award className="h-6 w-6 stroke-[2]" />
+              </span>
+              <div>
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">
+                  SCHOLARSHIPS &amp; FUNDING
+                </p>
+                <h3 className="text-2xl font-bold text-[#0B1729]">
+                  Verified Global Scholarships
+                </h3>
+              </div>
+            </div>
+
+            {/* Country filter tabs */}
+            <div className="mt-5 flex flex-wrap gap-2 border-b border-[#E3E9F2] pb-3">
+              {[
+                { id: "all", label: "All Destinations" },
+                { id: "usa", label: "USA" },
+                { id: "uk", label: "UK" },
+                { id: "germany", label: "Germany" },
+                { id: "canada", label: "Canada" },
+                { id: "australia", label: "Australia" },
+              ].map((tab) => (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setScholarshipFilter(tab.id)}
+                  className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+                    scholarshipFilter === tab.id
+                      ? "bg-[#0B1729] text-white"
+                      : "bg-[#F5F7FA] text-[#52627C] hover:text-[#0B1729]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Scholarship Cards List */}
+            <div className="mt-4 space-y-3.5">
+              {filteredScholarshipsList.map((scholarship) => (
+                <InteractiveCard
+                  key={scholarship.id}
+                  size="default"
+                  className="rounded-[18px] border border-[#E3E9F2] bg-[#F5F7FA]/70 p-4 sm:p-5 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#CBD5E1] hover:bg-white hover:shadow-card"
+                >
+                  <div className="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                      <span className="inline-block rounded-full bg-[#E9F0FB] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D6AE5]">
+                        {scholarship.country}
+                      </span>
+                      <h4 className="mt-1.5 text-[16px] font-bold text-[#0B1729]">
+                        {scholarship.name}
+                      </h4>
+                      <p className="text-xs text-[#52627C]">{scholarship.provider}</p>
+                    </div>
+                    {safeExternalUrl(scholarship.url) ? (
+                      <a
+                        href={safeExternalUrl(scholarship.url)!}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 rounded-full border border-[#E3E9F2] bg-white px-3 py-1.5 text-xs font-semibold text-[#1D6AE5] shadow-xs hover:bg-[#F5F7FA]"
+                      >
+                        Official details <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ) : null}
+                  </div>
+
+                  <div className="mt-3 space-y-1.5 text-xs text-[#2A3A55]">
+                    <p>
+                      <strong className="text-[#0B1729]">Coverage:</strong> {scholarship.coverage}
+                    </p>
+                    <p>
+                      <strong className="text-[#0B1729]">Eligibility:</strong> {scholarship.eligibility}
+                    </p>
+                  </div>
+                </InteractiveCard>
+              ))}
+            </div>
+          </motion.div>
+        </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}

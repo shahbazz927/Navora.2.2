@@ -1,0 +1,56 @@
+export type StudyCountry = {
+  id: string;
+  name: string;
+  code: string;
+  currency: string;
+  region: string;
+  tuitionRange: { min: number; max: number; currency: string };
+  monthlyLivingCost: { min: number; max: number; currency: string };
+  annualLivingCost: { min: number; max: number; currency: string };
+  visaFinancialRequirement: string;
+  breakdown: Record<string, string>;
+  cityNote: string;
+  postStudyRoute: string;
+  postStudyDuration: string;
+  workWhileStudying: string;
+  languageConsiderations: string;
+  scholarshipAvailability: string;
+  careerStrengths: string[];
+  studyStrengths: string[];
+  postStudyEligibility: string;
+  importantWarnings: string[];
+  sourceUrl: string;
+  lastVerified: string;
+};
+
+export type University = {
+  id: string;
+  name: string;
+  countryId: string;
+  city: string;
+  ownership?: string;
+  ownershipSource?: string | null;
+  type?: string;
+  institutionKind?: string;
+  website: string;
+  domain?: string;
+  reputation?: string | null;
+  strengths?: string[];
+  programs?: string[];
+  tuitionByProgram?: string | null;
+  tuitionStatus?: string;
+  entryRequirements?: string | null;
+  languageRequirements?: string | null;
+  scholarships?: string[];
+  sourceUrls?: string[];
+  lastVerified?: string;
+  verificationStatus?: string;
+};
+
+export const COUNTRIES: StudyCountry[];
+export const UNIVERSITIES: University[];
+export const FIELD_MATRIX: Record<string, Record<string, number>>;
+export const BUDGET_RANGES: Array<{ id: string; label: string; maxINR: number | null }>;
+export const FX: Record<string, number>;
+export function annualCostINR(country: StudyCountry): number;
+export function degreeCostINR(country: StudyCountry, years?: number): number;

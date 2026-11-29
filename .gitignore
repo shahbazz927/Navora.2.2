@@ -13,3 +13,4 @@ coverage/
 .vite
 .vercel
 .impeccable
+.wrangler

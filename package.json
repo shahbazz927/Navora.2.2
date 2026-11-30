@@ -10,8 +10,10 @@
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "wrangler deploy",
-    "clean": "rm -rf dist server.js",
+    "clean": "rm -rf dist",
     "lint": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
     "questionbank": "node scripts/build-question-bank.mjs",
     "check:engines": "node scripts/check-engines.mjs"
   },
@@ -37,6 +39,7 @@
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
     "typescript": "^7.0.2",
+    "vitest": "^5.1.2",
     "wrangler": "^4.169.1"
   }
 }

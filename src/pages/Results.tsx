@@ -265,7 +265,7 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
         <SectionHeading
           eyebrow={recommendations.ranked.length ? "Ranked by explainable match" : "Target roles (Building toward)"}
           title={recommendations.ranked.length ? "Your strongest career matches" : "Top roles to prepare for"}
-          description="Every score reflects goal alignment, specialization fit, domain interest, active skills, experience, and education-stage suitability."
+          description="Every score reflects goal alignment, specialization fit, domain interest, active skills, experience, and education-stage suitability. Most of this score comes from the goals and specializations you chose — goal and specialization carry 70 of the 100 points."
         />
         <div className="mt-6 space-y-5">
           {top.map((rec, index) => (

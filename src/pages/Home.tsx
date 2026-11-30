@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import {
   ArrowRight,
-  BookOpen,
   Bot,
   Briefcase,
   Check,
@@ -213,15 +212,6 @@ const globalCountries = [
     image: "/images/study-abroad/dest-australia.jpg",
     alt: "Sydney Opera House in Australia",
   },
-];
-
-const campusCommunity = [
-  { name: "IIT", sub: "" },
-  { name: "NIT", sub: "" },
-  { name: "SRM", sub: "UNIVERSITY" },
-  { name: "BITS Pilani", sub: "" },
-  { name: "Manipal", sub: "ACADEMY" },
-  { name: "VIT", sub: "Vellore Institute of Technology" },
 ];
 
 function BlueCheckBadge({ label }: { label: string }) {
@@ -844,71 +834,6 @@ export default function Home() {
           SECTION 4: EXPLORE GLOBAL STUDIES (INTERACTIVE FINGER-SCRUB SPOTLIGHT)
           ===================================================================== */}
       <GlobalStudiesShowcase countries={globalCountries} />
-
-      {/* =====================================================================
-          SECTION 5: TRUSTED BY STUDENTS & PARENTS ACROSS INDIA (SCROLLING BAR)
-          ===================================================================== */}
-      <section className="bg-white py-6 sm:py-9">
-        <div className="container-content text-center">
-          <h2 className="text-[24px] sm:text-[30px] lg:text-[36px] font-semibold leading-[1.22] tracking-[-0.02em] text-[#0B1729]">
-            Trusted by Students &amp; Parents Across India
-          </h2>
-
-          <div
-            className="marquee-wrapper relative mt-5 overflow-hidden border-y border-[#EDF2FA] py-3 sm:mt-7 sm:py-3.5"
-            aria-label="Campuses explored by students and parents across India"
-          >
-            {/* Soft left and right white fade edges */}
-            <div
-              className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-white to-transparent sm:w-16"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-white to-transparent sm:w-16"
-              aria-hidden="true"
-            />
-
-            <div className="animate-marquee">
-              {[0, 1].map((trackIdx) => (
-                <div
-                  key={trackIdx}
-                  aria-hidden={trackIdx === 1}
-                  className="flex shrink-0 items-center"
-                >
-                  {campusCommunity.map((campus) => (
-                    <div
-                      key={`${trackIdx}-${campus.name}`}
-                      className="flex shrink-0 items-center gap-2.5 border-r border-[#E2EAF4] px-5 text-[#6E7C91] opacity-90 sm:px-8"
-                    >
-                      <span
-                        className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#CBD5E1] bg-[#F8FAFC] text-[#64748B] sm:h-8 sm:w-8"
-                        aria-hidden="true"
-                      >
-                        <BookOpen className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                      </span>
-                      <div className="whitespace-nowrap text-left leading-none">
-                        <span className="block text-[15px] sm:text-[16px] font-semibold tracking-[-0.01em] text-[#5A6A82]">
-                          {campus.name}
-                        </span>
-                        {campus.sub ? (
-                          <span className="mt-0.5 block text-[10px] font-medium uppercase tracking-[0.08em] text-[#7A889C]">
-                            {campus.sub}
-                          </span>
-                        ) : null}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <p className="mt-3 text-[12px] font-normal text-[#64748B]">
-            Independent guidance for students and aspirants targeting top campuses — no official
-            institutional affiliation implied.
-          </p>
-        </div>
-      </section>
 
       {/* =====================================================================
           SECTION 6: FINAL CTA BANNER

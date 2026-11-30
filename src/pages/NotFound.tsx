@@ -1,6 +1,17 @@
+import { useEffect } from "react";
 import { LinkButton } from "../components/ui";
 
 export default function NotFound() {
+  useEffect(() => {
+    const meta = document.createElement("meta");
+    meta.name = "robots";
+    meta.content = "noindex";
+    document.head.appendChild(meta);
+    return () => {
+      document.head.removeChild(meta);
+    };
+  }, []);
+
   return (
     <div className="container-content py-20">
       <div className="mx-auto max-w-xl text-center">

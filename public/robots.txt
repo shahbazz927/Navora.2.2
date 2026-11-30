@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /results
+Disallow: /saved
+Disallow: /roadmap
+Sitemap: https://app.navoraedu.com/sitemap.xml

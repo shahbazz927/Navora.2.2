@@ -711,6 +711,15 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
         }
       : stageScoreAndNote(profile, job.min_year, eligible);
 
+    const STAGE_FIT_MAX = 10;
+    const MAX_SCORE =
+      weights.goal_match +
+      weights.specialization_match +
+      weights.interest_match +
+      weights.skill_match +
+      weights.experience_bonus +
+      STAGE_FIT_MAX;
+
     const contributions: ScoreContribution[] = [
       {
         key: "goal",
@@ -751,7 +760,7 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
         key: "stage",
         label: "Education-stage fit",
         points: stageFit.points,
-        max: 10,
+        max: STAGE_FIT_MAX,
         matched: effectiveYearStage && !wrongLicense ? [stageName(effectiveYearStage)] : [],
       },
     ];
@@ -759,7 +768,8 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
     let rawScore = contributions.reduce((sum, entry) => sum + entry.points, 0);
     if (wrongLicense) rawScore = Math.max(0, rawScore - 25);
     if (weakEvidence) rawScore = Math.min(rawScore, 20);
-    const score = clamp(rawScore, 0, bank.scoringLogic.max_score);
+    const scaled = MAX_SCORE > 0 ? Math.round((rawScore / MAX_SCORE) * 100) : 0;
+    const score = clamp(scaled, 0, 100);
 
     const matchCategory = categoryForScore(score, eligible);
 

@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Delegated: React + TypeScript + Vite + Tailwind CSS + Supabase (PostgreSQL, Auth, Edge Functions) + Gemini for the AI mentor, deployed on Vercel. This is the stack named in the brief; the user delegated implementation detail within it.
+Delegated: React + TypeScript + Vite + Tailwind CSS + Supabase (PostgreSQL, Auth, Edge Functions) + Gemini for the AI mentor, deployed on Cloudflare. This is the stack named in the brief; the user delegated implementation detail within it.
 
 ## Users
 
@@ -28,13 +28,13 @@ Students arrive on mobile and desktop, often in low-focus moments. They complete
 
 ## Capabilities and Constraints
 
-Five assessment stages (11th, 12th, college/graduation, recent graduate, parent); six streams; twelve degree categories with courses and duration-derived academic years; six stage templates plus a seven-question recent-graduate template; four parent sub-sections. A degree-specific job library with scoring tags drives top-five ranked matches using fixed weights (goal 40, specialization 30, interest 10, skill 5, experience 5). Dashboard, reports, comparison, roadmap, skills, jobs/internships, colleges, scholarships, entrance exams, global study, AI mentor, history, saved items, profile. Auth via Supabase; roles: Super Admin, Admin, Content Manager, Career Data Manager, Support Staff, Analyst. Payments are deferred: plans and entitlements exist, but no provider is activated and no premium is granted from a frontend click.
+Five assessment stages (11th, 12th, college/graduation, recent graduate, parent); six streams; twelve degree categories with courses and duration-derived academic years; six stage templates plus a seven-question recent-graduate template; four parent sub-sections. A degree-specific job library with scoring tags drives top-five ranked matches using fixed weights (goal 40, specialization 30, interest 10, skill 5, experience 5, education-stage fit 10). Dashboard, reports, comparison, roadmap, skills, jobs/internships, colleges, scholarships, entrance exams, global study, AI mentor, history, saved items, profile. Auth via Supabase; roles: Super Admin, Admin, Content Manager, Career Data Manager, Support Staff, Analyst. Payments are deferred: plans and entitlements exist, but no provider is activated and no premium is granted from a frontend click.
 
 External dependencies that require the user's action: a new Supabase project URL and anon key, Google OAuth configuration, and a Gemini API key set as a server-side secret. Until those exist the app runs in guest/local mode and the AI mentor reports itself unconfigured rather than pretending to work. Factual datasets beyond the supplied question/job source (colleges, scholarships, exams, study destinations) ship as clearly labelled curated sample records with source fields and verification dates, never as verified live facts.
 
 ## Brand Commitments
 
-Name: NAVORA. Tagline: "Navigate Your Future." Voice: calm, credible, specific, never hype. Visual commitments from the brief: premium Apple-inspired interface, white grounds, deep navy typography, elegant blue accents, subtle shadows, refined spacing, smooth purposeful transitions, excellent mobile experience. Typography: Space Grotesk for interface, Instrument Serif for selected editorial headings. Avoid purple-blue gradients, gradient text, excessive glassmorphism, generic AI dashboard styling, repeated icon boxes, decorative card piles, emoji interface icons, fake testimonials, and fake statistics.
+Name: NAVORA. Tagline: "Navigate Your Future." Voice: calm, credible, specific, never hype. Visual commitments from the brief: premium Apple-inspired interface, white grounds, deep navy typography, elegant blue accents, subtle shadows, refined spacing, smooth purposeful transitions, excellent mobile experience. Typography: Inter for all headings, interface controls, and body copy. Avoid purple-blue gradients, gradient text, excessive glassmorphism, generic AI dashboard styling, repeated icon boxes, decorative card piles, emoji interface icons, fake testimonials, and fake statistics.
 
 ## Evidence on Hand
 

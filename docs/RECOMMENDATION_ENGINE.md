@@ -23,9 +23,9 @@ for that degree are considered, including roles that are not yet open to the stu
 | Interest match | 10 | Up to 10, one point per matched interest against role/spec text. |
 | Skill match | 5 | Up to 5, one point per matched core skill. |
 | Experience bonus | 5 | Any experience other than “None yet”. |
+| Education-stage fit | 10 | Full points when your academic year meets the role's minimum stage. |
 
-The configured maximum is 100. The weights sum to 90, so scores cannot reach 100. This source
-inconsistency is preserved; the UI shows the configured maximum.
+The score is normalized as `Math.round((rawScore / MAX_SCORE) * 100)` across all six weights (`MAX_SCORE = 100`), ensuring the percentage scale stays aligned with the configured signal weights.
 
 ## Matching
 

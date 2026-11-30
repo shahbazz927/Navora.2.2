@@ -130,6 +130,8 @@ interface SignUpParams {
   password: string;
   confirmPassword: string;
   role: "student" | "parent";
+  consentAt?: string;
+  consentVersion?: string;
 }
 
 export interface MentorRequestOutcome {
@@ -851,6 +853,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       password,
       confirmPassword,
       role,
+      consentAt,
+      consentVersion,
     }: SignUpParams): Promise<AuthResult> => {
       const check = validateSignUpFields({
         name,
@@ -879,6 +883,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
             mobile: normalized.mobile,
             country_code: normalized.countryCode,
             requested_role: role,
+            ...(consentAt ? { consent_at: consentAt } : {}),
+            ...(consentVersion ? { consent_version: consentVersion } : {}),
           },
           emailRedirectTo: `${window.location.origin}/dashboard`,
         },
@@ -904,6 +910,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
           full_name: cleanName,
           mobile: normalized.mobile,
           country_code: normalized.countryCode,
+          ...(consentAt ? { consent_at: consentAt } : {}),
+          ...(consentVersion ? { consent_version: consentVersion } : {}),
         });
         await hydrateSupabaseUser(data.session.user);
       }

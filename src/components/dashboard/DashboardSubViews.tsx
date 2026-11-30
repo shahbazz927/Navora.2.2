@@ -17,6 +17,7 @@ import {
   Video,
 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
+import { CONTACT_EMAIL } from "../../lib/contact";
 import { formatDate, formatSalary, titleCase } from "../../lib/utils";
 import { getDegree, getJob, questionBank } from "../../services/questionBank";
 import type { CareerRecommendation, Job, SkillGapItem, StageId } from "../../types";
@@ -808,7 +809,7 @@ export function CareerMentorSubView() {
                   <Check className="h-4 w-4" />
                   {submittedInfo.persistedToDb
                     ? "Saved to your account for human mentor review."
-                    : "Recorded locally. Email guidance@navora.in directly for follow-up if using local mode."}
+                    : `Recorded locally. Email ${CONTACT_EMAIL} directly for follow-up if using local mode.`}
                 </motion.p>
               ) : null}
             </AnimatePresence>

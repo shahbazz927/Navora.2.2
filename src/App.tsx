@@ -17,10 +17,12 @@ const Courses = lazy(() => import("./pages/Courses"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
 const Mentor = lazy(() => import("./pages/Mentor"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 const Results = lazy(() => import("./pages/Results"));
 const Roadmap = lazy(() => import("./pages/Roadmap"));
 const Saved = lazy(() => import("./pages/Saved"));
 const StudyAbroad = lazy(() => import("./pages/StudyAbroad"));
+const Terms = lazy(() => import("./pages/Terms"));
 const UniversityDetail = lazy(() => import("./pages/UniversityDetail"));
 
 export default function App() {
@@ -66,6 +68,8 @@ export default function App() {
             <Route path="mentor" element={<Mentor />} />
             <Route path="blog" element={<Blog />} />
             <Route path="about" element={<About />} />
+            <Route path="privacy" element={<Privacy />} />
+            <Route path="terms" element={<Terms />} />
             <Route path="study-abroad" element={<StudyAbroad />} />
             <Route path="study-abroad/universities/:universityId" element={<UniversityDetail />} />
             <Route path="*" element={<NotFound />} />

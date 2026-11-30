@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, Calendar, CheckCircle2, Clock, MessageSquare, UserCheck, Video } from "lucide-react";
 import { AppleStaggerGroup, AppleStaggerItem } from "../components/AppleTextReveal";
@@ -7,6 +8,7 @@ import { MentorRequestsSkeleton } from "../components/Skeletons";
 import { Badge, Button, LinkButton } from "../components/ui";
 import { InteractiveCard } from "../components/InteractiveCard";
 import { useApp } from "../context/AppContext";
+import { CONTACT_EMAIL } from "../lib/contact";
 import { APPLE_EASE, DURATIONS } from "../lib/motion";
 import { formatDate } from "../lib/utils";
 
@@ -29,18 +31,10 @@ const HUMAN_MENTORS = [
   {
     name: "Azhar",
     role: "Finance & Higher Education Advisor",
-    credentials: "BBA (Osmania University), MS Business Finance (RTU)",
-    focus: "Finance Careers, College ROI, Budget Planning & PG Pathways",
+    credentials: "BBA (Osmania University), MS Business Finance (Riga Technical University, Latvia)",
+    focus: "Finance Careers, European Study-Abroad Planning, College ROI & PG Pathways",
     languages: "English, Hindi",
     format: "1-on-1 Video Call · 15 min free",
-  },
-  {
-    name: "Navora Engineering & Tech Advisory",
-    role: "Software & STEM Pathway Mentors",
-    credentials: "Industry Engineers & Academic Counselors",
-    focus: "B.Tech/BCA Roadmaps, Internships, Portfolios & Skill Gaps",
-    languages: "English, Hindi",
-    format: "1-on-1 Video Call & Written Review",
   },
 ];
 
@@ -54,6 +48,7 @@ export default function Mentor() {
   const [topic, setTopic] = useState("Discuss my Assessment Results");
   const [preferredMentor, setPreferredMentor] = useState(HUMAN_MENTORS[0].name);
   const [question, setQuestion] = useState("");
+  const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submittedInfo, setSubmittedInfo] = useState<{ persistedToDb: boolean } | null>(null);
@@ -68,6 +63,10 @@ export default function Mentor() {
     if (!name.trim() || !question.trim()) return;
     if (!isValidContact(contact)) {
       setErrorMsg("Please enter a valid email address or 7–15 digit WhatsApp number.");
+      return;
+    }
+    if (!agreed) {
+      setErrorMsg("Please confirm the age and privacy policy agreement before submitting.");
       return;
     }
 
@@ -135,7 +134,7 @@ export default function Mentor() {
           <h2 className="text-[21px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.02em] text-[#0B1729]">
             Human Guidance Team
           </h2>
-          <AppleStaggerGroup className="mt-4 grid gap-4 md:grid-cols-3">
+          <AppleStaggerGroup className="mt-4 grid gap-4 md:grid-cols-2">
             {HUMAN_MENTORS.map((m) => (
               <AppleStaggerItem key={m.name} className="flex">
                 <InteractiveCard
@@ -267,13 +266,30 @@ export default function Mentor() {
                   <span>
                     {submittedInfo.persistedToDb
                       ? "Your question has been saved to your NAVORA account for human mentor review."
-                      : "Your question has been recorded locally. Sign in or email guidance@navora.in for advisor follow-up."}
+                      : `Your question has been recorded locally. Sign in or email ${CONTACT_EMAIL} for advisor follow-up.`}
                   </span>
                 </motion.div>
               ) : null}
             </AnimatePresence>
 
-            <Button type="submit" disabled={submitting} loading={submitting}>
+            <label className="flex items-start gap-2 text-xs text-[#334663]">
+              <input
+                type="checkbox"
+                checked={agreed}
+                required
+                onChange={(e) => setAgreed(e.target.checked)}
+                className="mt-0.5"
+              />
+              <span>
+                I am 18 or older, or my parent or guardian agrees to my using NAVORA. I have read the{" "}
+                <Link to="/privacy" className="underline">
+                  privacy policy
+                </Link>
+                .
+              </span>
+            </label>
+
+            <Button type="submit" disabled={submitting || !agreed} loading={submitting}>
               {submitting ? "Submitting…" : "Send Question to Mentor"}
             </Button>
           </form>

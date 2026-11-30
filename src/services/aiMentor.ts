@@ -9,8 +9,13 @@ export interface MentorMessage {
   content: string;
 }
 
+export type MentorProfileSummary = Pick<
+  AssessmentProfile,
+  "stage" | "streamLabel" | "degreeName" | "yearStage" | "goals" | "specialization"
+>;
+
 export interface MentorContext {
-  profile?: AssessmentProfile;
+  profile?: MentorProfileSummary;
   topRoles?: { role: string; score: number }[];
   skillGaps?: string[];
 }

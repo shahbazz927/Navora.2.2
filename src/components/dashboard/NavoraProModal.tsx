@@ -34,21 +34,22 @@ export function NavoraProModal({ isOpen, onClose }: NavoraProModalProps) {
     setErrorMsg(null);
     setSaving(true);
     try {
-      if (isSupabaseConfigured && supabase && !user.isGuest) {
-        const { error } = await supabase.from("pro_interest").upsert({
-          user_id: user.id,
-          email: cleanEmail,
-          plan: "navora_pro_waitlist",
-        });
-        if (error) {
-          setErrorMsg(error.message || "Could not record your waitlist interest.");
-          return;
-        }
-      } else {
-        localStorage.setItem(
-          `navora.proInterest.${user.id}`,
-          JSON.stringify({ email: cleanEmail, requestedAt: new Date().toISOString() }),
-        );
+      if (!isSupabaseConfigured || !supabase) {
+        setErrorMsg("The waitlist isn't available right now. Please try again later.");
+        return;
+      }
+      if (user.isGuest) {
+        setErrorMsg("Please sign in first so we can reach you when Pro opens.");
+        return;
+      }
+      const { error } = await supabase.from("pro_interest").upsert({
+        user_id: user.id,
+        email: cleanEmail,
+        plan: "navora_pro_waitlist",
+      });
+      if (error) {
+        setErrorMsg(error.message || "Could not record your waitlist interest.");
+        return;
       }
       setSubmitted(true);
     } finally {
@@ -100,10 +101,13 @@ export function NavoraProModal({ isOpen, onClose }: NavoraProModalProps) {
         </div>
 
         <div className="space-y-4 p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#52627C]">
+            Planned, not final
+          </p>
           <ul className="space-y-2.5 text-xs text-[#1E2F4D]">
             {[
               "Extended 45-minute 1-on-1 human mentor sessions & parent follow-up calls",
-              "Detailed term-by-term portfolio & resume review from domain advisors",
+              "Detailed term-by-term portfolio & resume review checklists",
               "Unlimited saved multi-stage career comparison reports",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2">

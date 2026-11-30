@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, ArrowRight, Calendar, CheckCircle2, Clock, MessageSquare, Video, X } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import { CONTACT_EMAIL } from "../lib/contact";
 import { modalBackdropVariants, modalPanelVariants } from "../lib/motion";
 import { InteractiveButtonCard } from "./InteractiveCard";
 
@@ -26,6 +27,7 @@ export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps)
   const [stage, setStage] = useState(latest?.result.profile.stageLabel ?? "Class 12");
   const [topic, setTopic] = useState("Course & Career Direction");
   const [selectedSlot, setSelectedSlot] = useState("Tomorrow • 5:00 PM");
+  const [agreed, setAgreed] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [bookingResult, setBookingResult] = useState<{ persistedToDb: boolean } | null>(null);
@@ -35,6 +37,7 @@ export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps)
     setName(user.isGuest ? "" : user.name);
     setEmail(user.email || "");
     setStage(latest?.result.profile.stageLabel ?? "Class 12");
+    setAgreed(false);
     setErrorMsg(null);
     setBookingResult(null);
   }, [isOpen, user.isGuest, user.name, user.email, latest?.result.profile.stageLabel]);
@@ -55,6 +58,10 @@ export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps)
     }
     if (!isValidContact(email)) {
       setErrorMsg("Enter a valid email address or 7–15 digit WhatsApp number.");
+      return;
+    }
+    if (!agreed) {
+      setErrorMsg("Please confirm the age and privacy policy agreement before submitting.");
       return;
     }
 
@@ -226,10 +233,28 @@ export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps)
                 </div>
               )}
 
+              <label className="flex items-start gap-2 text-xs text-[#334663]">
+                <input
+                  type="checkbox"
+                  checked={agreed}
+                  required
+                  onChange={(e) => setAgreed(e.target.checked)}
+                  className="mt-0.5"
+                />
+                <span>
+                  I am 18 or older, or my parent or guardian agrees to my using NAVORA. I have read
+                  the{" "}
+                  <Link to="/privacy" onClick={onClose} className="underline">
+                    privacy policy
+                  </Link>
+                  .
+                </span>
+              </label>
+
               <div className="pt-2">
                 <button
                   type="submit"
-                  disabled={submitting}
+                  disabled={submitting || !agreed}
                   className="w-full rounded-full bg-[#0B1729] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white shadow-md hover:bg-[#1a2d4b] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   <span>{submitting ? "Submitting request…" : "Submit Call Request"}</span>
@@ -254,8 +279,8 @@ export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps)
                 {bookingResult.persistedToDb
                   ? "It is saved to your NAVORA account while our team confirms your session."
                   : persistenceMode === "supabase"
-                    ? "Sign in to save this request to your cloud profile, or email guidance@navora.in with your preferred slot."
-                    : "Automated calendar/email dispatch is not connected in local mode — please also email guidance@navora.in to confirm your live call."}
+                    ? `Sign in to save this request to your cloud profile, or email ${CONTACT_EMAIL} with your preferred slot.`
+                    : `Automated calendar/email dispatch is not connected in local mode — please also email ${CONTACT_EMAIL} to confirm your live call.`}
               </p>
 
               <div className="rounded-2xl border border-[#E3E9F2] bg-[#F8FAFC] p-4 text-left space-y-2 text-xs text-[#52627C]">

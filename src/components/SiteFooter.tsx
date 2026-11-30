@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Mail, Send, X } from "lucide-react";
+import { CONTACT_EMAIL } from "../lib/contact";
 import { modalBackdropVariants, modalPanelVariants } from "../lib/motion";
 
 export function SiteFooter() {
@@ -11,7 +12,7 @@ export function SiteFooter() {
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
 
-  const mailtoHref = `mailto:guidance@navora.in?subject=${encodeURIComponent(
+  const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(
     `NAVORA Guidance Inquiry from ${name.trim() || "Student"}`,
   )}&body=${encodeURIComponent(
     `Name: ${name.trim()}\nEmail: ${email.trim()}\n\nMessage:\n${message.trim()}`,
@@ -74,6 +75,12 @@ export function SiteFooter() {
               >
                 Contact
               </button>
+              <Link to="/privacy" className="transition-colors hover:text-[#1466E8]">
+                Privacy
+              </Link>
+              <Link to="/terms" className="transition-colors hover:text-[#1466E8]">
+                Terms
+              </Link>
             </nav>
 
             {/* Right: Social Media Icons */}
@@ -174,7 +181,7 @@ export function SiteFooter() {
                 </span>
                 <div>
                   <h2 className="text-[20px] sm:text-[22px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">Contact NAVORA</h2>
-                  <p className="text-xs text-[#52627C]">guidance@navora.in</p>
+                  <p className="text-xs text-[#52627C]">{CONTACT_EMAIL}</p>
                 </div>
               </div>
 
@@ -226,11 +233,11 @@ export function SiteFooter() {
                   <CheckCircle2 className="mx-auto h-10 w-10 text-[#1466E8]" />
                   <p className="mt-3 text-base font-bold text-[#0B1729]">Email draft prepared</p>
                   <p className="mt-1 text-xs leading-5 text-[#52627C]">
-                    Your email client should open with your message addressed to{" "}
+                    Your email app should open. If it doesn&apos;t, write to{" "}
                     <a href={mailtoHref} className="font-semibold text-[#1466E8] underline">
-                      guidance@navora.in
+                      {CONTACT_EMAIL}
                     </a>
-                    . If it did not open automatically, click the address above to send.
+                    .
                   </p>
                 </div>
               )}

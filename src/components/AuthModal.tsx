@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, CheckCircle2, Lock, Mail, Phone, ShieldCheck, User, X } from "lucide-react";
 import { useApp } from "../context/AppContext";
@@ -27,6 +28,7 @@ export function AuthModal({
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [role, setRole] = useState<"student" | "parent">("student");
+  const [agreed, setAgreed] = useState(false);
   const [forgotPasswordMode, setForgotPasswordMode] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
@@ -35,6 +37,7 @@ export function AuthModal({
   useEffect(() => {
     if (isOpen) {
       setMode(initialMode);
+      setAgreed(false);
       setForgotPasswordMode(false);
       setError(null);
       setInfoMessage(null);
@@ -59,6 +62,10 @@ export function AuthModal({
         setError(check.error);
         return;
       }
+      if (!agreed) {
+        setError("Please confirm the age and privacy policy agreement to create an account.");
+        return;
+      }
     } else if (!email.trim() || !password) {
       setError("Please enter both your email address and password.");
       return;
@@ -76,6 +83,8 @@ export function AuthModal({
             password,
             confirmPassword,
             role,
+            consentAt: new Date().toISOString(),
+            consentVersion: "2026-11-30",
           });
     setSubmitting(false);
 
@@ -435,9 +444,29 @@ export function AuthModal({
                 </div>
               )}
 
+              {mode === "signup" && (
+                <label className="flex items-start gap-2 pt-0.5 text-xs text-[#334663]">
+                  <input
+                    type="checkbox"
+                    checked={agreed}
+                    required
+                    onChange={(e) => setAgreed(e.target.checked)}
+                    className="mt-0.5"
+                  />
+                  <span>
+                    I am 18 or older, or my parent or guardian agrees to my using NAVORA. I have
+                    read the{" "}
+                    <Link to="/privacy" onClick={onClose} className="underline">
+                      privacy policy
+                    </Link>
+                    .
+                  </span>
+                </label>
+              )}
+
               <button
                 type="submit"
-                disabled={submitting}
+                disabled={submitting || (mode === "signup" && !agreed)}
                 className="mt-1 w-full rounded-full bg-[#0B1729] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white transition hover:bg-[#162948] disabled:opacity-60"
               >
                 {submitting

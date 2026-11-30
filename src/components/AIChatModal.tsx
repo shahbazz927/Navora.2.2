@@ -62,7 +62,16 @@ export function AIChatModal({ isOpen, onClose, onOpenMentorBooking }: AIChatModa
     setLoading(true);
 
     const context = {
-      profile: latest?.result.profile,
+      profile: latest?.result.profile
+        ? {
+            stage: latest.result.profile.stage,
+            streamLabel: latest.result.profile.streamLabel,
+            degreeName: latest.result.profile.degreeName,
+            yearStage: latest.result.profile.yearStage,
+            goals: latest.result.profile.goals,
+            specialization: latest.result.profile.specialization,
+          }
+        : undefined,
       topRoles:
         latest?.kind === "degree"
           ? latest.result.recommendations.ranked.map((r) => ({ role: r.job.role, score: r.score }))
@@ -226,6 +235,10 @@ export function AIChatModal({ isOpen, onClose, onOpenMentorBooking }: AIChatModa
               <Send className="h-4 w-4" />
             </button>
           </form>
+          <p className="mt-2 text-[11px] leading-4 text-[#52627C]">
+            Your question and a short summary of your profile are sent to Google&apos;s Gemini to
+            write the answer. Don&apos;t type phone numbers or ID numbers.
+          </p>
           <div className="mt-2.5 flex flex-wrap items-center justify-between text-[11px] text-[#52627C]">
             <span>Need human advice instead?</span>
             <button

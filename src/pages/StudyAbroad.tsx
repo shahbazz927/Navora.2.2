@@ -44,6 +44,18 @@ import {
 } from "../components/InteractiveCard";
 import { safeExternalUrl } from "../lib/text";
 
+function daysSince(dateIso: string): number {
+  const t = Date.parse(dateIso);
+  return Number.isNaN(t) ? Infinity : Math.floor((Date.now() - t) / 86_400_000);
+}
+
+function formatAsOf(dateIso: string): string {
+  const t = Date.parse(dateIso);
+  return Number.isNaN(t)
+    ? "date unknown"
+    : new Date(t).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+}
+
 type View = "landing" | "universities" | "explore" | "plan";
 
 const PAGE_SIZE = 12;
@@ -115,35 +127,44 @@ const PRIMARY_DESTINATIONS = [
   },
 ];
 
-// Verified Scholarships database
-const VERIFIED_SCHOLARSHIPS = [
+// Curated scholarships directory
+const SCHOLARSHIPS_TO_EXPLORE = [
   {
     id: "fulbright",
     country: "USA",
     countryId: "usa",
+    level: "Master's",
+    workExperience: "Work experience required (3+ yrs full-time paid)",
+    lastChecked: "2026-11-30",
     name: "Fulbright-Nehru Master's Fellowships",
     provider: "USIEF / US Department of State",
     coverage: "Full tuition, living stipend, airfare & health insurance",
-    eligibility: "Indian graduates with 3+ years professional work experience; leadership potential.",
+    eligibility: "Indian graduates with at least 3 years full-time paid professional work experience; leadership potential.",
     url: "https://www.usief.org.in",
   },
   {
     id: "chevening",
     country: "UK",
     countryId: "uk",
+    level: "Master's",
+    workExperience: "Work experience required (min 2 yrs / 2,800 hrs)",
+    lastChecked: "2026-11-30",
     name: "Chevening Scholarships",
     provider: "UK Foreign, Commonwealth & Development Office",
     coverage: "Fully funded: 100% university tuition fees, monthly living stipend, return flights",
-    eligibility: "Indian passport holders with min 2 years work experience applying to 1-year master's.",
+    eligibility: "Indian passport holders with minimum 2 years (2,800 hours) post-graduation work experience applying to 1-year master's.",
     url: "https://www.chevening.org",
   },
   {
     id: "commonwealth",
     country: "UK",
     countryId: "uk",
+    level: "Master's",
+    workExperience: "No minimum work experience required",
+    lastChecked: "2026-11-30",
     name: "Commonwealth Master's Scholarships",
     provider: "Commonwealth Scholarship Commission",
-    coverage: "Full tuition fees, monthly allowance (£1,347–£1,652/mo), airfare",
+    coverage: "Full tuition fees, monthly allowance (~£1,452–£1,781+/mo depending on London rate), airfare",
     eligibility: "High-achieving students from Commonwealth countries unable to afford UK study.",
     url: "https://cscuk.fcdo.gov.uk",
   },
@@ -151,60 +172,78 @@ const VERIFIED_SCHOLARSHIPS = [
     id: "daad",
     country: "Germany",
     countryId: "germany",
+    level: "Master's",
+    workExperience: "Varies by programme (2 yrs required for EPOS)",
+    lastChecked: "2026-11-30",
     name: "DAAD Study Scholarships for Master's",
     provider: "German Academic Exchange Service",
     coverage: "€992/month living stipend, travel allowance, health insurance",
-    eligibility: "Graduates with excellent academic records in engineering, science & humanities.",
+    eligibility: "Graduates with strong academic records; EPOS development-related tracks require 2+ years professional experience.",
     url: "https://www.daad.de",
   },
   {
     id: "deutschlandstipendium",
     country: "Germany",
     countryId: "germany",
+    level: "Bachelor's & Master's",
+    workExperience: "No work experience required",
+    lastChecked: "2026-11-30",
     name: "Deutschlandstipendium Merit Award",
     provider: "Federal Government & Private Sponsors",
     coverage: "€300/month income-independent merit funding for at least 2 semesters",
-    eligibility: "Outstanding first-year or enrolled students across all disciplines in Germany.",
+    eligibility: "High-achieving first-year or enrolled students across participating German universities.",
     url: "https://www.deutschlandstipendium.de",
   },
   {
     id: "pearson",
     country: "Canada",
     countryId: "canada",
+    level: "Undergraduate",
+    workExperience: "No work experience required (school nomination)",
+    lastChecked: "2026-11-30",
     name: "Lester B. Pearson International Scholarship",
     provider: "University of Toronto",
     coverage: "Full tuition, books, incidental fees, and full residence support for 4 years",
-    eligibility: "Exceptional academic achievers and recognized school leaders applying for undergrad.",
+    eligibility: "Exceptional academic achievers and school leaders nominated by their high school for undergraduate entry.",
     url: "https://future.utoronto.ca/pearson",
   },
   {
     id: "ontario-trillium",
     country: "Canada",
     countryId: "canada",
+    level: "PhD",
+    workExperience: "No work experience required (university nomination)",
+    lastChecked: "2026-11-30",
     name: "Ontario Graduate & Trillium Awards",
     provider: "Government of Ontario & Partner Universities",
-    coverage: "Up to CAD $40,000 per year for international doctoral students",
-    eligibility: "Doctoral students with international top-tier research merit.",
+    coverage: "Trillium: CAD $40,000/yr for international PhD students (OGS: $5,000/term)",
+    eligibility: "Doctoral students (OTS) or graduate students (OGS) nominated at participating Ontario universities.",
     url: "https://www.ouac.on.ca",
   },
   {
     id: "australia-awards",
     country: "Australia",
     countryId: "australia",
+    level: "Master's",
+    workExperience: "Work / leadership experience strengthened for target sectors",
+    lastChecked: "2026-11-30",
     name: "Australia Awards Scholarships",
     provider: "Department of Foreign Affairs and Trade (DFAT)",
     coverage: "Full tuition, return air travel, establishment allowance, contribution to living expenses",
-    eligibility: "Targeted postgraduate applicants with CGPA 7.5+ committed to national development.",
+    eligibility: "Targeted postgraduate applicants committed to national development goals (check current India call).",
     url: "https://www.dfat.gov.au",
   },
   {
     id: "rtp",
     country: "Australia",
     countryId: "australia",
+    level: "Master's by Research & PhD",
+    workExperience: "No work experience required (research track)",
+    lastChecked: "2026-11-30",
     name: "Research Training Program (RTP)",
     provider: "Australian Commonwealth Government",
-    coverage: "Full tuition fee offset + annual living allowance stipend (AUD $30,000+)",
-    eligibility: "Master by Research or PhD candidates at participating Australian universities.",
+    coverage: "Full tuition fee offset + annual living stipend (typically AUD $35,000–$44,000+/year)",
+    eligibility: "Master by Research or PhD candidates admitted at participating Australian universities.",
     url: "https://www.education.gov.au/research-block-grants/research-training-program",
   },
 ];
@@ -264,16 +303,23 @@ function CountryCard({
                 {country.postStudyRoute} · {country.postStudyDuration}
               </p>
             </div>
-            {safeExternalUrl(country.sourceUrl) ? (
-              <a
-                href={safeExternalUrl(country.sourceUrl)!}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-medium text-[#1D6AE5] underline underline-offset-4"
-              >
-                Official source
-              </a>
-            ) : null}
+            <div>
+              {safeExternalUrl(country.sourceUrl) ? (
+                <a
+                  href={safeExternalUrl(country.sourceUrl)!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs font-medium text-[#1D6AE5] underline underline-offset-4"
+                >
+                  Official source
+                </a>
+              ) : null}
+              <p className="mt-1 text-xs text-[#52627C]">
+                Figures as of {formatAsOf(country.lastVerified)}.
+                {daysSince(country.lastVerified) > 90 &&
+                  " These may be out of date. Check the official source before you decide."}
+              </p>
+            </div>
           </div>
 
           <div className="mt-5 grid gap-3 sm:grid-cols-3">
@@ -557,8 +603,8 @@ export default function StudyAbroad() {
   }, []);
 
   const filteredScholarshipsList = useMemo(() => {
-    if (scholarshipFilter === "all") return VERIFIED_SCHOLARSHIPS;
-    return VERIFIED_SCHOLARSHIPS.filter((s) => s.countryId === scholarshipFilter);
+    if (scholarshipFilter === "all") return SCHOLARSHIPS_TO_EXPLORE;
+    return SCHOLARSHIPS_TO_EXPLORE.filter((s) => s.countryId === scholarshipFilter);
   }, [scholarshipFilter]);
 
   const selectedCountryUniversities = useMemo(() => {
@@ -705,8 +751,8 @@ export default function StudyAbroad() {
           </h1>
           <p className="mt-3 max-w-2xl leading-7 text-[#52627C]">
             {uniCountry === "all"
-              ? `Browse ${UNIVERSITIES.length} verified institutions across ${COUNTRIES.length} destinations. Tuition, entry and scholarship details appear only where the source record published them.`
-              : `Showing ${filteredUniversities.length} verified institutions in ${countryName(uniCountry)}. Select any university for admissions, programs and campus details.`}
+              ? `Browse ${UNIVERSITIES.length} institutions across ${COUNTRIES.length} destinations. Tuition, entry and scholarship details appear only where the source record published them.`
+              : `Showing ${filteredUniversities.length} institutions in ${countryName(uniCountry)}. Select any university for admissions, programs and campus details.`}
           </p>
           {uniCountry !== "all" ? (
             <button
@@ -1083,7 +1129,7 @@ export default function StudyAbroad() {
                 Featured Institutions
               </h3>
               <p className="text-xs text-[#52627C]">
-                Verified universities from {COUNTRIES.length} study destinations
+                Universities from {COUNTRIES.length} study destinations
               </p>
             </div>
             <button
@@ -1183,8 +1229,8 @@ export default function StudyAbroad() {
       <section className="container-content pb-14 pt-4 text-center">
         <p className="mx-auto max-w-3xl text-xs leading-6 text-[#52627C]">
           Tuition, living costs, admission requirements and immigration rules can change. NAVORA
-          provides verified decision support, not a guarantee of admission or visa approval. Always
-          verify requirements with relevant university and government authorities.
+          provides planning support, not a guarantee of admission or visa approval. Always verify
+          requirements with relevant university and government authorities.
         </p>
       </section>
 
@@ -1268,7 +1314,7 @@ export default function StudyAbroad() {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[#1D6AE5]">
-                    Verified Institutions
+                    Institutions listed
                   </p>
                   <h4 className="mt-0.5 text-[16px] font-bold text-[#0B1729]">
                     Top Universities in {selectedCountry.name}
@@ -1364,18 +1410,23 @@ export default function StudyAbroad() {
             </div>
 
             <div className="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-[#E3E9F2] pt-4">
-              {safeExternalUrl(selectedCountry.sourceUrl) ? (
-                <a
-                  href={safeExternalUrl(selectedCountry.sourceUrl)!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D6AE5] underline underline-offset-4"
-                >
-                  Official Government Portal <ExternalLink className="h-3 w-3" />
-                </a>
-              ) : (
-                <span />
-              )}
+              <div>
+                {safeExternalUrl(selectedCountry.sourceUrl) ? (
+                  <a
+                    href={safeExternalUrl(selectedCountry.sourceUrl)!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#1D6AE5] underline underline-offset-4"
+                  >
+                    Official Government Portal <ExternalLink className="h-3 w-3" />
+                  </a>
+                ) : null}
+                <p className="mt-1 text-xs text-[#52627C]">
+                  Figures as of {formatAsOf(selectedCountry.lastVerified)}.
+                  {daysSince(selectedCountry.lastVerified) > 90 &&
+                    " These may be out of date. Check the official source before you decide."}
+                </p>
+              </div>
 
               <button
                 type="button"
@@ -1396,7 +1447,7 @@ export default function StudyAbroad() {
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Verified Global Scholarships"
+            aria-label="Scholarships to explore"
             variants={modalBackdropVariants}
             initial="initial"
             animate="animate"
@@ -1430,7 +1481,7 @@ export default function StudyAbroad() {
                   SCHOLARSHIPS &amp; FUNDING
                 </p>
                 <h3 className="text-2xl font-bold text-[#0B1729]">
-                  Verified Global Scholarships
+                  Scholarships to explore
                 </h3>
               </div>
             </div>
@@ -1460,8 +1511,12 @@ export default function StudyAbroad() {
               ))}
             </div>
 
+            <p className="mt-4 text-xs leading-relaxed text-[#52627C]">
+              Many of these are for postgraduate applicants. Undergraduate funding is usually offered by the university itself, so check each university&apos;s website.
+            </p>
+
             {/* Scholarship Cards List */}
-            <div className="mt-4 space-y-3.5">
+            <div className="mt-3.5 space-y-3.5">
               {filteredScholarshipsList.map((scholarship) => (
                 <InteractiveCard
                   key={scholarship.id}
@@ -1470,9 +1525,19 @@ export default function StudyAbroad() {
                 >
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
-                      <span className="inline-block rounded-full bg-[#E9F0FB] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D6AE5]">
-                        {scholarship.country}
-                      </span>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="inline-block rounded-full bg-[#E9F0FB] px-2.5 py-0.5 text-[11px] font-semibold text-[#1D6AE5]">
+                          {scholarship.country}
+                        </span>
+                        <span className="inline-block rounded-full border border-[#DCE6F5] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#2A3A55]">
+                          {scholarship.level}
+                        </span>
+                        {scholarship.workExperience.startsWith("Work experience required") ? (
+                          <span className="inline-block rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-900">
+                            {scholarship.workExperience}
+                          </span>
+                        ) : null}
+                      </div>
                       <h4 className="mt-1.5 text-[16px] font-bold text-[#0B1729]">
                         {scholarship.name}
                       </h4>
@@ -1496,6 +1561,14 @@ export default function StudyAbroad() {
                     </p>
                     <p>
                       <strong className="text-[#0B1729]">Eligibility:</strong> {scholarship.eligibility}
+                    </p>
+                    {!scholarship.workExperience.startsWith("Work experience required") ? (
+                      <p className="text-[#52627C]">
+                        <strong className="text-[#0B1729]">Experience note:</strong> {scholarship.workExperience}
+                      </p>
+                    ) : null}
+                    <p className="text-[11px] text-[#52627C]">
+                      Checked {formatAsOf(scholarship.lastChecked)}.
                     </p>
                   </div>
                 </InteractiveCard>

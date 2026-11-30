@@ -25,7 +25,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-california-institute-of-technology",
@@ -51,7 +51,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-carnegie-mellon-university",
@@ -77,7 +77,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-columbia-university",
@@ -103,7 +103,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-cornell-university",
@@ -129,7 +129,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-dartmouth-college",
@@ -155,7 +155,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-duke-university",
@@ -181,7 +181,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-georgetown-university",
@@ -207,7 +207,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "georgiatech-usa",
@@ -268,7 +268,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-johns-hopkins-university",
@@ -294,7 +294,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-massachusetts-institute-of-technology",
@@ -320,7 +320,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-northwestern-university",
@@ -346,7 +346,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-ohio-state-university",
@@ -372,7 +372,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-pennsylvania-state-university",
@@ -398,7 +398,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-princeton-university",
@@ -424,7 +424,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-purdue-university",
@@ -450,7 +450,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-rice-university",
@@ -476,7 +476,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-stanford-university",
@@ -502,7 +502,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-texas-a-and-m-university",
@@ -528,7 +528,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-arizona",
@@ -554,7 +554,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-california-berkeley",
@@ -580,7 +580,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-california-davis",
@@ -606,7 +606,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-california-irvine",
@@ -632,7 +632,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-california-los-angeles",
@@ -658,7 +658,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-california-san-diego",
@@ -684,7 +684,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-california-santa-barbara",
@@ -710,7 +710,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-chicago",
@@ -736,7 +736,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-florida",
@@ -762,7 +762,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-illinois-urbana-champaign",
@@ -788,7 +788,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-maryland-college-park",
@@ -814,7 +814,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "eth-like-usa2",
@@ -875,7 +875,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-north-carolina-at-chapel-hill",
@@ -901,7 +901,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-notre-dame",
@@ -927,7 +927,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-pennsylvania",
@@ -953,7 +953,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-texas-at-austin",
@@ -979,7 +979,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-virginia",
@@ -1005,7 +1005,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-washington",
@@ -1031,7 +1031,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-university-of-wisconsin-madison",
@@ -1057,7 +1057,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-vanderbilt-university",
@@ -1083,7 +1083,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "usa-yale-university",
@@ -1109,7 +1109,7 @@ export const UNIVERSITIES = [
       "https://nces.ed.gov/collegenavigator/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-arden-university",
@@ -1135,7 +1135,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-bpp-university",
@@ -1161,7 +1161,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-durham-university",
@@ -1187,7 +1187,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-imperial-college-london",
@@ -1213,7 +1213,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-king-s-college-london",
@@ -1239,7 +1239,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-london-school-of-economics-and-political-science",
@@ -1265,7 +1265,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-regent-s-university-london",
@@ -1291,7 +1291,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-richmond-american-university-london",
@@ -1317,7 +1317,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-the-university-of-law",
@@ -1343,7 +1343,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-college-london",
@@ -1369,7 +1369,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-bath",
@@ -1395,7 +1395,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-birmingham",
@@ -1421,7 +1421,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-bristol",
@@ -1447,7 +1447,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-buckingham",
@@ -1473,7 +1473,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-cambridge",
@@ -1499,7 +1499,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uoe",
@@ -1560,7 +1560,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-glasgow",
@@ -1586,7 +1586,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-leeds",
@@ -1612,7 +1612,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-manchester",
@@ -1638,7 +1638,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-nottingham",
@@ -1664,7 +1664,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-oxford",
@@ -1690,7 +1690,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-sheffield",
@@ -1716,7 +1716,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-southampton",
@@ -1742,7 +1742,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-st-andrews",
@@ -1768,7 +1768,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-warwick",
@@ -1794,7 +1794,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uk-university-of-york",
@@ -1820,7 +1820,7 @@ export const UNIVERSITIES = [
       "https://www.officeforstudents.org.uk/advice-and-guidance/regulation/register-of-higher-education-providers/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-booth-university-college",
@@ -1846,7 +1846,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-briercrest-college-and-seminary",
@@ -1872,7 +1872,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-canadian-mennonite-university",
@@ -1898,7 +1898,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-carleton-university",
@@ -1924,7 +1924,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-concordia-university-of-edmonton",
@@ -1950,7 +1950,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-crandall-university",
@@ -1976,7 +1976,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-dalhousie-university",
@@ -2002,7 +2002,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-fairleigh-dickinson-university-vancouver",
@@ -2028,7 +2028,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-mcgill-university",
@@ -2054,7 +2054,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-mcmaster-university",
@@ -2080,7 +2080,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-new-york-institute-of-technology-vancouver",
@@ -2106,7 +2106,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-northeastern-university-vancouver",
@@ -2132,7 +2132,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-queen-s-university",
@@ -2158,7 +2158,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-redeemer-university",
@@ -2184,7 +2184,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-simon-fraser-university",
@@ -2210,7 +2210,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-st-mary-s-university",
@@ -2236,7 +2236,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-the-king-s-university",
@@ -2262,7 +2262,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-trinity-western-university",
@@ -2288,7 +2288,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-tyndale-university",
@@ -2314,7 +2314,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-universite-de-montreal",
@@ -2340,7 +2340,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-universite-laval",
@@ -2366,7 +2366,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-canada-west",
@@ -2392,7 +2392,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-of-alberta",
@@ -2418,7 +2418,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-of-british-columbia",
@@ -2444,7 +2444,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-of-calgary",
@@ -2470,7 +2470,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-of-guelph",
@@ -2496,7 +2496,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-of-manitoba",
@@ -2522,7 +2522,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-of-ottawa",
@@ -2548,7 +2548,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-of-saskatchewan",
@@ -2574,7 +2574,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uoft",
@@ -2635,7 +2635,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-of-waterloo",
@@ -2661,7 +2661,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-university-of-windsor",
@@ -2687,7 +2687,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-western-university",
@@ -2713,7 +2713,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-york-university",
@@ -2739,7 +2739,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "canada-yorkville-university",
@@ -2765,7 +2765,7 @@ export const UNIVERSITIES = [
       "https://www.univcan.ca/universities/member-universities/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-alphacrucis-university-college",
@@ -2791,7 +2791,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-australian-national-university",
@@ -2817,7 +2817,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-avondale-university",
@@ -2843,7 +2843,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-bond-university",
@@ -2869,7 +2869,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-campion-college",
@@ -2895,7 +2895,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-christian-heritage-college",
@@ -2921,7 +2921,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-curtin-university",
@@ -2947,7 +2947,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-deakin-university",
@@ -2973,7 +2973,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-excelsia-university-college",
@@ -2999,7 +2999,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-griffith-university",
@@ -3025,7 +3025,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-la-trobe-university",
@@ -3051,7 +3051,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-macquarie-university",
@@ -3077,7 +3077,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-monash-university",
@@ -3103,7 +3103,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-queensland-university-of-technology",
@@ -3129,7 +3129,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-rmit-university",
@@ -3155,7 +3155,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-torrens-university-australia",
@@ -3181,7 +3181,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-adelaide",
@@ -3207,7 +3207,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-canberra",
@@ -3233,7 +3233,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-divinity",
@@ -3259,7 +3259,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-melbourne",
@@ -3285,7 +3285,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-newcastle",
@@ -3311,7 +3311,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-notre-dame-australia",
@@ -3337,7 +3337,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-queensland",
@@ -3363,7 +3363,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-south-australia",
@@ -3389,7 +3389,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-sydney",
@@ -3415,7 +3415,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-tasmania",
@@ -3441,7 +3441,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-technology-sydney",
@@ -3467,7 +3467,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-western-australia",
@@ -3493,7 +3493,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "australia-university-of-wollongong",
@@ -3519,7 +3519,7 @@ export const UNIVERSITIES = [
       "https://www.teqsa.gov.au/national-register"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "unsw",
@@ -3580,7 +3580,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-berlin-international-university-of-applied-sciences",
@@ -3606,7 +3606,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-bucerius-law-school",
@@ -3632,7 +3632,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-constructor-university",
@@ -3658,7 +3658,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-ebs-university",
@@ -3684,7 +3684,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-esmt-berlin",
@@ -3710,7 +3710,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-frankfurt-school-of-finance-and-management",
@@ -3736,7 +3736,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-free-university-of-berlin",
@@ -3762,7 +3762,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-fresenius-university-of-applied-sciences",
@@ -3788,7 +3788,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-goethe-university-frankfurt",
@@ -3814,7 +3814,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-heidelberg-university",
@@ -3840,7 +3840,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-hertie-school",
@@ -3866,7 +3866,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-hhl-leipzig-graduate-school-of-management",
@@ -3892,7 +3892,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-hmkw-university-of-applied-sciences",
@@ -3918,7 +3918,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-humboldt-university-of-berlin",
@@ -3944,7 +3944,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-iu-international-university-of-applied-sciences",
@@ -3970,7 +3970,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-karlshochschule-international-university",
@@ -3996,7 +3996,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-karlsruhe-institute-of-technology",
@@ -4022,7 +4022,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-ludwig-maximilian-university-of-munich",
@@ -4048,7 +4048,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-macromedia-university",
@@ -4074,7 +4074,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-mediadesign-university",
@@ -4100,7 +4100,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "rwth",
@@ -4161,7 +4161,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-technical-university-of-berlin",
@@ -4187,7 +4187,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "tum",
@@ -4251,7 +4251,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-tu-dresden",
@@ -4277,7 +4277,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-bonn",
@@ -4303,7 +4303,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-cologne",
@@ -4329,7 +4329,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-erlangen-nuremberg",
@@ -4355,7 +4355,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-europe-for-applied-sciences",
@@ -4381,7 +4381,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-freiburg",
@@ -4407,7 +4407,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-gottingen",
@@ -4433,7 +4433,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-hamburg",
@@ -4459,7 +4459,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-leipzig",
@@ -4485,7 +4485,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-mannheim",
@@ -4511,7 +4511,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-munster",
@@ -4537,7 +4537,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-stuttgart",
@@ -4563,7 +4563,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-tubingen",
@@ -4589,7 +4589,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-university-of-wurzburg",
@@ -4615,7 +4615,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-whu-otto-beisheim-school-of-management",
@@ -4641,7 +4641,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "germany-zeppelin-university",
@@ -4667,7 +4667,7 @@ export const UNIVERSITIES = [
       "https://www.hochschulkompass.de/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-aix-marseille-universite",
@@ -4693,7 +4693,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-audencia-business-school",
@@ -4719,7 +4719,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-burgundy-school-of-business",
@@ -4745,7 +4745,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-edhec-business-school",
@@ -4771,7 +4771,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-emlv-business-school",
@@ -4797,7 +4797,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-emlyon-business-school",
@@ -4823,7 +4823,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-escp-business-school",
@@ -4849,7 +4849,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-esdes-business-school",
@@ -4875,7 +4875,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-essca-business-school",
@@ -4901,7 +4901,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-essec-business-school",
@@ -4927,7 +4927,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-excelia-business-school",
@@ -4953,7 +4953,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-grenoble-ecole-de-management",
@@ -4979,7 +4979,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "hecf",
@@ -5040,7 +5040,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-inseec-business-school",
@@ -5066,7 +5066,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-institut-catholique-de-paris",
@@ -5092,7 +5092,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-institut-catholique-de-toulouse",
@@ -5118,7 +5118,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-isc-paris",
@@ -5144,7 +5144,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-kedge-business-school",
@@ -5170,7 +5170,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-montpellier-business-school",
@@ -5196,7 +5196,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-neoma-business-school",
@@ -5222,7 +5222,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-rennes-school-of-business",
@@ -5248,7 +5248,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-skema-business-school",
@@ -5274,7 +5274,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-sorbonne-universite",
@@ -5300,7 +5300,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-toulouse-business-school",
@@ -5326,7 +5326,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-catholique-de-l-ouest",
@@ -5352,7 +5352,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-catholique-de-lille",
@@ -5378,7 +5378,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-claude-bernard-lyon-1",
@@ -5404,7 +5404,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-clermont-auvergne",
@@ -5430,7 +5430,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-cote-d-azur",
@@ -5456,7 +5456,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-bordeaux",
@@ -5482,7 +5482,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-bourgogne",
@@ -5508,7 +5508,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-caen-normandie",
@@ -5534,7 +5534,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-franche-comte",
@@ -5560,7 +5560,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-lille",
@@ -5586,7 +5586,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-lorraine",
@@ -5612,7 +5612,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-montpellier",
@@ -5638,7 +5638,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-nantes",
@@ -5664,7 +5664,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-poitiers",
@@ -5690,7 +5690,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-reims-champagne-ardenne",
@@ -5716,7 +5716,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-rennes",
@@ -5742,7 +5742,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-rouen-normandie",
@@ -5768,7 +5768,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-strasbourg",
@@ -5794,7 +5794,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-toulouse",
@@ -5820,7 +5820,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-de-tours",
@@ -5846,7 +5846,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-grenoble-alpes",
@@ -5872,7 +5872,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-paris-cite",
@@ -5898,7 +5898,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-paris-saclay",
@@ -5924,7 +5924,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "france-universite-psl",
@@ -5950,7 +5950,7 @@ export const UNIVERSITIES = [
       "https://www.enseignementsup-recherche.gouv.fr/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-amsterdam-university-of-applied-sciences",
@@ -5976,7 +5976,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-avans-university-of-applied-sciences",
@@ -6002,7 +6002,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-business-school-netherlands",
@@ -6028,7 +6028,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-eindhoven-university-of-technology",
@@ -6054,7 +6054,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-erasmus-university-rotterdam",
@@ -6080,7 +6080,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-eurocollege-university-of-applied-sciences",
@@ -6106,7 +6106,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-fontys-university-of-applied-sciences",
@@ -6132,7 +6132,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-han-university-of-applied-sciences",
@@ -6158,7 +6158,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-inholland-university-of-applied-sciences",
@@ -6184,7 +6184,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-leiden-university",
@@ -6210,7 +6210,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-loi-university-of-applied-sciences",
@@ -6236,7 +6236,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-maastricht-university",
@@ -6262,7 +6262,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-ncoi-university-of-applied-sciences",
@@ -6288,7 +6288,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-nyenrode-business-university",
@@ -6314,7 +6314,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-open-university-of-the-netherlands",
@@ -6340,7 +6340,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-protestant-theological-university",
@@ -6366,7 +6366,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-radboud-university",
@@ -6392,7 +6392,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-rotterdam-university-of-applied-sciences",
@@ -6418,7 +6418,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-saxion-university-of-applied-sciences",
@@ -6444,7 +6444,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-schoevers-university-of-applied-sciences",
@@ -6470,7 +6470,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-the-hague-university-of-applied-sciences",
@@ -6496,7 +6496,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-tias-school-for-business-and-society",
@@ -6522,7 +6522,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-tilburg-university",
@@ -6548,7 +6548,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-tio-university-of-applied-sciences",
@@ -6574,7 +6574,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "tudelft",
@@ -6635,7 +6635,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-university-of-groningen",
@@ -6661,7 +6661,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-university-of-twente",
@@ -6687,7 +6687,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-utrecht-university",
@@ -6713,7 +6713,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-utrecht-university-of-applied-sciences",
@@ -6739,7 +6739,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-vrije-universiteit-amsterdam",
@@ -6765,7 +6765,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-wageningen-university",
@@ -6791,7 +6791,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-webster-university-leiden",
@@ -6817,7 +6817,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-windesheim-university-of-applied-sciences",
@@ -6843,7 +6843,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-wittenborg-university-of-applied-sciences",
@@ -6869,7 +6869,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "netherlands-zuyd-university-of-applied-sciences",
@@ -6895,7 +6895,7 @@ export const UNIVERSITIES = [
       "https://www.duo.nl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-bocconi-university",
@@ -6921,7 +6921,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-campus-bio-medico-university-of-rome",
@@ -6947,7 +6947,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-ecampus-university",
@@ -6973,7 +6973,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-giustino-fortunato-university",
@@ -6999,7 +6999,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-humanitas-university",
@@ -7025,7 +7025,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-iulm-university",
@@ -7051,7 +7051,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-john-cabot-university",
@@ -7077,7 +7077,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-kore-university-of-enna",
@@ -7103,7 +7103,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-luiss-guido-carli",
@@ -7129,7 +7129,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-lumsa-university",
@@ -7155,7 +7155,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-mercatorum-university",
@@ -7181,7 +7181,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-niccolo-cusano-university",
@@ -7207,7 +7207,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-pegaso-university",
@@ -7233,7 +7233,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "polimi",
@@ -7295,7 +7295,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-pontifical-gregorian-university",
@@ -7321,7 +7321,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-pontifical-lateran-university",
@@ -7347,7 +7347,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-sapienza-university-of-rome",
@@ -7373,7 +7373,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-suor-orsola-benincasa-university",
@@ -7399,7 +7399,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-the-american-university-of-rome",
@@ -7425,7 +7425,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-universita-cattolica-del-sacro-cuore",
@@ -7451,7 +7451,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-bari-aldo-moro",
@@ -7477,7 +7477,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-bologna",
@@ -7503,7 +7503,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-cagliari",
@@ -7529,7 +7529,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-catania",
@@ -7555,7 +7555,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-ferrara",
@@ -7581,7 +7581,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-florence",
@@ -7607,7 +7607,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-genoa",
@@ -7633,7 +7633,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-milan",
@@ -7659,7 +7659,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-milano-bicocca",
@@ -7685,7 +7685,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-modena-and-reggio-emilia",
@@ -7711,7 +7711,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-naples-federico-ii",
@@ -7737,7 +7737,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-padua",
@@ -7763,7 +7763,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-palermo",
@@ -7789,7 +7789,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-parma",
@@ -7815,7 +7815,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-pavia",
@@ -7841,7 +7841,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-perugia",
@@ -7867,7 +7867,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-pisa",
@@ -7893,7 +7893,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-rome-link-campus-university",
@@ -7919,7 +7919,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-rome-tor-vergata",
@@ -7945,7 +7945,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-siena",
@@ -7971,7 +7971,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-trento",
@@ -7997,7 +7997,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-turin",
@@ -8023,7 +8023,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-university-of-verona",
@@ -8049,7 +8049,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "italy-vita-salute-san-raffaele-university",
@@ -8075,7 +8075,7 @@ export const UNIVERSITIES = [
       "https://www.mur.gov.it/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-atlantic-technological-university",
@@ -8101,7 +8101,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-dublin-city-university",
@@ -8127,7 +8127,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-maynooth-university",
@@ -8153,7 +8153,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-munster-technological-university",
@@ -8179,7 +8179,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-royal-college-of-surgeons-in-ireland",
@@ -8205,7 +8205,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-south-east-technological-university",
@@ -8231,7 +8231,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-technological-university-dublin",
@@ -8257,7 +8257,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-technological-university-of-the-shannon",
@@ -8283,7 +8283,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "tcd",
@@ -8344,7 +8344,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-university-college-dublin",
@@ -8370,7 +8370,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-university-of-galway",
@@ -8396,7 +8396,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ireland-university-of-limerick",
@@ -8422,7 +8422,7 @@ export const UNIVERSITIES = [
       "https://hea.ie/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-blekinge-institute-of-technology",
@@ -8448,7 +8448,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-chalmers-university-of-technology",
@@ -8474,7 +8474,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-dalarna-university",
@@ -8500,7 +8500,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-gavle-university",
@@ -8526,7 +8526,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-halmstad-university",
@@ -8552,7 +8552,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-jonkoping-university",
@@ -8578,7 +8578,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-karlstad-university",
@@ -8604,7 +8604,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-karolinska-institute",
@@ -8630,7 +8630,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-kristianstad-university",
@@ -8656,7 +8656,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "kth",
@@ -8717,7 +8717,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-linnaeus-university",
@@ -8743,7 +8743,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-lulea-university-of-technology",
@@ -8769,7 +8769,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-lund-university",
@@ -8795,7 +8795,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-malardalen-university",
@@ -8821,7 +8821,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-marie-cederschiold-university",
@@ -8847,7 +8847,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-mid-sweden-university",
@@ -8873,7 +8873,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-newman-institute",
@@ -8899,7 +8899,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-orebro-university",
@@ -8925,7 +8925,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-red-cross-university-college",
@@ -8951,7 +8951,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-sodertorn-university",
@@ -8977,7 +8977,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-sophiahemmet-university",
@@ -9003,7 +9003,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-stockholm-school-of-economics",
@@ -9029,7 +9029,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-stockholm-school-of-mission",
@@ -9055,7 +9055,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-stockholm-university",
@@ -9081,7 +9081,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-swedish-university-of-agricultural-sciences",
@@ -9107,7 +9107,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-umea-university",
@@ -9133,7 +9133,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-university-of-boras",
@@ -9159,7 +9159,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-university-of-gothenburg",
@@ -9185,7 +9185,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-university-of-skovde",
@@ -9211,7 +9211,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-university-west",
@@ -9237,7 +9237,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sweden-uppsala-university",
@@ -9263,7 +9263,7 @@ export const UNIVERSITIES = [
       "https://www.uka.se/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-ansgar-university-college",
@@ -9289,7 +9289,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-betanien-university-college",
@@ -9315,7 +9315,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-bi-norwegian-business-school",
@@ -9341,7 +9341,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-fjellhaug-university-college",
@@ -9367,7 +9367,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-haraldsplass-diaconal-university-college",
@@ -9393,7 +9393,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-hoskolen-for-ledelse-og-teologi",
@@ -9419,7 +9419,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-inland-norway-university-of-applied-sciences",
@@ -9445,7 +9445,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-kristiania-university-college",
@@ -9471,7 +9471,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-lovisenberg-university-college",
@@ -9497,7 +9497,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-mf-norwegian-school-of-theology",
@@ -9523,7 +9523,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-molde-university-college",
@@ -9549,7 +9549,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-nla-university-college",
@@ -9575,7 +9575,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-nord-university",
@@ -9601,7 +9601,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-norwegian-university-of-life-sciences",
@@ -9627,7 +9627,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ntnu",
@@ -9688,7 +9688,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-oslo-metropolitan-university",
@@ -9714,7 +9714,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-ostfold-university-college",
@@ -9740,7 +9740,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-queen-maud-university-college",
@@ -9766,7 +9766,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-uit-the-arctic-university-of-norway",
@@ -9792,7 +9792,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-university-of-agder",
@@ -9818,7 +9818,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-university-of-bergen",
@@ -9844,7 +9844,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-university-of-oslo",
@@ -9870,7 +9870,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-university-of-south-eastern-norway",
@@ -9896,7 +9896,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-university-of-stavanger",
@@ -9922,7 +9922,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-vid-specialized-university",
@@ -9948,7 +9948,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-volda-university-college",
@@ -9974,7 +9974,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "norway-western-norway-university-of-applied-sciences",
@@ -10000,7 +10000,7 @@ export const UNIVERSITIES = [
       "https://hkdir.no/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-antwerp-management-school",
@@ -10026,7 +10026,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-ap-university-of-applied-sciences",
@@ -10052,7 +10052,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-artevelde-university-of-applied-sciences",
@@ -10078,7 +10078,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-ephec",
@@ -10104,7 +10104,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-erasmushogeschool-brussel",
@@ -10130,7 +10130,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-ghent-university",
@@ -10156,7 +10156,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-hasselt-university",
@@ -10182,7 +10182,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-haute-ecole-albert-jacquard",
@@ -10208,7 +10208,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-haute-ecole-de-la-ville-de-liege",
@@ -10234,7 +10234,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-haute-ecole-galilee",
@@ -10260,7 +10260,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-haute-ecole-libre-mosane",
@@ -10286,7 +10286,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-hogeschool-gent",
@@ -10312,7 +10312,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-hogeschool-sint-lucas-brussel",
@@ -10338,7 +10338,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-howest-university-of-applied-sciences",
@@ -10364,7 +10364,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-ichec-brussels-management-school",
@@ -10390,7 +10390,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-institut-des-hautes-etudes-des-communications-sociales",
@@ -10416,7 +10416,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-institut-superieur-de-musique-et-de-pedagogie",
@@ -10442,7 +10442,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-isfsc",
@@ -10468,7 +10468,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-karel-de-grote-hogeschool",
@@ -10494,7 +10494,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ku-leuven",
@@ -10555,7 +10555,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-odisee-university-of-applied-sciences",
@@ -10581,7 +10581,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-pxl-university-of-applied-sciences",
@@ -10607,7 +10607,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-royal-military-academy",
@@ -10633,7 +10633,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-thomas-more-university-of-applied-sciences",
@@ -10659,7 +10659,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-uc-leuven-limburg",
@@ -10685,7 +10685,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-uclouvain",
@@ -10711,7 +10711,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-universite-libre-de-bruxelles",
@@ -10737,7 +10737,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-university-of-antwerp",
@@ -10763,7 +10763,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-university-of-liege",
@@ -10789,7 +10789,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-university-of-mons",
@@ -10815,7 +10815,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-university-of-namur",
@@ -10841,7 +10841,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-vives-university-of-applied-sciences",
@@ -10867,7 +10867,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-vlerick-business-school",
@@ -10893,7 +10893,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "belgium-vrije-universiteit-brussel",
@@ -10919,7 +10919,7 @@ export const UNIVERSITIES = [
       "https://www.vlir.be/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-abat-oliba-ceu-university",
@@ -10945,7 +10945,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-alfonso-x-el-sabio-university",
@@ -10971,7 +10971,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-antonio-de-nebrija-university",
@@ -10997,7 +10997,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-autonomous-university-of-barcelona",
@@ -11023,7 +11023,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-autonomous-university-of-madrid",
@@ -11049,7 +11049,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-camilo-jose-cela-university",
@@ -11075,7 +11075,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-ceu-cardenal-herrera-university",
@@ -11101,7 +11101,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-ceu-san-pablo-university",
@@ -11127,7 +11127,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-complutense-university-of-madrid",
@@ -11153,7 +11153,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-esade-business-school",
@@ -11179,7 +11179,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-ie-university",
@@ -11205,7 +11205,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-iese-business-school",
@@ -11231,7 +11231,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-international-university-of-catalonia",
@@ -11257,7 +11257,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-international-university-of-la-rioja",
@@ -11283,7 +11283,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-loyola-andalusia-university",
@@ -11309,7 +11309,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-mondragon-university",
@@ -11335,7 +11335,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-pontifical-university-comillas",
@@ -11361,7 +11361,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-pontifical-university-of-salamanca",
@@ -11387,7 +11387,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-ramon-llull-university",
@@ -11413,7 +11413,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-universidad-europea-de-madrid",
@@ -11439,7 +11439,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-universidad-francisco-de-vitoria",
@@ -11465,7 +11465,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-a-coruna",
@@ -11491,7 +11491,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-alicante",
@@ -11517,7 +11517,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ub",
@@ -11577,7 +11577,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-castilla-la-mancha",
@@ -11603,7 +11603,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-cordoba",
@@ -11629,7 +11629,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-deusto",
@@ -11655,7 +11655,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-granada",
@@ -11681,7 +11681,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-malaga",
@@ -11707,7 +11707,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-murcia",
@@ -11733,7 +11733,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-navarra",
@@ -11759,7 +11759,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-oviedo",
@@ -11785,7 +11785,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-salamanca",
@@ -11811,7 +11811,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-santiago-de-compostela",
@@ -11837,7 +11837,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-seville",
@@ -11863,7 +11863,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-the-basque-country",
@@ -11889,7 +11889,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-valencia",
@@ -11915,7 +11915,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-valladolid",
@@ -11941,7 +11941,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-vigo",
@@ -11967,7 +11967,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "spain-university-of-zaragoza",
@@ -11993,7 +11993,7 @@ export const UNIVERSITIES = [
       "https://www.educacion.gob.es/ruct/home"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-adam-mickiewicz-university",
@@ -12019,7 +12019,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-agh-university-of-science-and-technology",
@@ -12045,7 +12045,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-akademia-humanistyczno-ekonomiczna-w-lodzi",
@@ -12071,7 +12071,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-collegium-civitas",
@@ -12097,7 +12097,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-collegium-da-vinci",
@@ -12123,7 +12123,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-cracow-university-of-technology",
@@ -12149,7 +12149,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-gdansk-university-of-technology",
@@ -12175,7 +12175,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-jagiellonian-university",
@@ -12201,7 +12201,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-kozminski-university",
@@ -12227,7 +12227,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-krakow-university-of-economics",
@@ -12253,7 +12253,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-lazarski-university",
@@ -12279,7 +12279,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-lodz-university-of-technology",
@@ -12305,7 +12305,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-lower-silesian-university",
@@ -12331,7 +12331,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-maria-curie-skoldowska-university",
@@ -12357,7 +12357,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-medical-university-of-warsaw",
@@ -12383,7 +12383,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-nicolaus-copernicus-university-in-torun",
@@ -12409,7 +12409,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-polish-japanese-academy-of-information-technology",
@@ -12435,7 +12435,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-poznan-university-of-economics-and-business",
@@ -12461,7 +12461,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-poznan-university-of-management-and-business",
@@ -12487,7 +12487,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-poznan-university-of-technology",
@@ -12513,7 +12513,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-silesian-university-in-katowice",
@@ -12539,7 +12539,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-silesian-university-of-technology",
@@ -12565,7 +12565,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-swps-university-of-social-sciences-and-humanities",
@@ -12591,7 +12591,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-university-of-gdansk",
@@ -12617,7 +12617,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-university-of-lodz",
@@ -12643,7 +12643,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-university-of-silesia",
@@ -12669,7 +12669,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uwarsaw",
@@ -12730,7 +12730,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-vizja-university",
@@ -12756,7 +12756,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-warsaw-school-of-economics",
@@ -12782,7 +12782,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-warsaw-school-of-economics-and-law",
@@ -12808,7 +12808,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-warsaw-school-of-information-technology",
@@ -12834,7 +12834,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-warsaw-university-of-technology",
@@ -12860,7 +12860,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-wroclaw-school-of-banking",
@@ -12886,7 +12886,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-wroclaw-university-of-science-and-technology",
@@ -12912,7 +12912,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-wsb-university",
@@ -12938,7 +12938,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-wsiz-university-of-information-technology-and-management",
@@ -12964,7 +12964,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "poland-wyzsza-szkola-ekonomii-i-informatyki-w-lublinie",
@@ -12990,7 +12990,7 @@ export const UNIVERSITIES = [
       "https://polon.nauka.gov.pl/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-ba-school-of-business-and-economics",
@@ -13016,7 +13016,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-daugavpils-university",
@@ -13042,7 +13042,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-eriksson-business-school",
@@ -13068,7 +13068,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-latvia-university-of-life-sciences-and-technologies",
@@ -13094,7 +13094,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-latvian-christian-academy",
@@ -13120,7 +13120,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-liepaja-university",
@@ -13146,7 +13146,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-rezekne-university",
@@ -13172,7 +13172,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-riga-business-school",
@@ -13198,7 +13198,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-riga-international-university-of-economics-and-business-administration",
@@ -13224,7 +13224,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-riga-stradins-university",
@@ -13250,7 +13250,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "rtu",
@@ -13310,7 +13310,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-transport-and-telecommunication-institute",
@@ -13336,7 +13336,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-turiba-university",
@@ -13362,7 +13362,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-university-of-latvia",
@@ -13388,7 +13388,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "latvia-vidzeme-university-of-applied-sciences",
@@ -13414,7 +13414,7 @@ export const UNIVERSITIES = [
       "https://www.aiknc.lv/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-aimst-university",
@@ -13440,7 +13440,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-asia-e-university",
@@ -13466,7 +13466,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "apu",
@@ -13531,7 +13531,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-help-university-college",
@@ -13557,7 +13557,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-international-medical-university",
@@ -13583,7 +13583,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-kdu-university-college",
@@ -13609,7 +13609,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-lincoln-university-college",
@@ -13635,7 +13635,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-management-and-science-university",
@@ -13661,7 +13661,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "monash-my",
@@ -13726,7 +13726,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-new-era-university-college",
@@ -13752,7 +13752,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-segi-university",
@@ -13778,7 +13778,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-southern-university-college",
@@ -13804,7 +13804,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-sunway-university",
@@ -13830,7 +13830,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "taylors",
@@ -13894,7 +13894,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-islam-antarabangsa-malaysia",
@@ -13920,7 +13920,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-kebangsaan-islam-malaysia",
@@ -13946,7 +13946,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-kebangsaan-malaysia",
@@ -13972,7 +13972,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-kuala-lumpur",
@@ -13998,7 +13998,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-malaysia-kelantan",
@@ -14024,7 +14024,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-malaysia-pahang",
@@ -14050,7 +14050,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-malaysia-sabah",
@@ -14076,7 +14076,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-malaysia-sarawak",
@@ -14102,7 +14102,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-malaysia-terengganu",
@@ -14128,7 +14128,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-pertahanan-nasional-malaysia",
@@ -14154,7 +14154,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-putra-malaysia",
@@ -14180,7 +14180,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-sains-malaysia",
@@ -14206,7 +14206,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-sultan-zainal-abidin",
@@ -14232,7 +14232,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "utm",
@@ -14297,7 +14297,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-teknologi-petronas",
@@ -14323,7 +14323,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-tun-abdul-razak",
@@ -14349,7 +14349,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-tun-hussein-onn-malaysia",
@@ -14375,7 +14375,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-universiti-tunku-abdul-rahman",
@@ -14401,7 +14401,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "malaysia-university-of-cyberjaya",
@@ -14427,7 +14427,7 @@ export const UNIVERSITIES = [
       "https://www.mohe.gov.my/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "um",
@@ -14494,7 +14494,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "singapore-erc-institute-of-higher-education",
@@ -14520,7 +14520,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "singapore-institute-of-general-education",
@@ -14546,7 +14546,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "singapore-lasalle-college-of-the-arts",
@@ -14572,7 +14572,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "singapore-methodist-university-college",
@@ -14598,7 +14598,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "singapore-nanyang-academy-of-fine-arts",
@@ -14624,7 +14624,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "ntu",
@@ -14733,7 +14733,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "singapore-shrm-business-school",
@@ -14759,7 +14759,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "singapore-singapore-bible-college",
@@ -14785,7 +14785,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "singapore-singapore-institute-of-management",
@@ -14811,7 +14811,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sit",
@@ -14910,7 +14910,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "sutd",
@@ -14972,7 +14972,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.sg/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-abu-dhabi-university",
@@ -14998,7 +14998,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-ajman-university",
@@ -15024,7 +15024,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-al-ain-university",
@@ -15050,7 +15050,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-al-ghurair-university",
@@ -15076,7 +15076,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "aus",
@@ -15139,7 +15139,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-birkbeck-university-dubai",
@@ -15165,7 +15165,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-bits-pilani-dubai",
@@ -15191,7 +15191,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-curtin-university-dubai",
@@ -15217,7 +15217,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-dubai-medical-college",
@@ -15243,7 +15243,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-em-normandie-dubai",
@@ -15269,7 +15269,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-emirates-aviation-university",
@@ -15295,7 +15295,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-esmod-dubai",
@@ -15321,7 +15321,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "hw-dubai",
@@ -15386,7 +15386,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-istituto-marangoni-dubai",
@@ -15412,7 +15412,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "khalifa",
@@ -15478,7 +15478,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-manipal-academy-of-higher-education-dubai",
@@ -15504,7 +15504,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-middlesex-university-dubai",
@@ -15530,7 +15530,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-mohammed-bin-zayed-space-centre-university",
@@ -15556,7 +15556,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-mohammed-bin-zayed-university-of-artificial-intelligence",
@@ -15582,7 +15582,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-ras-al-khaimah-american-university",
@@ -15608,7 +15608,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-rochester-institute-of-technology-dubai",
@@ -15634,7 +15634,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-saint-joseph-university-dubai",
@@ -15660,7 +15660,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-sp-jain-school-of-global-management-dubai",
@@ -15686,7 +15686,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uaeu",
@@ -15786,7 +15786,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-university-of-sharjah",
@@ -15812,7 +15812,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uae-university-of-wollongong-in-dubai",
@@ -15838,7 +15838,7 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   },
   {
     "id": "uowd",
@@ -15902,6 +15902,6 @@ export const UNIVERSITIES = [
       "https://www.moe.gov.ae/"
     ],
     "lastVerified": "2026-10-22",
-    "verificationStatus": "verified"
+    "verificationStatus": "listed"
   }
 ];

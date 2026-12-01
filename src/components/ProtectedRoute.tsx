@@ -1,7 +1,12 @@
-import { useState, type ReactNode } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useState, type ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Lock, LogIn, ShieldCheck, UserPlus } from "lucide-react";
 import { useApp } from "../context/AppContext";
+import {
+  applyDocumentSeo,
+  normalizePathname,
+  PRIVATE_ROUTE_SEO,
+} from "../lib/seo";
 import { AuthModal } from "./AuthModal";
 import { RouteSkeletonFallback } from "./Skeletons";
 
@@ -11,9 +16,15 @@ interface ProtectedRouteProps {
 }
 
 export function ProtectedRoute({ children, areaLabel = "Career Dashboard" }: ProtectedRouteProps) {
+  const { pathname } = useLocation();
   const { user, authLoading, latest } = useApp();
   const [authOpen, setAuthOpen] = useState(true);
   const [initialMode, setInitialMode] = useState<"signup" | "signin">("signup");
+
+  useEffect(() => {
+    const clean = normalizePathname(pathname);
+    applyDocumentSeo(PRIVATE_ROUTE_SEO[clean] ?? PRIVATE_ROUTE_SEO["/dashboard"]);
+  }, [pathname]);
 
   if (authLoading) {
     return (

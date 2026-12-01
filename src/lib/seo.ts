@@ -1,0 +1,414 @@
+export const CANONICAL_ORIGIN = "https://app.navoraedu.com";
+export const OG_IMAGE_URL = `${CANONICAL_ORIGIN}/og-image.png`;
+export const OG_IMAGE_WIDTH = "1200";
+export const OG_IMAGE_HEIGHT = "630";
+export const OG_IMAGE_ALT = "NAVORA — Your Future. Your Path. Your Next Step. Navigate Your Future.";
+export const SITE_NAME = "NAVORA";
+export const SITE_LOCALE = "en_IN";
+
+export interface RouteSeoMeta {
+  title: string;
+  description: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogType: "website" | "article";
+  ogUrl: string;
+  twitterTitle: string;
+  twitterDescription: string;
+  canonicalUrl?: string;
+  robots: "index, follow" | "noindex, nofollow";
+}
+
+export const STATIC_PUBLIC_SEO: Record<string, RouteSeoMeta> = {
+  "/": {
+    title: "NAVORA | Navigate Your Future with Confidence",
+    description:
+      "Discover career paths, explore courses, plan your education and find global opportunities with NAVORA. Make informed decisions about your future.",
+    ogTitle: "NAVORA | Navigate Your Future with Confidence",
+    ogDescription:
+      "Discover the right courses, career paths and global opportunities with NAVORA.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/`,
+    twitterTitle: "NAVORA | Navigate Your Future with Confidence",
+    twitterDescription:
+      "Discover the right courses, career paths and global opportunities with NAVORA.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/`,
+    robots: "index, follow",
+  },
+  "/assessment": {
+    title: "Career Assessment for Students & Parents | NAVORA",
+    description:
+      "Take NAVORA's stage-aware career assessment for Class 11, Class 12, college, recent graduates, or parents and receive explainable career matches.",
+    ogTitle: "Career Assessment for Students & Parents | NAVORA",
+    ogDescription:
+      "Get explainable career matches and a personalised six-month roadmap tailored to your current education stage.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/assessment`,
+    twitterTitle: "Career Assessment for Students & Parents | NAVORA",
+    twitterDescription:
+      "Stage-aware career assessment for Class 11, Class 12, college students, graduates, and parents.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/assessment`,
+    robots: "index, follow",
+  },
+  "/careers": {
+    title: "Career Library Across 12 Degree Tracks | NAVORA",
+    description:
+      "Explore 162 structured career roles across 12 degree families with salary bands, entry eligibility stages, and core skill expectations.",
+    ogTitle: "Career Library Across 12 Degree Tracks | NAVORA",
+    ogDescription:
+      "Browse 162 structured career profiles with salary ranges, required skills, and academic eligibility.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/careers`,
+    twitterTitle: "Career Library Across 12 Degree Tracks | NAVORA",
+    twitterDescription:
+      "Browse 162 career profiles across Engineering, Management, Finance, Healthcare, Law, Design, and more.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/careers`,
+    robots: "index, follow",
+  },
+  "/courses": {
+    title: "Explore Courses & Undergraduate Degrees | NAVORA",
+    description:
+      "Compare 12 undergraduate degree families, specialisations, course durations, and core skills to connect academic study with real career paths.",
+    ogTitle: "Explore Courses & Undergraduate Degrees | NAVORA",
+    ogDescription:
+      "Discover undergraduate degrees, course durations, and the careers each pathway unlocks.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/courses`,
+    twitterTitle: "Explore Courses & Undergraduate Degrees | NAVORA",
+    twitterDescription:
+      "Compare undergraduate degree pathways, specialisations, and career outcomes on NAVORA.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/courses`,
+    robots: "index, follow",
+  },
+  "/compare": {
+    title: "Compare Career Roles Side by Side | NAVORA",
+    description:
+      "Compare career options side by side across sector, salary range, entry stage, specialisations, and required skills to make confident choices.",
+    ogTitle: "Compare Career Roles Side by Side | NAVORA",
+    ogDescription:
+      "Put career roles side by side to compare salary ranges, academic entry stages, and required skills.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/compare`,
+    twitterTitle: "Compare Career Roles Side by Side | NAVORA",
+    twitterDescription:
+      "Compare career pathways side by side using structured salary and skill benchmarks.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/compare`,
+    robots: "index, follow",
+  },
+  "/study-abroad": {
+    title: "Study Abroad Guide: Costs, Visas & Scholarships | NAVORA",
+    description:
+      "Compare 18 study-abroad destinations by tuition and living costs, visa proof-of-funds rules, post-study work routes, and scholarships with official links.",
+    ogTitle: "Study Abroad Guide: Costs, Visas & Scholarships | NAVORA",
+    ogDescription:
+      "Compare 18 global study destinations with transparent cost benchmarks, visa rules, and official government links.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/study-abroad`,
+    twitterTitle: "Study Abroad Guide: Costs, Visas & Scholarships | NAVORA",
+    twitterDescription:
+      "Compare 18 countries by living costs, visa funds, post-study work rights, and scholarships.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/study-abroad`,
+    robots: "index, follow",
+  },
+  "/mentor": {
+    title: "Human Career Mentors & Guidance Calls | NAVORA",
+    description:
+      "Request a free 15-minute 1-on-1 call or submit a written question to NAVORA's human career mentors for calm, practical guidance.",
+    ogTitle: "Human Career Mentors & Guidance Calls | NAVORA",
+    ogDescription:
+      "Book a free 15-minute 1-on-1 video call or submit a career question to NAVORA's human guidance team.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/mentor`,
+    twitterTitle: "Human Career Mentors & Guidance Calls | NAVORA",
+    twitterDescription:
+      "Speak directly with a human career mentor for structured education and career clarity.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/mentor`,
+    robots: "index, follow",
+  },
+  "/blog": {
+    title: "Education & Career Planning Guides | NAVORA Blog",
+    description:
+      "Read practical guides on Class 10 stream selection, Class 12 entrance strategies, study-abroad ROI, and family career planning.",
+    ogTitle: "Education & Career Planning Guides | NAVORA Blog",
+    ogDescription:
+      "Clear, practical guides on stream choices, entrance planning, college ROI, and studying abroad.",
+    ogType: "article",
+    ogUrl: `${CANONICAL_ORIGIN}/blog`,
+    twitterTitle: "Education & Career Planning Guides | NAVORA Blog",
+    twitterDescription:
+      "Read calm, structured guides on streams, entrance exams, and international study planning.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/blog`,
+    robots: "index, follow",
+  },
+  "/about": {
+    title: "About NAVORA | From Confusion to Confidence",
+    description:
+      "Learn how founders Shahbaz and Azhar built NAVORA to give Indian students and parents calm, transparent, structured career clarity.",
+    ogTitle: "About NAVORA | From Confusion to Confidence",
+    ogDescription:
+      "Built by students to replace noisy career advice with structured questions, transparent trade-offs, and practical next steps.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/about`,
+    twitterTitle: "About NAVORA | From Confusion to Confidence",
+    twitterDescription:
+      "NAVORA doesn't choose your future; it empowers you to build it.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/about`,
+    robots: "index, follow",
+  },
+  "/privacy": {
+    title: "Privacy Policy | NAVORA",
+    description:
+      "Read how NAVORA collects, protects, and limits student and parent data, including third-party processors, under-18 consent, and deletion rights.",
+    ogTitle: "Privacy Policy | NAVORA",
+    ogDescription:
+      "How NAVORA protects student and parent privacy, third-party data handling, and deletion requests.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/privacy`,
+    twitterTitle: "Privacy Policy | NAVORA",
+    twitterDescription:
+      "Transparent privacy practices, under-18 consent safeguards, and account deletion rights at NAVORA.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/privacy`,
+    robots: "index, follow",
+  },
+  "/terms": {
+    title: "Terms of Use | NAVORA",
+    description:
+      "Review NAVORA's Terms of Use, educational planning disclaimers, account responsibilities, and human mentor consultation terms.",
+    ogTitle: "Terms of Use | NAVORA",
+    ogDescription:
+      "Terms of Use, educational guidance scope, and mentor consultation guidelines for NAVORA.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/terms`,
+    twitterTitle: "Terms of Use | NAVORA",
+    twitterDescription:
+      "Terms of Use and educational planning guidelines for NAVORA.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/terms`,
+    robots: "index, follow",
+  },
+};
+
+export const PRIVATE_ROUTE_SEO: Record<string, RouteSeoMeta> = {
+  "/dashboard": {
+    title: "Career Dashboard | NAVORA",
+    description: "Private NAVORA student and parent career planning workspace.",
+    ogTitle: "Career Dashboard | NAVORA",
+    ogDescription: "Private NAVORA student and parent career planning workspace.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/dashboard`,
+    twitterTitle: "Career Dashboard | NAVORA",
+    twitterDescription: "Private NAVORA career planning workspace.",
+    robots: "noindex, nofollow",
+  },
+  "/results": {
+    title: "Assessment Results | NAVORA",
+    description: "Session-specific NAVORA career assessment report.",
+    ogTitle: "Assessment Results | NAVORA",
+    ogDescription: "Session-specific NAVORA career assessment report.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/results`,
+    twitterTitle: "Assessment Results | NAVORA",
+    twitterDescription: "Session-specific NAVORA career assessment report.",
+    robots: "noindex, nofollow",
+  },
+  "/roadmap": {
+    title: "Personalized Roadmap | NAVORA",
+    description: "Private NAVORA six-month career action roadmap.",
+    ogTitle: "Personalized Roadmap | NAVORA",
+    ogDescription: "Private NAVORA six-month career action roadmap.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/roadmap`,
+    twitterTitle: "Personalized Roadmap | NAVORA",
+    twitterDescription: "Private NAVORA six-month career roadmap.",
+    robots: "noindex, nofollow",
+  },
+  "/saved": {
+    title: "Saved Roles & Reports | NAVORA",
+    description: "Private NAVORA saved careers and assessment reports.",
+    ogTitle: "Saved Roles & Reports | NAVORA",
+    ogDescription: "Private NAVORA saved careers and assessment reports.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/saved`,
+    twitterTitle: "Saved Roles & Reports | NAVORA",
+    twitterDescription: "Private NAVORA saved careers and reports.",
+    robots: "noindex, nofollow",
+  },
+};
+
+export const NOT_FOUND_SEO: RouteSeoMeta = {
+  title: "Page Not Found | NAVORA",
+  description: "The requested NAVORA page could not be found.",
+  ogTitle: "Page Not Found | NAVORA",
+  ogDescription: "The requested NAVORA page could not be found.",
+  ogType: "website",
+  ogUrl: `${CANONICAL_ORIGIN}/`,
+  twitterTitle: "Page Not Found | NAVORA",
+  twitterDescription: "The requested NAVORA page could not be found.",
+  robots: "noindex, nofollow",
+};
+
+export interface CareerSeoInput {
+  id: string;
+  role: string;
+  sector: string;
+  min_year: string;
+  salary_lpa: string | [number, number];
+}
+
+export interface UniversitySeoInput {
+  id: string;
+  name: string;
+  city: string;
+  countryName: string;
+}
+
+function formatCareerSalary(value: string | [number, number]): string {
+  if (Array.isArray(value)) {
+    return `₹${value[0]}–${value[1]} LPA`;
+  }
+  return /^[\d.–-]+$/.test(value) ? `₹${value} LPA` : value;
+}
+
+export function buildCareerDetailSeo(
+  job: CareerSeoInput,
+  degreeName?: string,
+): RouteSeoMeta {
+  const url = `${CANONICAL_ORIGIN}/careers/${job.id}`;
+  const degreePart = degreeName ? ` (${degreeName})` : "";
+  const salaryLabel = formatCareerSalary(job.salary_lpa);
+  const title = `${job.role} — Career Path & Salary | NAVORA`;
+  const description = `Explore ${job.role}${degreePart} in ${job.sector}: ${salaryLabel} salary range, entry stage (${job.min_year}), core skills, and pathway details on NAVORA.`;
+  const socialDesc = `${job.role} in ${job.sector} · ${salaryLabel} · Entry from ${job.min_year}.`;
+
+  return {
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: socialDesc,
+    ogType: "article",
+    ogUrl: url,
+    twitterTitle: title,
+    twitterDescription: socialDesc,
+    canonicalUrl: url,
+    robots: "index, follow",
+  };
+}
+
+export function buildUniversityDetailSeo(uni: UniversitySeoInput): RouteSeoMeta {
+  const url = `${CANONICAL_ORIGIN}/study-abroad/universities/${uni.id}`;
+  const title = `${uni.name} — Study Abroad Profile | NAVORA`;
+  const description = `Explore ${uni.name} in ${uni.city}, ${uni.countryName}: official portal links, study context, and admission requirements on NAVORA.`;
+  const socialDesc = `${uni.name} (${uni.city}, ${uni.countryName}) — official university profile and study-abroad context on NAVORA.`;
+
+  return {
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: socialDesc,
+    ogType: "website",
+    ogUrl: url,
+    twitterTitle: title,
+    twitterDescription: socialDesc,
+    canonicalUrl: url,
+    robots: "index, follow",
+  };
+}
+
+export function normalizePathname(pathname: string): string {
+  if (!pathname || pathname === "/") return "/";
+  return pathname.replace(/\/+$/, "") || "/";
+}
+
+export function isPrivatePathname(pathname: string): boolean {
+  const clean = normalizePathname(pathname);
+  return clean in PRIVATE_ROUTE_SEO;
+}
+
+export function resolveStaticRouteSeo(pathname: string): RouteSeoMeta {
+  const clean = normalizePathname(pathname);
+  if (clean in STATIC_PUBLIC_SEO) return STATIC_PUBLIC_SEO[clean];
+  if (clean in PRIVATE_ROUTE_SEO) return PRIVATE_ROUTE_SEO[clean];
+  if (clean.startsWith("/careers/")) {
+    return {
+      title: "Career Role Details | NAVORA",
+      description:
+        "Explore role responsibilities, salary range, required skills, and eligibility timeline on NAVORA.",
+      ogTitle: "Career Role Details | NAVORA",
+      ogDescription:
+        "Inspect role salary benchmarks, required skills, and entry eligibility on NAVORA.",
+      ogType: "article",
+      ogUrl: `${CANONICAL_ORIGIN}${clean}`,
+      twitterTitle: "Career Role Details | NAVORA",
+      twitterDescription:
+        "Inspect role salary benchmarks, required skills, and entry eligibility on NAVORA.",
+      canonicalUrl: `${CANONICAL_ORIGIN}${clean}`,
+      robots: "index, follow",
+    };
+  }
+  if (clean.startsWith("/study-abroad/universities/")) {
+    return {
+      title: "University Profile | NAVORA",
+      description:
+        "Inspect institution location, tuition context, and official-source portal links on NAVORA.",
+      ogTitle: "University Profile | NAVORA",
+      ogDescription:
+        "Explore university context and official institutional links on NAVORA.",
+      ogType: "website",
+      ogUrl: `${CANONICAL_ORIGIN}${clean}`,
+      twitterTitle: "University Profile | NAVORA",
+      twitterDescription:
+        "Explore university context and official institutional links on NAVORA.",
+      canonicalUrl: `${CANONICAL_ORIGIN}${clean}`,
+      robots: "index, follow",
+    };
+  }
+  return NOT_FOUND_SEO;
+}
+
+function upsertMeta(attr: "name" | "property", key: string, content: string): void {
+  let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, key);
+    document.head.appendChild(el);
+  }
+  el.content = content;
+}
+
+function syncCanonicalLink(canonicalUrl: string | undefined): void {
+  const existing = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+  if (!canonicalUrl) {
+    existing?.remove();
+    return;
+  }
+  const link = existing ?? document.createElement("link");
+  link.rel = "canonical";
+  link.href = canonicalUrl;
+  if (!existing) {
+    document.head.appendChild(link);
+  }
+}
+
+export function applyDocumentSeo(meta: RouteSeoMeta): void {
+  document.title = meta.title;
+  upsertMeta("name", "description", meta.description);
+  upsertMeta("name", "robots", meta.robots);
+
+  upsertMeta("property", "og:title", meta.ogTitle);
+  upsertMeta("property", "og:description", meta.ogDescription);
+  upsertMeta("property", "og:type", meta.ogType);
+  upsertMeta("property", "og:url", meta.ogUrl);
+  upsertMeta("property", "og:image", OG_IMAGE_URL);
+  upsertMeta("property", "og:image:width", OG_IMAGE_WIDTH);
+  upsertMeta("property", "og:image:height", OG_IMAGE_HEIGHT);
+  upsertMeta("property", "og:image:alt", OG_IMAGE_ALT);
+  upsertMeta("property", "og:site_name", SITE_NAME);
+  upsertMeta("property", "og:locale", SITE_LOCALE);
+
+  upsertMeta("name", "twitter:card", "summary_large_image");
+  upsertMeta("name", "twitter:title", meta.twitterTitle);
+  upsertMeta("name", "twitter:description", meta.twitterDescription);
+  upsertMeta("name", "twitter:image", OG_IMAGE_URL);
+  upsertMeta("name", "twitter:image:alt", OG_IMAGE_ALT);
+
+  syncCanonicalLink(meta.robots.startsWith("noindex") ? undefined : meta.canonicalUrl);
+}

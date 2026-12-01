@@ -1,8 +1,14 @@
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, ExternalLink, MapPin, ShieldCheck } from "lucide-react";
 import { AppleSectionReveal } from "../components/AppleTextReveal";
 import { Badge, EmptyState, LinkButton } from "../components/ui";
 import { COUNTRIES, UNIVERSITIES, type University } from "../data/studyAbroad.js";
+import {
+  applyDocumentSeo,
+  buildUniversityDetailSeo,
+  NOT_FOUND_SEO,
+} from "../lib/seo";
 import { safeExternalUrl } from "../lib/text";
 
 const countryName = (id: string) => COUNTRIES.find((country) => country.id === id)?.name ?? id;
@@ -33,6 +39,21 @@ function TagGroup({ title, items }: { title: string; items: string[] }) {
 export default function UniversityDetail() {
   const { universityId } = useParams();
   const university: University | undefined = UNIVERSITIES.find((entry) => entry.id === universityId);
+
+  useEffect(() => {
+    if (!university) {
+      applyDocumentSeo(NOT_FOUND_SEO);
+      return;
+    }
+    applyDocumentSeo(
+      buildUniversityDetailSeo({
+        id: university.id,
+        name: university.name,
+        city: university.city,
+        countryName: countryName(university.countryId),
+      }),
+    );
+  }, [university]);
 
   if (!university) {
     return (

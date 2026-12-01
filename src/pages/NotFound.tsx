@@ -1,15 +1,10 @@
 import { useEffect } from "react";
 import { LinkButton } from "../components/ui";
+import { applyDocumentSeo, NOT_FOUND_SEO } from "../lib/seo";
 
 export default function NotFound() {
   useEffect(() => {
-    const meta = document.createElement("meta");
-    meta.name = "robots";
-    meta.content = "noindex";
-    document.head.appendChild(meta);
-    return () => {
-      document.head.removeChild(meta);
-    };
+    applyDocumentSeo(NOT_FOUND_SEO);
   }, []);
 
   return (

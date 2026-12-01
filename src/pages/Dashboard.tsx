@@ -56,6 +56,7 @@ import {
   modalBackdropVariants,
 } from "../lib/motion";
 import { formatDate, titleCase } from "../lib/utils";
+import { applyDocumentSeo, PRIVATE_ROUTE_SEO } from "../lib/seo";
 import { getDegree } from "../services/questionBank";
 import type { CareerRecommendation, RoadmapStageNode, SkillGapItem } from "../types";
 
@@ -147,7 +148,7 @@ export default function Dashboard() {
   }, []);
 
   useEffect(() => {
-    document.title = "Career Dashboard — NAVORA";
+    applyDocumentSeo(PRIVATE_ROUTE_SEO["/dashboard"]);
   }, []);
 
   const stats = useMemo(() => getVerifiedPlatformStats(), []);

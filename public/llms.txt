@@ -1,0 +1,55 @@
+# NAVORA
+
+> Navigate Your Future. — From Confusion to Confidence.
+
+"NAVORA doesn’t choose your future; it empowers you to build it."
+
+NAVORA is an educational and career-guidance web platform built for students and parents. It combines stage-aware structured self-assessments, transparent rule-based career matching over a curated degree-specific job library, six-month skill roadmaps, degree and course comparison, and study-abroad planning grounded in official government sources.
+
+## Intended Audience
+
+- **Class 10 students:** Evaluating Science, Commerce, and Humanities streams after board exams.
+- **Class 12 students:** Shortlisting undergraduate degrees, entrance exams, and backup pathways.
+- **College students (Undergraduate):** Matching specialisations, skills, and internships against eligible entry-level roles across academic years.
+- **Recent graduates:** Identifying open job pathways, skill gaps, and structured next steps.
+- **Parents:** Receiving dedicated, pressure-free parent guidance to support calm academic and financial planning.
+- **Study-abroad applicants:** Comparing international destinations by living costs, tuition benchmarks, visa financial proofs, scholarships, and post-study work rules.
+
+## Core Capabilities & Services
+
+- **Stage-Aware Career Assessment:** Separate question flows for Class 11, Class 12, college/graduation, recent graduates, and parents. Degree recommendations use deterministic, explainable scoring across six weighted signals (goal alignment, specialisation fit, domain interest, active skills, experience, and education-stage fit).
+- **Career Library & Role Details:** 162 structured career profiles across 12 degree families showing sector context, salary bands, minimum academic stage, required skills, and related paths.
+- **Degree & Course Exploration:** Browsable undergraduate degree families, specialisations, core skills, and course durations.
+- **Side-by-Side Career Comparison:** Interactive comparison of roles across salary bands, skill expectations, and stage eligibility.
+- **Study Abroad Guidance:** Country profiles for 18 destinations (USA, UK, Canada, Australia, Germany, France, Netherlands, Italy, Ireland, Sweden, Norway, Belgium, Spain, Poland, Latvia, Malaysia, Singapore, and UAE) with official government source links, as-of verification dates, scholarships to explore, and an institution directory.
+- **Human Career Mentorship:** Free 15-minute introductory 1-on-1 video call requests and written question reviews with founders Shahbaz and Azhar.
+- **Educational Guides:** Practical articles covering stream choice, entrance exam balance, study-abroad ROI, and family career conversations.
+
+## Public Website Pages
+
+- [Home](https://app.navoraedu.com/): Platform overview, journey selector for students and parents, and key discovery tools.
+- [Career Assessment](https://app.navoraedu.com/assessment): Stage-aware guided questionnaire for students and parents.
+- [Career Library](https://app.navoraedu.com/careers): Searchable library of 162 roles across 12 degree tracks.
+- [Courses & Degrees](https://app.navoraedu.com/courses): Undergraduate degree families, durations, and core skills.
+- [Compare Careers](https://app.navoraedu.com/compare): Side-by-side comparison of career tracks.
+- [Study Abroad](https://app.navoraedu.com/study-abroad): 18 destination guides, visa financial proofs, post-study work routes, scholarships, and university directory.
+- [Human Career Mentors](https://app.navoraedu.com/mentor): Meet the mentorship team and request a free 15-minute call or written review.
+- [Career Guides & Blog](https://app.navoraedu.com/blog): Structured articles on academic streams, entrance planning, and global education.
+- [About NAVORA](https://app.navoraedu.com/about): Mission, philosophy, and founders Shahbaz and Azhar.
+- [Privacy Policy](https://app.navoraedu.com/privacy): Data collection, third-party processors, under-18 parental consent, and deletion requests.
+- [Terms of Use](https://app.navoraedu.com/terms): Educational guidance scope and mentor consultation terms.
+
+## Private & User-Specific Routes
+
+The following routes are private or session-specific workspaces and are excluded from search indexing:
+
+- `/dashboard` (authenticated personal career dashboard)
+- `/results` (session-specific assessment report)
+- `/roadmap` (authenticated six-month action plan)
+- `/saved` (authenticated saved roles and reports)
+
+## Official Contact & Resources
+
+- **Official Website:** https://app.navoraedu.com/
+- **Contact Email:** guidance@navoraedu.com
+- **XML Sitemap:** https://app.navoraedu.com/sitemap.xml

@@ -3,6 +3,79 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
+import {
+  buildCareerDetailSeo,
+  buildUniversityDetailSeo,
+  OG_IMAGE_ALT,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
+  PRIVATE_ROUTE_SEO,
+  SITE_LOCALE,
+  SITE_NAME,
+  STATIC_PUBLIC_SEO,
+  type RouteSeoMeta,
+} from './src/lib/seo.ts';
+import {COUNTRIES, UNIVERSITIES} from './src/data/studyAbroad.js';
+
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeHtmlText(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function renderSeoHeadBlock(meta: RouteSeoMeta): string {
+  const lines = [
+    `<title>${escapeHtmlText(meta.title)}</title>`,
+    `    <meta name="description" content="${escapeHtmlAttr(meta.description)}" />`,
+    `    <meta name="robots" content="${escapeHtmlAttr(meta.robots)}" />`,
+  ];
+  if (!meta.robots.startsWith('noindex') && meta.canonicalUrl) {
+    lines.push(`    <link rel="canonical" href="${escapeHtmlAttr(meta.canonicalUrl)}" />`);
+  }
+  lines.push(
+    `    <meta property="og:title" content="${escapeHtmlAttr(meta.ogTitle)}" />`,
+    `    <meta property="og:description" content="${escapeHtmlAttr(meta.ogDescription)}" />`,
+    `    <meta property="og:type" content="${escapeHtmlAttr(meta.ogType)}" />`,
+    `    <meta property="og:url" content="${escapeHtmlAttr(meta.ogUrl)}" />`,
+    `    <meta property="og:image" content="${escapeHtmlAttr(OG_IMAGE_URL)}" />`,
+    `    <meta property="og:image:width" content="${escapeHtmlAttr(OG_IMAGE_WIDTH)}" />`,
+    `    <meta property="og:image:height" content="${escapeHtmlAttr(OG_IMAGE_HEIGHT)}" />`,
+    `    <meta property="og:image:alt" content="${escapeHtmlAttr(OG_IMAGE_ALT)}" />`,
+    `    <meta property="og:site_name" content="${escapeHtmlAttr(SITE_NAME)}" />`,
+    `    <meta property="og:locale" content="${escapeHtmlAttr(SITE_LOCALE)}" />`,
+    `    <meta name="twitter:card" content="summary_large_image" />`,
+    `    <meta name="twitter:title" content="${escapeHtmlAttr(meta.twitterTitle)}" />`,
+    `    <meta name="twitter:description" content="${escapeHtmlAttr(meta.twitterDescription)}" />`,
+    `    <meta name="twitter:image" content="${escapeHtmlAttr(OG_IMAGE_URL)}" />`,
+    `    <meta name="twitter:image:alt" content="${escapeHtmlAttr(OG_IMAGE_ALT)}" />`,
+  );
+  return lines.join('\n');
+}
+
+function writePrerenderedRouteHtml(
+  distDir: string,
+  baseHtml: string,
+  seoBlockRegex: RegExp,
+  routePath: string,
+  meta: RouteSeoMeta,
+): void {
+  const cleanRoute = routePath.replace(/^\/+|\/+$/g, '');
+  if (!cleanRoute) return;
+  const targetDir = path.join(distDir, cleanRoute);
+  fs.mkdirSync(targetDir, {recursive: true});
+  const html = baseHtml.replace(seoBlockRegex, () => renderSeoHeadBlock(meta));
+  fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
+}
 
 export default defineConfig(() => {
   return {
@@ -12,7 +85,7 @@ export default defineConfig(() => {
       tailwindcss(),
       // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
-      // in production builds. Do not remove.
+      // in production builds, and emits static route HTML with accurate SEO/OG tags.
       {
         name: 'copy-unbundled-src-assets',
         apply: 'build',
@@ -20,11 +93,75 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const distDir = path.resolve(import.meta.dirname, 'dist');
-          const srcAssets = path.resolve(import.meta.dirname, 'src/assets');
+          const rootDir = import.meta.dirname;
+          const distDir = path.resolve(rootDir, 'dist');
+          const srcAssets = path.resolve(rootDir, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+
+          const baseIndexPath = path.join(distDir, 'index.html');
+          if (!fs.existsSync(baseIndexPath)) {
+            return;
+          }
+          const baseHtml = fs.readFileSync(baseIndexPath, 'utf8');
+          const seoBlockRegex =
+            /<title>[\s\S]*?<meta\s+name="twitter:image:alt"[^>]*\/?>/;
+          if (!seoBlockRegex.test(baseHtml)) {
+            throw new Error('SEO meta block marker not found in built dist/index.html');
+          }
+
+          for (const [routePath, meta] of Object.entries(STATIC_PUBLIC_SEO)) {
+            if (routePath === '/') continue;
+            writePrerenderedRouteHtml(distDir, baseHtml, seoBlockRegex, routePath, meta);
+          }
+
+          for (const [routePath, meta] of Object.entries(PRIVATE_ROUTE_SEO)) {
+            writePrerenderedRouteHtml(distDir, baseHtml, seoBlockRegex, routePath, meta);
+          }
+
+          const qbPath = path.resolve(rootDir, 'src/data/questionBank.json');
+          if (fs.existsSync(qbPath)) {
+            const qb = JSON.parse(fs.readFileSync(qbPath, 'utf8')) as {
+              degrees: Array<{id: string; name: string}>;
+              jobLibrary: Array<{
+                id: string;
+                degree_id: string;
+                role: string;
+                sector: string;
+                min_year: string;
+                salary_lpa: string | [number, number];
+              }>;
+            };
+            const degreeMap = new Map(qb.degrees.map((d) => [d.id, d.name]));
+            for (const job of qb.jobLibrary) {
+              const meta = buildCareerDetailSeo(job, degreeMap.get(job.degree_id));
+              writePrerenderedRouteHtml(
+                distDir,
+                baseHtml,
+                seoBlockRegex,
+                `/careers/${job.id}`,
+                meta,
+              );
+            }
+          }
+
+          const countryMap = new Map(COUNTRIES.map((c) => [c.id, c.name]));
+          for (const uni of UNIVERSITIES) {
+            const meta = buildUniversityDetailSeo({
+              id: uni.id,
+              name: uni.name,
+              city: uni.city,
+              countryName: countryMap.get(uni.countryId) ?? uni.countryId,
+            });
+            writePrerenderedRouteHtml(
+              distDir,
+              baseHtml,
+              seoBlockRegex,
+              `/study-abroad/universities/${uni.id}`,
+              meta,
+            );
           }
         },
       },

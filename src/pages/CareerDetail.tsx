@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence } from "motion/react";
 import { Link, useParams } from "react-router-dom";
 import { AppleSectionReveal } from "../components/AppleTextReveal";
@@ -6,6 +6,7 @@ import { Badge, Button, EmptyState, LinkButton } from "../components/ui";
 import { InteractiveLinkCard } from "../components/InteractiveCard";
 import { UndoToast } from "../components/UndoToast";
 import { useApp } from "../context/AppContext";
+import { applyDocumentSeo, buildCareerDetailSeo, NOT_FOUND_SEO } from "../lib/seo";
 import { formatSalary, titleCase } from "../lib/utils";
 import { getDegree, getJob, questionBank } from "../services/questionBank";
 import type { SavedCareer } from "../types";
@@ -37,8 +38,17 @@ function Row({ label, value }: { label: string; value: string }) {
 export default function CareerDetail() {
   const { jobId } = useParams();
   const job = getJob(jobId);
+  const degree = job ? getDegree(job.degree_id) : undefined;
   const { isSaved, saveCareer, removeCareer, restoreCareer, saved: savedEntries, latest } = useApp();
   const [undo, setUndo] = useState<SavedCareer | null>(null);
+
+  useEffect(() => {
+    if (!job) {
+      applyDocumentSeo(NOT_FOUND_SEO);
+      return;
+    }
+    applyDocumentSeo(buildCareerDetailSeo(job, degree?.name));
+  }, [job, degree?.name]);
 
   if (!job) {
     return (
@@ -52,7 +62,6 @@ export default function CareerDetail() {
     );
   }
 
-  const degree = getDegree(job.degree_id);
   const saved = isSaved(job.id);
   const personalizedMatch =
     latest?.kind === "degree"

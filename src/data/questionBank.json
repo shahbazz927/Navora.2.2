@@ -1,6 +1,11 @@
 {
   "stages": [
     {
+      "id": "tenth",
+      "label": "In 10th",
+      "flow": "stream"
+    },
+    {
       "id": "eleventh",
       "label": "In 11th",
       "flow": "stream"
@@ -24,6 +29,88 @@
       "id": "parent",
       "label": "Parent",
       "flow": "parent"
+    }
+  ],
+  "tenthQuestions": [
+    {
+      "id": "c10_q1",
+      "text": "Which school subjects do you enjoy or feel strongest in right now?",
+      "options": [
+        "Mathematics",
+        "Science (Physics, Chemistry, Biology)",
+        "Social Studies (History, Civics, Geography)",
+        "English or Languages",
+        "Computer Applications / IT",
+        "Art, Music, or Practical Subjects",
+        "Not sure yet"
+      ],
+      "type": "multi_max3"
+    },
+    {
+      "id": "c10_q2",
+      "text": "Which Class 11 stream direction are you most curious about exploring?",
+      "options": [
+        "Science (Physics, Chemistry, Maths / Biology)",
+        "Commerce (Accounts, Business, Economics)",
+        "Arts and Humanities (History, Psychology, Political Science, Languages)",
+        "Vocational or Skill-Based Track (IT, Healthcare, Design, Hospitality)",
+        "Open to more than one stream",
+        "Not sure yet — help me compare all options"
+      ],
+      "type": "single"
+    },
+    {
+      "id": "c10_q3",
+      "text": "How do you feel about continuing with Mathematics after Class 10?",
+      "options": [
+        "I enjoy Maths and want to keep it in Class 11–12",
+        "I am comfortable enough with Maths to keep it as an option",
+        "I prefer paths without heavy Maths if possible",
+        "Not sure yet"
+      ],
+      "type": "single"
+    },
+    {
+      "id": "c10_q4",
+      "text": "What kinds of activities and topics do you enjoy most?",
+      "options": [
+        "Solving logical puzzles, coding, or working with technology",
+        "Science experiments, understanding health, nature, or how things work",
+        "Understanding business, money, numbers, or organizing people",
+        "Reading, writing, debating, or current affairs",
+        "Drawing, visual design, storytelling, or media",
+        "Hands-on building, fixing, or practical everyday skills",
+        "Helping, mentoring, or supporting people",
+        "Not sure yet"
+      ],
+      "type": "multi_max3"
+    },
+    {
+      "id": "c10_q5",
+      "text": "How do you prefer learning and working on school tasks?",
+      "options": [
+        "Step-by-step problem solving and numerical reasoning",
+        "Observing, experimenting, and lab or real-world investigations",
+        "Reading, expressing ideas in writing, and group discussions",
+        "Creating visual projects, designs, or practical prototypes",
+        "Hands-on workshops, teamwork, and applied tasks",
+        "Still figuring out my learning style"
+      ],
+      "type": "single"
+    },
+    {
+      "id": "c10_q6",
+      "text": "Which broad career areas sound interesting to explore after school?",
+      "options": [
+        "Engineering, Software, or Technology",
+        "Medicine, Healthcare, or Life Sciences",
+        "Finance, Accounting, Business, or Entrepreneurship",
+        "Law, Civil Services, Journalism, or Psychology",
+        "Design, Architecture, Animation, or Media",
+        "Applied Skills, Hospitality, Aviation, Sports, or Social Work",
+        "Not sure yet — show me balanced stream options"
+      ],
+      "type": "multi_max3"
     }
   ],
   "streams": [
@@ -2230,9 +2317,9 @@
         },
         {
           "id": "sy_q4",
-          "text": "What is your strongest skill right now?",
+          "text": "What are your strongest skills right now?",
           "bank": "K",
-          "type": "single"
+          "type": "multi"
         },
         {
           "id": "sy_q5",
@@ -2318,9 +2405,9 @@
         },
         {
           "id": "ty_q4",
-          "text": "What is your strongest skill?",
+          "text": "What are your strongest skills?",
           "bank": "K",
-          "type": "single"
+          "type": "multi"
         },
         {
           "id": "ty_q5",
@@ -2385,9 +2472,9 @@
         },
         {
           "id": "fry_q4",
-          "text": "What is your strongest selling point?",
+          "text": "What are your strongest selling points?",
           "bank": "K",
-          "type": "single"
+          "type": "multi"
         },
         {
           "id": "fry_q5",
@@ -2486,9 +2573,9 @@
         },
         {
           "id": "finy_q4",
-          "text": "What is your strongest selling point?",
+          "text": "What are your strongest selling points?",
           "bank": "K",
-          "type": "single"
+          "type": "multi"
         },
         {
           "id": "finy_q5",
@@ -2598,9 +2685,9 @@
         },
         {
           "id": "rg_q5",
-          "text": "What is your strongest selling point?",
+          "text": "What are your strongest selling points?",
           "bank": "K",
-          "type": "single"
+          "type": "multi"
         },
         {
           "id": "rg_q6",
@@ -5475,11 +5562,13 @@
   ],
   "scoringLogic": {
     "weights": {
-      "goal_match": 40,
-      "specialization_match": 30,
-      "interest_match": 10,
-      "skill_match": 5,
-      "experience_bonus": 5
+      "goal_match": 15,
+      "specialization_match": 10,
+      "interest_match": 30,
+      "skill_match": 25,
+      "stage_fit": 10,
+      "experience_bonus": 5,
+      "exam_match": 5
     },
     "max_score": 100,
     "year_filter": {
@@ -5493,10 +5582,11 @@
       ]
     },
     "notes": [
-      "Weights are preserved exactly as specified in the source prompt.",
-      "The Job Library document describes goal and specialization as High, interests and skills as Medium, and experience as Low. It does not restate numeric weights; the numeric weights are the ones supplied in the build brief and are preserved here unchanged.",
+      "Approved NAVORA v3 100-point allocation: Interest (30), Skill (25), Goal (15) + Specialization (10), Education Stage Fit (10), Experience (5), Entrance Exam (5).",
+      "Active-question normalization divides earned points by ActiveMax (the sum of weights for questions actually shown to the student).",
+      "Explicit 'None yet' and 'Not sure' responses earn 0 points while keeping their slot weight in ActiveMax.",
       "A role's min_year of 'second_year' is available from second year onward; 'final_year' from final year onward; 'recent_graduate' only after graduation.",
-      "Roles beyond the current stage are hidden from the ranked list and may be shown separately as future roles."
+      "Roles beyond the current stage are tracked separately as future roles and never hidden from career discovery."
     ]
   }
 }

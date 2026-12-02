@@ -19,9 +19,9 @@ export function ResultPreview() {
         </div>
 
         <div className="space-y-3 px-5 py-5 sm:px-6">
-          <ScoreBar label="Goal fit" points={32} max={40} />
-          <ScoreBar label="Specialisation" points={24} max={30} />
-          <ScoreBar label="Interest" points={8} max={10} />
+          <ScoreBar label="Interest match" points={27} max={30} />
+          <ScoreBar label="Skill readiness" points={20} max={25} />
+          <ScoreBar label="Goal + Specialization" points={22} max={25} />
           <div className="flex flex-wrap gap-2 pt-1">
             <span className="rounded-full border border-positive/20 bg-positive/10 px-2.5 py-0.5 text-[11px] font-medium text-positive">
               Open now

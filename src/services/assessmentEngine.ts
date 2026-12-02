@@ -1,13 +1,16 @@
 import type {
   AnswerValue,
+  AssessmentAnswers,
   AssessmentInput,
   AssessmentProfile,
   BankCode,
   ParentGuidance,
   Question,
   QuestionBank,
+  SignalBucketName,
   StageId,
   StreamGuidance,
+  StreamOptionRecommendation,
   YearStageId,
 } from "../types";
 import { anyMatch, matches, normalise, unique } from "../lib/text.ts";
@@ -30,28 +33,66 @@ const BANK_FIELD: Record<BankCode, keyof Buckets> = {
   X: "exams",
 };
 
+const BANK_TO_BUCKET: Record<BankCode, SignalBucketName> = {
+  S: "specialization",
+  I: "interest",
+  K: "skill",
+  E: "experience",
+  G: "goal",
+  X: "exam",
+};
+
 export interface QuestionSelection {
   stage: StageId;
   streamId?: string;
+  degreeId?: string;
+  course?: string;
   yearStage?: YearStageId;
   parentSectionId?: string;
+  answers?: AssessmentAnswers;
 }
 
-export function selectQuestions(bank: QuestionBank, selection: QuestionSelection): Question[] {
-  switch (selection.stage) {
-    case "eleventh":
-      return bank.streams.find((s) => s.id === selection.streamId)?.eleventh_questions ?? [];
-    case "twelfth":
-      return bank.streams.find((s) => s.id === selection.streamId)?.twelfth_questions ?? [];
-    case "graduation":
-      return bank.stageTemplates.find((t) => t.id === selection.yearStage)?.questions ?? [];
-    case "recent_graduate":
-      return bank.stageTemplates.find((t) => t.id === "recent_graduate")?.questions ?? [];
-    case "parent":
-      return bank.parentSections.find((p) => p.id === selection.parentSectionId)?.questions ?? [];
-    default:
-      return [];
-  }
+const GRAD_INTEREST_QUESTION: Question = {
+  id: "fu_grad_interests",
+  text: "Which work areas or topics in your degree interest you most?",
+  bank: "I",
+  type: "multi_max3",
+  extra_options: ["Not sure yet"],
+};
+
+const COLLEGE_EXAMS_QUESTION: Question = {
+  id: "fu_college_exams",
+  text: "Which entrance exam, test, or certification are you preparing for or planning?",
+  bank: "X",
+  type: "multi",
+  extra_options: ["None yet"],
+};
+
+export function filterExamOptionsForCourseStage(
+  options: string[],
+  degreeId?: string,
+  course?: string,
+  _yearStage?: YearStageId,
+): string[] {
+  const c = (course ?? "").toLowerCase();
+  return options.filter((opt) => {
+    const lower = opt.toLowerCase().trim();
+    if (degreeId === "business_management" && lower === "ipmat") {
+      return c.includes("integrated mba");
+    }
+    if (degreeId === "other_professional" && lower === "nchmct jee") {
+      return !(c.includes("hotel management") || c.includes("culinary"));
+    }
+    if (degreeId === "medicine_healthcare" && c) {
+      if (lower.includes("neet-pg") || lower.includes("usmle")) {
+        return c.includes("mbbs") || c.includes("bds") || c.includes("bams");
+      }
+      if (lower === "gpat") {
+        return c.includes("pharm");
+      }
+    }
+    return true;
+  });
 }
 
 function toList(value: AnswerValue | undefined): string[] {
@@ -69,17 +110,116 @@ function first(value: AnswerValue | undefined): string | undefined {
   return toList(value)[0];
 }
 
+function shouldShowExamFollowUp(answers: AssessmentAnswers | undefined): boolean {
+  if (!answers) return false;
+  const triggerIds = [
+    "fy_q3",
+    "sy_q3",
+    "ty_q3_goal",
+    "fry_q3",
+    "fry_q5",
+    "finy_q1",
+    "finy_q3",
+    "rg_q2",
+    "rg_q3",
+    "rg_q6",
+  ];
+  const combined = triggerIds.flatMap((id) => toList(answers[id])).join(" | ");
+  if (!combined) return false;
+  return /m\.?tech|ms abroad|study\b.*abroad|mba|gate|psu|government|upsc|psc|ssc|pg specialization|mca|ca,\s*cma|cfa|banking|m\.?sc|phd|teaching|net\b|tet\b|judiciary|llm|civil services|m\.?des|higher studies|m\.?ed|diploma|usmle|plab|preparing for exams|preparing for entrance|low exam score/i.test(
+    combined,
+  );
+}
+
+export function evaluateAssessmentFlow(
+  bank: QuestionBank,
+  selection: QuestionSelection,
+): Question[] {
+  switch (selection.stage) {
+    case "tenth":
+      return bank.tenthQuestions ?? [];
+    case "eleventh":
+      return bank.streams.find((s) => s.id === selection.streamId)?.eleventh_questions ?? [];
+    case "twelfth":
+      return bank.streams.find((s) => s.id === selection.streamId)?.twelfth_questions ?? [];
+    case "parent":
+      return bank.parentSections.find((p) => p.id === selection.parentSectionId)?.questions ?? [];
+    case "graduation":
+    case "recent_graduate": {
+      const effectiveYear: YearStageId | undefined =
+        selection.stage === "recent_graduate" ? "recent_graduate" : selection.yearStage;
+      if (!effectiveYear) return [];
+      const template = bank.stageTemplates.find((t) => t.id === effectiveYear);
+      if (!template) return [];
+
+      const base = [...template.questions];
+      const out: Question[] = [];
+      const needsGradInterest = effectiveYear !== "first_year";
+      let interestInserted = false;
+
+      const degree = selection.degreeId
+        ? bank.degrees.find((d) => d.id === selection.degreeId)
+        : undefined;
+      const filteredExams = degree
+        ? filterExamOptionsForCourseStage(
+            degree.banks.X,
+            degree.id,
+            selection.course,
+            effectiveYear,
+          )
+        : [];
+      const needsConditionalExam =
+        effectiveYear !== "third_year" &&
+        shouldShowExamFollowUp(selection.answers) &&
+        (!degree || filteredExams.length > 0);
+
+      for (let i = 0; i < base.length; i += 1) {
+        const qItem = base[i];
+        const isLastLogistics = i === base.length - 1;
+
+        if (isLastLogistics && needsConditionalExam) {
+          out.push(COLLEGE_EXAMS_QUESTION);
+        }
+
+        out.push(qItem);
+
+        // Insert DEC-02 explicit Bank I interest question right after the Bank K skill question
+        if (needsGradInterest && !interestInserted && qItem.bank === "K") {
+          out.push(GRAD_INTEREST_QUESTION);
+          interestInserted = true;
+        }
+      }
+
+      if (needsGradInterest && !interestInserted) {
+        out.push(GRAD_INTEREST_QUESTION);
+      }
+
+      return out;
+    }
+    default:
+      return [];
+  }
+}
+
+export function selectQuestions(bank: QuestionBank, selection: QuestionSelection): Question[] {
+  return evaluateAssessmentFlow(bank, selection);
+}
+
 const NON_SIGNAL_PATTERN =
-  /^(none yet|not yet|not sure|not sure yet|not decided yet|not started yet|equal in all|struggling in all|all equal|struggling in most|no experience|family decision|marks decided it|did not get first choice|school suggested it|school only offered this|other|other branch|no entrance exam|not going for any exam|not going for any entrance exam|not going for either, other plan|no, just attending classes|just attending classes|just started|doing nothing yet|not yet but planning|no, i do not have maths|not applicable)$/i;
+  /^(none yet|not yet|not sure|not sure yet|not sure yet — help me compare all options|not sure yet — show me balanced stream options|still figuring out my learning style|not decided yet|not started yet|equal in all|struggling in all|all equal|struggling in most|no experience|family decision|marks decided it|did not get first choice|school suggested it|school only offered this|other|other branch|no entrance exam|not going for any exam|not going for any entrance exam|not going for either, other plan|no, just attending classes|just attending classes|just started|doing nothing yet|not yet but planning|no, i do not have maths|not applicable)$/i;
 
 function isSignalValue(value: string): boolean {
   return Boolean(value.trim()) && !NON_SIGNAL_PATTERN.test(value.trim());
 }
 
 function isUncertainValue(value: string): boolean {
-  return /^(not sure|not sure yet|not decided yet|my child is also confused|no clarity|clarity on my goal|not clear at all)$/i.test(
+  return /^(not sure|not sure yet|not sure yet — help me compare all options|not sure yet — show me balanced stream options|still figuring out my learning style|not yet|not decided yet|my child is also confused|no clarity|clarity on my goal|not clear at all|somewhat sure)$/i.test(
     value.trim(),
   );
+}
+
+function isExplicitEmptyOrUncertainOnly(list: string[]): boolean {
+  return list.length > 0 && list.every((item) => !isSignalValue(item));
 }
 
 function courseDuration(bank: QuestionBank, degreeId?: string, course?: string): number | undefined {
@@ -87,102 +227,6 @@ function courseDuration(bank: QuestionBank, degreeId?: string, course?: string):
   if (!degree) return undefined;
   const chosen = course ? degree.courses.find((c) => matches(c.name, course)) : undefined;
   return (chosen ?? degree.courses[0])?.duration_years;
-}
-
-const SPEC_TO_INTEREST_HINT: Record<string, string[]> = {
-  finance: ["Numbers", "Financial analysis", "Stock markets", "Banking"],
-  accounting: ["Accounting", "Taxation", "Financial analysis"],
-  auditing: ["Auditing", "Accounting", "Taxation"],
-  banking: ["Banking", "Numbers", "Financial analysis"],
-  investments: ["Stock markets", "Financial analysis"],
-  taxation: ["Taxation", "Accounting"],
-  ca: ["Accounting", "Auditing", "Taxation"],
-  marketing: ["Selling and persuading", "Creating content", "Branding"],
-  hr: ["Managing people", "Psychology and counseling"],
-  operations: ["Managing operations", "Solving problems"],
-  "business analytics": ["Numbers", "Solving problems", "Data and AI"],
-  entrepreneurship: ["Starting a business", "Starting a company"],
-  startup: ["Starting a business", "Starting a company"],
-  "family business": ["Starting a business", "Managing operations"],
-  cse: ["Coding", "Building apps and websites", "Software Developer", "Frontend / Backend Developer", "Solving problems"],
-  "software or it": ["Software Developer", "Frontend / Backend Developer", "Coding"],
-  "software job": ["Software Developer", "Frontend / Backend Developer", "Coding"],
-  "ai/ml": ["Data and AI", "Coding", "Research"],
-  "data science": ["Data and AI", "Data and statistics", "Coding"],
-  "data and ai": ["Data and AI", "Data and statistics", "Coding"],
-  "web development": ["Building apps and websites", "UI and design"],
-  "app development": ["Building apps and websites", "Coding"],
-  cybersecurity: ["Security", "Coding"],
-  cloud: ["Coding", "Building apps and websites"],
-  testing: ["Coding", "Solving problems"],
-  ece: ["Building machines or hardware", "Electronics"],
-  eee: ["Building machines or hardware"],
-  mechanical: ["Building machines or hardware", "CAD and design"],
-  civil: ["Building things", "Spaces and architecture"],
-  chemical: ["Lab work", "Applied science in industry"],
-  biotech: ["Research", "Lab work", "Applied science in industry"],
-  clinical: ["Treating patients", "Surgery"],
-  pharmacy: ["Pharma industry", "Lab and diagnostics"],
-  nursing: ["Treating patients"],
-  physiotherapy: ["Rehab and physiotherapy", "Treating patients"],
-  diagnostics: ["Lab and diagnostics", "Lab work"],
-  "public health": ["Public health", "Research"],
-  "hospital job": ["Treating patients", "Hospital management"],
-  statistics: ["Data and statistics", "Data and AI"],
-  mathematics: ["Data and statistics", "Research"],
-  physics: ["Research", "Technology"],
-  chemistry: ["Lab work", "Applied science in industry"],
-  "ux and ui": ["Digital design", "User research"],
-  graphic: ["Digital design", "Branding"],
-  architecture: ["Spaces and architecture"],
-  animation: ["Storytelling and animation"],
-  fashion: ["Fashion"],
-  psychology: ["Psychology and counseling", "Helping people"],
-  journalism: ["Writing", "Media and content"],
-  "political science": ["Current affairs and civil services", "Speaking and debate"],
-  upsc: ["Current affairs and civil services"],
-  "corporate law": ["Corporate and contracts", "Negotiation and mediation"],
-  "corporate law firm": ["Corporate and contracts", "Negotiation and mediation"],
-  "in-house or compliance": ["Corporate and contracts", "Negotiation and mediation"],
-  criminal: ["Courtroom advocacy"],
-  judiciary: ["Judiciary", "Research and writing"],
-  litigation: ["Courtroom advocacy"],
-  "intellectual property": ["Corporate and contracts", "Research and writing"],
-  "educational technology": ["EdTech", "Curriculum and content creation"],
-  agribusiness: ["Agribusiness and startups"],
-  environmental: ["Environment and sustainability"],
-  hospitality: ["Customer service", "Managing operations"],
-  aviation: ["Aviation", "Travel"],
-};
-
-function matchesKeywordBoundary(text: string, key: string): boolean {
-  const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp(`(?:^|[^a-z0-9])${escaped}(?:$|[^a-z0-9])`, "i").test(text);
-}
-
-function inferDomainInterests(
-  degree: QuestionBank["degrees"][number] | undefined,
-  specialization: string[],
-  goals: string[],
-): string[] {
-  if (!degree) return [];
-  const signals = [...specialization, ...goals].filter(isSignalValue);
-  if (!signals.length) return [];
-
-  const matchedFromBank = anyMatch(signals, degree.banks.I);
-  const hints: string[] = [...matchedFromBank];
-
-  for (const signal of signals) {
-    for (const [key, mapped] of Object.entries(SPEC_TO_INTEREST_HINT)) {
-      if (matchesKeywordBoundary(signal, key)) {
-        for (const item of mapped) {
-          hints.push(item);
-        }
-      }
-    }
-  }
-
-  return unique(hints).slice(0, 5);
 }
 
 function extractStreamReasonSignals(answer: string): { interests: string[]; goals: string[] } {
@@ -218,7 +262,13 @@ function extractExamFromAnswer(answer: string): string[] {
 }
 
 export function deriveProfile(bank: QuestionBank, input: AssessmentInput): AssessmentProfile {
-  const questions = selectQuestions(bank, input);
+  const questions = evaluateAssessmentFlow(bank, input);
+  const shownQuestionIds: string[] = [];
+  const askedBuckets = new Set<SignalBucketName>();
+  const confirmedEmptyBuckets: Partial<Record<SignalBucketName, boolean>> = {};
+  const unansweredBuckets: Partial<Record<SignalBucketName, boolean>> = {};
+  const uncertainBuckets: Partial<Record<SignalBucketName, boolean>> = {};
+
   const buckets: Buckets = {
     specialization: [],
     goals: [],
@@ -229,29 +279,69 @@ export function deriveProfile(bank: QuestionBank, input: AssessmentInput): Asses
   };
   const aux: Partial<
     Record<
-      "hoursPerWeek" | "device" | "timeline" | "certainty" | "target" | "preparation" | "strongestSubject" | "boardStatus" | "worry",
+      | "hoursPerWeek"
+      | "device"
+      | "timeline"
+      | "certainty"
+      | "target"
+      | "preparation"
+      | "strongestSubject"
+      | "boardStatus"
+      | "worry"
+      | "mathsPreference"
+      | "learningStyle",
       string
     >
   > = {};
   let hasMaths: boolean | undefined;
   let uncertainCount = 0;
 
-  const add = (bankCode: BankCode, value: AnswerValue | undefined) => {
+  const processBankEntry = (bankCode: BankCode, value: AnswerValue | undefined) => {
+    const bucketKey = BANK_TO_BUCKET[bankCode];
+    askedBuckets.add(bucketKey);
+
     const rawList = toList(value);
-    for (const item of rawList) {
-      if (isUncertainValue(item)) uncertainCount += 1;
+    if (rawList.length === 0) {
+      unansweredBuckets[bucketKey] = true;
+      return;
     }
-    const list = rawList.filter(isSignalValue);
-    if (list.length) buckets[BANK_FIELD[bankCode]].push(...list);
+
+    let hasUncertainty = false;
+    for (const item of rawList) {
+      if (isUncertainValue(item)) {
+        uncertainCount += 1;
+        hasUncertainty = true;
+      }
+    }
+    if (hasUncertainty) {
+      uncertainBuckets[bucketKey] = true;
+    }
+
+    const signals = rawList.filter(isSignalValue);
+    if (signals.length) {
+      buckets[BANK_FIELD[bankCode]].push(...signals);
+    } else if (isExplicitEmptyOrUncertainOnly(rawList)) {
+      confirmedEmptyBuckets[bucketKey] = true;
+    }
   };
 
   for (const question of questions) {
+    shownQuestionIds.push(question.id);
+
     if (question.type === "compound" && question.parts?.length) {
       for (const part of question.parts) {
+        shownQuestionIds.push(part.id);
         const value = input.answers[part.id];
+        if (part.bank) {
+          processBankEntry(part.bank, value);
+        }
         if (value === undefined) continue;
-        if (part.bank) add(part.bank, value);
+        const list = toList(value);
         const single = first(value);
+        if (part.id.endsWith("_sure") && list.some(isUncertainValue)) {
+          uncertainCount += 1;
+          uncertainBuckets.goal = true;
+        }
         if (part.id.endsWith("_hours")) aux.hoursPerWeek = single;
         else if (part.id.endsWith("_device")) aux.device = single;
         else if (part.id.endsWith("_timeline") || part.id.endsWith("_window")) aux.timeline = single;
@@ -264,18 +354,60 @@ export function deriveProfile(bank: QuestionBank, input: AssessmentInput): Asses
     }
 
     const value = input.answers[question.id];
+    if (question.bank) {
+      processBankEntry(question.bank, value);
+    }
     if (value === undefined) continue;
 
     const list = toList(value);
+    const signals = list.filter(isSignalValue);
     for (const item of list) {
       if (isUncertainValue(item)) uncertainCount += 1;
     }
 
-    if (question.bank) add(question.bank, value);
-
     const text = question.text.toLowerCase();
     const single = first(value);
     if (!single) continue;
+
+    // Class 10 structured extractors
+    if (question.id === "c10_q1") {
+      if (signals.length) {
+        aux.strongestSubject = signals.join(", ");
+        buckets.skills.push(...signals);
+      }
+      continue;
+    }
+    if (question.id === "c10_q2") {
+      if (signals.length) {
+        aux.target ??= signals[0];
+        buckets.specialization.push(...signals);
+      }
+      continue;
+    }
+    if (question.id === "c10_q3") {
+      aux.mathsPreference = single;
+      if (/enjoy maths|comfortable enough with maths/i.test(single)) {
+        hasMaths = true;
+      } else if (/without heavy maths/i.test(single)) {
+        hasMaths = false;
+      }
+      continue;
+    }
+    if (question.id === "c10_q4") {
+      if (signals.length) buckets.interests.push(...signals);
+      continue;
+    }
+    if (question.id === "c10_q5") {
+      if (isSignalValue(single)) aux.learningStyle = single;
+      continue;
+    }
+    if (question.id === "c10_q6") {
+      if (signals.length) {
+        buckets.goals.push(...signals);
+        aux.target ??= signals.join(", ");
+      }
+      continue;
+    }
 
     if (/do you have maths/.test(text)) {
       if (/yes/i.test(single)) {
@@ -288,9 +420,9 @@ export function deriveProfile(bank: QuestionBank, input: AssessmentInput): Asses
     }
 
     if (/strongest subject|strongest skill|strongest selling point|strongest area/.test(text)) {
-      if (isSignalValue(single)) {
-        aux.strongestSubject ??= single;
-        buckets.skills.push(single);
+      if (signals.length) {
+        aux.strongestSubject ??= signals.join(", ");
+        buckets.skills.push(...signals);
       }
     }
     if (/preparation|where are you in the process|where are you right now|what are you doing right now|certification or apprenticeship/.test(text)) {
@@ -313,17 +445,19 @@ export function deriveProfile(bank: QuestionBank, input: AssessmentInput): Asses
         text,
       )
     ) {
-      if (isSignalValue(single)) {
-        aux.target ??= single;
-        buckets.goals.push(...list.filter(isSignalValue));
-        buckets.exams.push(...extractExamFromAnswer(single));
+      if (signals.length) {
+        aux.target ??= signals[0];
+        buckets.goals.push(...signals);
+        for (const sig of signals) {
+          buckets.exams.push(...extractExamFromAnswer(sig));
+        }
       }
     }
     if (/which subject do you enjoy most|vocational subject/.test(text)) {
-      buckets.specialization.push(...list.filter(isSignalValue));
+      buckets.specialization.push(...signals);
     }
-    if (/what do you enjoy most/.test(text)) {
-      buckets.interests.push(...list.filter(isSignalValue));
+    if (/what do you enjoy most/.test(text) && !question.bank) {
+      buckets.interests.push(...signals);
     } else if (/why did you choose/.test(text)) {
       const extracted = extractStreamReasonSignals(single);
       buckets.interests.push(...extracted.interests);
@@ -340,17 +474,6 @@ export function deriveProfile(bank: QuestionBank, input: AssessmentInput): Asses
   const parent = bank.parentSections.find((p) => p.id === input.parentSectionId);
   const yearStage =
     input.stage === "recent_graduate" ? "recent_graduate" : input.yearStage;
-
-  // Stage templates 2nd year through Recent Graduate omit an explicit Bank I question;
-  // derive grounded interest signals only from actual declared specialization/goals.
-  const hasExplicitInterestQ = questions.some(
-    (q) => q.bank === "I" || /what do you enjoy most/.test(q.text.toLowerCase()),
-  );
-  if (!hasExplicitInterestQ && buckets.interests.length === 0 && degree) {
-    buckets.interests.push(
-      ...inferDomainInterests(degree, buckets.specialization, buckets.goals),
-    );
-  }
 
   return {
     stage: input.stage,
@@ -371,8 +494,273 @@ export function deriveProfile(bank: QuestionBank, input: AssessmentInput): Asses
     experience: unique(buckets.experience),
     exams: unique(buckets.exams),
     hasMaths,
+    shownQuestionIds: unique(shownQuestionIds),
+    confirmedEmptyBuckets,
+    unansweredBuckets,
+    uncertainBuckets,
     ...aux,
     raw: input.answers,
+  };
+}
+
+// =====================================================================
+// CLASS 10 STREAM & SUBJECT DISCOVERY GUIDANCE (DEC-08 & P6-TECH-03)
+// =====================================================================
+function deriveClass10StreamGuidance(bank: QuestionBank, profile: AssessmentProfile): StreamGuidance {
+  const q1 = toList(profile.raw["c10_q1"]).filter(isSignalValue);
+  const q2 = first(profile.raw["c10_q2"]) ?? "";
+  const q3 = first(profile.raw["c10_q3"]) ?? profile.mathsPreference ?? "";
+  const q4 = toList(profile.raw["c10_q4"]).filter(isSignalValue);
+  const q5 = first(profile.raw["c10_q5"]) ?? profile.learningStyle ?? "";
+  const q6 = toList(profile.raw["c10_q6"]).filter(isSignalValue);
+
+  const scores = {
+    science: 0,
+    commerce: 0,
+    arts_humanities: 0,
+    vocational: 0,
+  };
+  const reasons: Record<keyof typeof scores, string[]> = {
+    science: [],
+    commerce: [],
+    arts_humanities: [],
+    vocational: [],
+  };
+
+  const addScore = (key: keyof typeof scores, pts: number, reason?: string) => {
+    scores[key] += pts;
+    if (reason) reasons[key].push(reason);
+  };
+
+  // c10_q1: Subjects
+  for (const subj of q1) {
+    if (/mathematics/i.test(subj)) {
+      addScore("science", 3, "Mathematics strength supports PCM/PCMB");
+      addScore("commerce", 2, "Mathematics keeps quantitative Commerce & Finance tracks open");
+    }
+    if (/science/i.test(subj)) addScore("science", 4, "Enjoyment in Physics, Chemistry & Biology");
+    if (/computer applications/i.test(subj)) {
+      addScore("science", 2, "Computer Applications aligns with CS/Engineering");
+      addScore("vocational", 3, "Computer Applications / IT fits applied tech tracks");
+    }
+    if (/social studies/i.test(subj)) {
+      addScore("arts_humanities", 4, "Social Studies interest aligns with Humanities, Law & Policy");
+      addScore("commerce", 1);
+    }
+    if (/english or languages/i.test(subj)) {
+      addScore("arts_humanities", 3, "Language strengths align with Media, Law & Humanities");
+    }
+    if (/art, music, or practical/i.test(subj)) {
+      addScore("vocational", 3, "Practical & creative subjects align with Design/Applied tracks");
+      addScore("arts_humanities", 2, "Creative subjects pair well with Humanities & Fine Arts");
+    }
+  }
+
+  // c10_q2: Curious stream direction
+  if (/^science/i.test(q2)) addScore("science", 5, "Primary curiosity toward Science");
+  else if (/^commerce/i.test(q2)) addScore("commerce", 5, "Primary curiosity toward Commerce");
+  else if (/^arts and humanities/i.test(q2)) addScore("arts_humanities", 5, "Primary curiosity toward Arts & Humanities");
+  else if (/^vocational/i.test(q2)) addScore("vocational", 5, "Primary curiosity toward Vocational & Skill-Based tracks");
+
+  // c10_q3: Maths comfort
+  const wantsMaths = /enjoy maths|comfortable enough with maths/i.test(q3);
+  const avoidsMaths = /without heavy maths/i.test(q3);
+  if (/enjoy maths/i.test(q3)) {
+    addScore("science", 3, "Strong Maths comfort supports PCM");
+    addScore("commerce", 2);
+  } else if (/comfortable enough with maths/i.test(q3)) {
+    addScore("commerce", 2);
+    addScore("science", 1);
+  } else if (avoidsMaths) {
+    addScore("arts_humanities", 2, "Strong non-Maths pathways in Law, Psychology & Media");
+    addScore("vocational", 2, "Applied skill tracks without heavy theoretical Maths");
+  }
+
+  // c10_q4: Activities
+  for (const act of q4) {
+    if (/logical puzzles|coding/i.test(act)) {
+      addScore("science", 3, "Coding & logical problem solving");
+      addScore("vocational", 2);
+    }
+    if (/science experiments|health, nature/i.test(act)) addScore("science", 4, "Lab experiments & life-science curiosity");
+    if (/business, money, numbers/i.test(act)) addScore("commerce", 4, "Business, finance & commercial curiosity");
+    if (/reading, writing, debating/i.test(act)) addScore("arts_humanities", 4, "Debating, writing & current affairs");
+    if (/drawing, visual design/i.test(act)) {
+      addScore("vocational", 3, "Visual design & media production");
+      addScore("arts_humanities", 2);
+    }
+    if (/hands-on building/i.test(act)) addScore("vocational", 4, "Hands-on building & applied skills");
+    if (/helping, mentoring/i.test(act)) addScore("arts_humanities", 2, "People-centric mentoring & counseling");
+  }
+
+  // c10_q5: Learning style
+  if (/step-by-step problem solving/i.test(q5)) {
+    addScore("science", 2);
+    addScore("commerce", 2);
+  } else if (/observing, experimenting/i.test(q5)) {
+    addScore("science", 3);
+  } else if (/reading, expressing ideas/i.test(q5)) {
+    addScore("arts_humanities", 3);
+  } else if (/creating visual projects/i.test(q5)) {
+    addScore("vocational", 3);
+  } else if (/hands-on workshops/i.test(q5)) {
+    addScore("vocational", 3);
+  }
+
+  // c10_q6: Broad career areas
+  let wantsBioMedicine = false;
+  for (const area of q6) {
+    if (/engineering, software/i.test(area)) addScore("science", 4, "Engineering & Software career interest");
+    if (/medicine, healthcare/i.test(area)) {
+      wantsBioMedicine = true;
+      addScore("science", 4, "Medicine & Healthcare career interest (PCB track)");
+    }
+    if (/finance, accounting, business/i.test(area)) addScore("commerce", 4, "Finance, Business & Entrepreneurship interest");
+    if (/law, civil services, journalism, or psychology/i.test(area)) {
+      addScore("arts_humanities", 4, "Law, Civil Services, Journalism or Psychology interest");
+    }
+    if (/design, architecture, animation/i.test(area)) {
+      addScore("vocational", 3, "Design & Media interest");
+      addScore("arts_humanities", 2);
+      if (wantsMaths) addScore("science", 2, "Architecture (B.Arch) requires PCM Maths");
+    }
+    if (/applied skills, hospitality, aviation/i.test(area)) {
+      addScore("vocational", 4, "Hospitality, Aviation, Sports & Social Work interest");
+    }
+  }
+
+  const orderedStreams = [
+    {
+      streamId: wantsBioMedicine && !wantsMaths ? "science_pcb" : wantsBioMedicine && wantsMaths ? "science_pcmb" : "science_pcm",
+      scoreKey: "science" as const,
+      streamName: wantsBioMedicine && !wantsMaths
+        ? "Science (PCB — Physics, Chemistry, Biology)"
+        : wantsBioMedicine && wantsMaths
+          ? "Science (PCMB — Physics, Chemistry, Maths & Biology)"
+          : avoidsMaths
+            ? "Science (PCB — Medical & Life Sciences focus)"
+            : "Science (PCM — Physics, Chemistry, Maths)",
+      mathsTrack: avoidsMaths
+        ? "PCB keeps Medicine, Pharmacy, Nursing, and Biotechnology open without Class 11–12 Maths."
+        : "PCM keeps Engineering, Computer Science, Architecture, and Aviation open; PCB covers Medicine & Life Sciences.",
+      defaultReason: "Covers Engineering, Technology, Healthcare, Pure Sciences, and Defense pathways.",
+    },
+    {
+      streamId: "commerce",
+      scoreKey: "commerce" as const,
+      streamName: "Commerce (Accountancy, Business Studies, Economics)",
+      mathsTrack: avoidsMaths
+        ? "Commerce without Maths still supports CA, CS, CMA, B.Com, BBA, and Integrated Law."
+        : "Commerce with Maths / Applied Maths keeps Economics (Hons), Quantitative Finance, Actuarial Science, and IPMAT open.",
+      defaultReason: "Connects business intuition, accounting, finance, management, and entrepreneurship.",
+    },
+    {
+      streamId: "arts_humanities",
+      scoreKey: "arts_humanities" as const,
+      streamName: "Arts & Humanities (History, Political Science, Psychology, Languages)",
+      mathsTrack: "Available cleanly with or without Maths; optional Economics/Psychology combinations adapt well.",
+      defaultReason: "Strong foundation for Law (CLAT), Civil Services (UPSC), Journalism, Psychology, Design, and Teaching.",
+    },
+    {
+      streamId: "vocational",
+      scoreKey: "vocational" as const,
+      streamName: "Vocational & Skill-Based Track (IT, Design, Healthcare, Hospitality)",
+      mathsTrack: "Focused on hands-on skill building, early industry readiness, diplomas, BCA/B.Des/BHM pathways without heavy pure Maths.",
+      defaultReason: "Ideal for applied technology, visual media, hospitality, culinary, sports, and practical careers.",
+    },
+  ].sort((a, b) => scores[b.scoreKey] - scores[a.scoreKey]);
+
+  const maxScore = Math.max(...Object.values(scores), 1);
+  const topScore = scores[orderedStreams[0].scoreKey];
+  const isUncertain =
+    /open to more than one|not sure/i.test(q2) ||
+    q1.length === 0 ||
+    q6.length === 0 ||
+    topScore <= 3;
+
+  const streamDirections: StreamOptionRecommendation[] = orderedStreams.map((item, idx) => {
+    const s = scores[item.scoreKey];
+    const fitLabel =
+      idx === 0 && !isUncertain && s >= 6
+        ? "Primary Stream to Explore"
+        : s >= Math.max(4, maxScore * 0.55)
+          ? "Strong Alternative"
+          : "Keep in Comparison";
+    return {
+      streamId: item.streamId,
+      streamName: item.streamName,
+      fitLabel,
+      reason: reasons[item.scoreKey].length
+        ? unique(reasons[item.scoreKey]).slice(0, 2).join(" · ")
+        : item.defaultReason,
+      mathsTrack: item.mathsTrack,
+    };
+  });
+
+  let mathsGuidance: string;
+  if (/enjoy maths/i.test(q3)) {
+    mathsGuidance =
+      "Keeping Mathematics in Class 11–12 maximizes flexibility: it keeps Engineering (PCM), Architecture, Computer Applications, Economics (Hons), and Quantitative Finance open across both Science and Commerce.";
+  } else if (/comfortable enough/i.test(q3)) {
+    mathsGuidance =
+      "You are comfortable enough to keep Mathematics (or Applied Maths in Commerce). Retaining Maths for 2 more years prevents closing Economics (Hons), IPMAT, or Data-focused degrees prematurely.";
+  } else if (avoidsMaths) {
+    mathsGuidance =
+      "Paths without heavy Class 11–12 Maths are still rich and respected: Science PCB leads to Medicine/Allied Health/Biotech; Commerce without Maths leads to B.Com, BBA, CA/CS, and Law; Humanities & Vocational tracks lead to CLAT, Design, Journalism, Psychology, and Hospitality.";
+  } else {
+    mathsGuidance =
+      "Maths Decision Check: Before dropping Mathematics in Class 11, verify whether any degree you might want (Engineering, B.Arch, Economics Hons, Data Science) lists Class 12 Maths as mandatory.";
+  }
+
+  // Link top compatible degree families for exploration (WITHOUT job-role % scoring)
+  const degreeIdsByStream: Record<"science" | "commerce" | "arts_humanities" | "vocational", string[]> = {
+    science: wantsBioMedicine ? ["medicine_healthcare", "science", "engineering"] : ["engineering", "computer_applications", "science"],
+    commerce: ["commerce_finance", "business_management", "law"],
+    arts_humanities: ["arts_humanities", "law", "design_craft"],
+    vocational: ["other_professional", "design_craft", "computer_applications"],
+  };
+  const primaryDegreeIds = unique([
+    ...degreeIdsByStream[orderedStreams[0].scoreKey],
+    ...degreeIdsByStream[orderedStreams[1].scoreKey],
+  ]).slice(0, 3);
+
+  const degreeDirections = primaryDegreeIds
+    .map((id) => bank.degrees.find((d) => d.id === id))
+    .filter((d): d is QuestionBank["degrees"][number] => Boolean(d))
+    .map((degree) => ({
+      degreeId: degree.id,
+      degreeName: degree.name,
+      reason: `Degree family worth previewing alongside ${orderedStreams[0].streamName.split(" (")[0]} and ${orderedStreams[1].streamName.split(" (")[0]}.`,
+    }));
+
+  const examsByStream: Record<"science" | "commerce" | "arts_humanities" | "vocational", string[]> = {
+    science: wantsBioMedicine ? ["NEET UG", "CUET", "State Nursing / Allied CETs"] : ["JEE Main", "CUET", "BITSAT", "NATA"],
+    commerce: ["CUET", "CA Foundation", "IPMAT", "CLAT"],
+    arts_humanities: ["CUET", "CLAT", "NID / NIFT", "UPSC / State PSC (Post-Grad)"],
+    vocational: ["CUET", "State Polytechnic CETs", "NID / NIFT", "NCHMCT JEE"],
+  };
+  const exams = unique([
+    ...examsByStream[orderedStreams[0].scoreKey],
+    "CUET",
+  ]).slice(0, 5);
+
+  return {
+    headline: isUncertain
+      ? "Class 10 Stream & Subject Discovery: Compare Top 2–3 Directions"
+      : `Class 10 Stream Guidance: Start with ${orderedStreams[0].streamName.split(" (")[0]}`,
+    summary: isUncertain
+      ? "Your Class 10 answers show you are rightly comparing options before locking in Class 11 subjects. Compare Science, Commerce, Arts/Humanities, and Vocational tracks below alongside the Maths vs Non-Maths guidance before finalizing school registration."
+      : `Based on your favorite Class 10 subjects, activities, learning preference, and Maths comfort, ${orderedStreams[0].streamName} stands out first, with ${orderedStreams[1].streamName} as a strong alternative to keep in comparison.`,
+    isClass10StreamDiscovery: true,
+    streamDirections,
+    mathsGuidance,
+    degreeDirections,
+    exams,
+    nextSteps: [
+      mathsGuidance,
+      `Compare subject syllabi for ${orderedStreams[0].streamName.split(" (")[0]} and ${orderedStreams[1].streamName.split(" (")[0]} with teachers or seniors before Class 11 stream lock-in.`,
+      "Review real post-12th degree paths inside NAVORA Career Library and talk through budget/interest fit with your parents.",
+    ],
   };
 }
 
@@ -447,6 +835,10 @@ const STREAM_DEGREE_SIGNALS: Record<string, string[]> = {
 };
 
 export function deriveStreamGuidance(bank: QuestionBank, profile: AssessmentProfile): StreamGuidance {
+  if (profile.stage === "tenth") {
+    return deriveClass10StreamGuidance(bank, profile);
+  }
+
   const selected = unique([
     ...profile.goals,
     ...profile.interests,
@@ -477,7 +869,6 @@ export function deriveStreamGuidance(bank: QuestionBank, profile: AssessmentProf
       const priorIdx = prior.indexOf(degree.id);
       const priorBoost = priorIdx >= 0 ? Math.max(2, 7 - priorIdx) : 0;
 
-      // Extra weight when target / goal explicitly names this degree path
       const targetSignals = profile.target ? [profile.target] : profile.goals;
       const targetMatch = anyMatch(targetSignals, [...(inStreamPrior ? bankTags : []), ...semanticTags]);
       const targetBoost = targetMatch.length ? 8 : 0;

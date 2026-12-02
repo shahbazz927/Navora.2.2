@@ -62,7 +62,7 @@ const studentJourneys: JourneyCard[] = [
     id: "class-10",
     title: "Class 10",
     description: "Explore streams & career options",
-    href: "/assessment?stage=eleventh",
+    href: "/assessment?stage=tenth",
     icon: GraduationCap,
   },
   {

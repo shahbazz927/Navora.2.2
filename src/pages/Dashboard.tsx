@@ -55,6 +55,7 @@ import {
   dropdownVariants,
   modalBackdropVariants,
 } from "../lib/motion";
+import { matchCategoryPillClass } from "../lib/matchCategory";
 import { formatDate, titleCase } from "../lib/utils";
 import { applyDocumentSeo, PRIVATE_ROUTE_SEO } from "../lib/seo";
 import { getDegree } from "../services/questionBank";
@@ -660,13 +661,25 @@ export default function Dashboard() {
               >
                 {activeTab === "dashboard" ? (
                   <div className="space-y-5">
+                    {latest && (latest.result.version ?? 1) < 3 ? (
+                      <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-2.5 text-xs leading-5 text-[#92400E]">
+                        <strong className="font-semibold text-[#78350F]">Legacy Report (v{latest.result.version ?? 1}):</strong>{" "}
+                        Preserved under earlier scoring weights without recalculating.{" "}
+                        <Link to="/assessment" className="font-semibold underline">
+                          Run a fresh v3 assessment
+                        </Link>{" "}
+                        anytime.
+                      </div>
+                    ) : null}
                 {/* Middle Row: Career Matches + Personalized Roadmap */}
                 <div className="grid gap-5 lg:grid-cols-[1.22fr_1fr]">
                   {/* Your Career Matches Card */}
                   <section className="rounded-[22px] border border-[#E6EEF8] bg-white p-5 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
                     <div className="flex items-center justify-between">
                       <h2 className="text-[17px] font-bold tracking-tight text-[#0B1729]">
-                        Your Career Matches
+                        {latest?.kind === "stream" && latest.result.guidance.isClass10StreamDiscovery
+                          ? "Class 10 Stream Directions"
+                          : "Your Career Matches"}
                       </h2>
                       <button
                         type="button"
@@ -682,12 +695,7 @@ export default function Dashboard() {
                       <div className="mt-4 divide-y divide-[#EEF3FA]">
                         {topCareerMatches.map((rec) => {
                           const degree = getDegree(rec.job.degree_id);
-                          const badgeTone =
-                            rec.matchCategory === "Strong Match"
-                              ? "bg-[#ECFDF5] text-[#15803D]"
-                              : rec.matchCategory === "Good Match"
-                                ? "bg-[#EAF2FE] text-[#1466E8]"
-                                : "bg-[#F1F5F9] text-[#475569]";
+                          const badgeTone = matchCategoryPillClass(rec.matchCategory);
                           return (
                             <InteractiveButtonCard
                               key={rec.job.id}
@@ -718,7 +726,7 @@ export default function Dashboard() {
 
                               <div className="flex shrink-0 items-center gap-3 sm:gap-4">
                                 <span
-                                  className={`hidden rounded-full px-2.5 py-0.5 text-[11px] font-semibold sm:inline-block ${badgeTone}`}
+                                  className={`hidden rounded-full border px-2.5 py-0.5 text-[11px] font-semibold sm:inline-block ${badgeTone}`}
                                 >
                                   {rec.matchCategory}
                                 </span>
@@ -738,9 +746,21 @@ export default function Dashboard() {
                       </div>
                     ) : latest?.kind === "stream" ? (
                       <div className="mt-4 divide-y divide-[#EEF3FA]">
-                        {latest.result.guidance.degreeDirections.slice(0, 3).map((dir) => (
+                        {(latest.result.guidance.isClass10StreamDiscovery &&
+                        latest.result.guidance.streamDirections?.length
+                          ? latest.result.guidance.streamDirections.slice(0, 3).map((s) => ({
+                              id: s.streamId,
+                              title: s.streamName,
+                              desc: s.reason,
+                            }))
+                          : latest.result.guidance.degreeDirections.slice(0, 3).map((d) => ({
+                              id: d.degreeId,
+                              title: d.degreeName,
+                              desc: d.reason,
+                            }))
+                        ).map((dir) => (
                           <InteractiveButtonCard
-                            key={dir.degreeId}
+                            key={dir.id}
                             type="button"
                             size="large"
                             onClick={() => setActiveTab("matches")}
@@ -748,9 +768,9 @@ export default function Dashboard() {
                           >
                             <div>
                               <p className="text-sm font-semibold text-[#0B1729] group-hover:text-[#1466E8]">
-                                {dir.degreeName}
+                                {dir.title}
                               </p>
-                              <p className="mt-0.5 text-xs text-[#52627C]">{dir.reason}</p>
+                              <p className="mt-0.5 text-xs text-[#52627C]">{dir.desc}</p>
                             </div>
                             <ChevronRight className="h-4 w-4 shrink-0 text-[#94A3B8]" />
                           </InteractiveButtonCard>

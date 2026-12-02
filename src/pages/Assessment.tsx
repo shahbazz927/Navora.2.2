@@ -42,7 +42,7 @@ interface DraftState {
 }
 
 const FLOW_ALIASES: Record<string, { stage: StageId; parentSectionId?: string }> = {
-  student_class10: { stage: "eleventh" },
+  student_class10: { stage: "tenth" },
   student_class11: { stage: "eleventh" },
   student_class12: { stage: "twelfth" },
   student_graduation: { stage: "graduation" },
@@ -52,6 +52,24 @@ const FLOW_ALIASES: Record<string, { stage: StageId; parentSectionId?: string }>
   parent_class12: { stage: "parent", parentSectionId: "in_12th" },
   parent_graduation: { stage: "parent", parentSectionId: "in_graduation" },
 };
+
+const MULTI_SKILL_MIGRATION_IDS = new Set(["sy_q4", "ty_q4", "fry_q4", "finy_q4", "rg_q5"]);
+
+function isExclusiveMultiOption(option: string): boolean {
+  return /^(none yet|not sure|not sure yet)/i.test(option.trim());
+}
+
+function normalizeDraftAnswers(raw: Answers | undefined): Answers {
+  if (!raw) return {};
+  const next: Answers = { ...raw };
+  for (const id of MULTI_SKILL_MIGRATION_IDS) {
+    const val = next[id];
+    if (typeof val === "string" && val.trim()) {
+      next[id] = [val.trim()];
+    }
+  }
+  return next;
+}
 
 function hasAnswer(value: AnswerValue | undefined): boolean {
   if (value === undefined) return false;
@@ -69,11 +87,16 @@ function isQuestionAnswered(question: Question, answers: Answers): boolean {
   return hasAnswer(answers[question.id]);
 }
 
-function optionsFor(entry: Question | QuestionPart, degree?: Degree): string[] {
+function optionsFor(
+  entry: Question | QuestionPart,
+  degree?: Degree,
+  course?: string,
+  yearStage?: YearStageId,
+): string[] {
   const base = entry.options?.length
     ? entry.options
     : entry.bank
-      ? optionsForBank(degree, entry.bank)
+      ? optionsForBank(degree, entry.bank, course, yearStage)
       : [];
   const extras = entry.extra_options ?? [];
   if (!extras.length) return base;
@@ -89,13 +112,22 @@ function toggleOption(
   onChange: (id: string, value: AnswerValue) => void,
 ): void {
   if (type === "multi" || type === "multi_max3") {
-    const list = Array.isArray(current) ? current : [];
+    const list = Array.isArray(current)
+      ? current
+      : typeof current === "string" && current.trim()
+        ? [current.trim()]
+        : [];
     if (list.includes(option)) {
       onChange(id, list.filter((entry) => entry !== option));
       return;
     }
-    if (type === "multi_max3" && list.length >= 3) return;
-    onChange(id, [...list, option]);
+    if (isExclusiveMultiOption(option)) {
+      onChange(id, [option]);
+      return;
+    }
+    const cleaned = list.filter((entry) => !isExclusiveMultiOption(entry));
+    if (type === "multi_max3" && cleaned.length >= 3) return;
+    onChange(id, [...cleaned, option]);
     return;
   }
   onChange(id, option);
@@ -115,6 +147,13 @@ function OptionGrid({
   onChange: (id: string, value: AnswerValue) => void;
 }) {
   const multi = type === "multi" || type === "multi_max3";
+  const currentList = Array.isArray(value)
+    ? value
+    : typeof value === "string" && value.trim() && multi
+      ? [value.trim()]
+      : [];
+  const nonExclusiveSelectedCount = currentList.filter((item) => !isExclusiveMultiOption(item)).length;
+  const atMax3Limit = type === "multi_max3" && nonExclusiveSelectedCount >= 3;
 
   if (!options.length) {
     return (
@@ -128,33 +167,44 @@ function OptionGrid({
   }
 
   return (
-    <div className="mt-4 grid gap-2 sm:grid-cols-2">
-      {options.map((option) => {
-        const selected = multi
-          ? Array.isArray(value) && value.includes(option)
-          : value === option;
-        return (
-          <InteractiveLabelCard
-            key={option}
-            size="default"
-            className={cn(
-              "flex cursor-pointer touch-manipulation items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm transition-[border-color,background-color,box-shadow] duration-200",
-              selected
-                ? "border-[#1466E8] bg-[#EEF5FD] font-medium text-[#0B1729] shadow-[0_1px_4px_-1px_rgba(20,102,232,0.16)]"
-                : "border-line hover:border-ink/25 hover:bg-[#F8FAFE] hover:shadow-xs",
-            )}
-          >
-            <input
-              type={multi ? "checkbox" : "radio"}
-              name={id}
-              className="mt-0.5 accent-[#1466E8]"
-              checked={selected}
-              onChange={() => toggleOption(id, type, option, value, onChange)}
-            />
-            <span>{option}</span>
-          </InteractiveLabelCard>
-        );
-      })}
+    <div className="mt-4 space-y-2.5">
+      {type === "multi_max3" ? (
+        <p className="text-xs font-medium text-ink-mute" aria-live="polite">
+          {currentList.some(isExclusiveMultiOption)
+            ? `Selected: ${currentList[0]} (selecting a regular option replaces this)`
+            : `${nonExclusiveSelectedCount} of 3 selected${atMax3Limit ? " — maximum reached" : ""}`}
+        </p>
+      ) : null}
+      <div className="grid gap-2 sm:grid-cols-2">
+        {options.map((option) => {
+          const selected = multi ? currentList.includes(option) : value === option;
+          const disabled = atMax3Limit && !selected && !isExclusiveMultiOption(option);
+          return (
+            <InteractiveLabelCard
+              key={option}
+              size="default"
+              className={cn(
+                "flex touch-manipulation items-start gap-2.5 rounded-xl border px-3.5 py-2.5 text-sm transition-[border-color,background-color,box-shadow] duration-200",
+                disabled
+                  ? "cursor-not-allowed border-line/60 bg-mist/40 text-ink-mute opacity-60"
+                  : selected
+                    ? "cursor-pointer border-[#1466E8] bg-[#EEF5FD] font-medium text-[#0B1729] shadow-[0_1px_4px_-1px_rgba(20,102,232,0.16)]"
+                    : "cursor-pointer border-line hover:border-ink/25 hover:bg-[#F8FAFE] hover:shadow-xs",
+              )}
+            >
+              <input
+                type={multi ? "checkbox" : "radio"}
+                name={id}
+                disabled={disabled}
+                className="mt-0.5 accent-[#1466E8] disabled:cursor-not-allowed"
+                checked={selected}
+                onChange={() => toggleOption(id, type, option, value, onChange)}
+              />
+              <span>{option}</span>
+            </InteractiveLabelCard>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -164,6 +214,8 @@ function QuestionField({
   index,
   total,
   degree,
+  course,
+  yearStage,
   answers,
   onChange,
 }: {
@@ -171,6 +223,8 @@ function QuestionField({
   index: number;
   total: number;
   degree?: Degree;
+  course?: string;
+  yearStage?: YearStageId;
   answers: Answers;
   onChange: (id: string, value: AnswerValue) => void;
 }) {
@@ -195,14 +249,16 @@ function QuestionField({
             <div key={part.id}>
               <p className="text-sm font-medium text-ink-soft">
                 {part.label}
-                {part.type === "multi" ? (
+                {part.type === "multi_max3" ? (
+                  <span className="ml-1.5 text-xs font-normal text-ink-mute">(Choose up to 3)</span>
+                ) : part.type === "multi" ? (
                   <span className="ml-1.5 text-xs font-normal text-ink-mute">(Select all that apply)</span>
                 ) : null}
               </p>
               <OptionGrid
                 id={part.id}
                 type={part.type}
-                options={optionsFor(part, degree)}
+                options={optionsFor(part, degree, course, yearStage)}
                 value={answers[part.id]}
                 onChange={onChange}
               />
@@ -236,7 +292,7 @@ function QuestionField({
       <OptionGrid
         id={question.id}
         type={question.type === "compound" ? "single" : question.type}
-        options={optionsFor(question, degree)}
+        options={optionsFor(question, degree, course, yearStage)}
         value={answers[question.id]}
         onChange={onChange}
       />
@@ -294,8 +350,17 @@ export default function Assessment() {
   const hydratedDraftKeyRef = useRef<string>(draftKey);
   const lastUrlKeyRef = useRef<string>(`${flowParam ?? ""}|${stageParam ?? ""}|${sectionParam ?? ""}`);
 
+  const resolvedDefaultStep = (targetStage?: StageId | null): Step => {
+    if (!targetStage) return "stage";
+    return targetStage === "tenth" ? "questions" : "context";
+  };
+
   const [step, setStep] = useState<Step>(
-    resolvedFromUrl ? "context" : initialDraft?.step ?? "stage",
+    resolvedFromUrl
+      ? resolvedDefaultStep(resolvedFromUrl.stage)
+      : initialDraft?.stage === "tenth" && initialDraft?.step === "context"
+        ? "questions"
+        : initialDraft?.step ?? "stage",
   );
   const [stage, setStage] = useState<StageId | null>(
     resolvedFromUrl?.stage ?? initialDraft?.stage ?? null,
@@ -308,7 +373,7 @@ export default function Assessment() {
   const [parentSectionId, setParentSectionId] = useState(
     resolvedFromUrl?.parentSectionId ?? initialDraft?.parentSectionId ?? "",
   );
-  const [answers, setAnswers] = useState<Answers>(initialDraft?.answers ?? {});
+  const [answers, setAnswers] = useState<Answers>(normalizeDraftAnswers(initialDraft?.answers));
   const [activeIndex, setActiveIndex] = useState<number>(initialDraft?.activeIndex ?? 0);
   const [showAllView, setShowAllView] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
@@ -330,7 +395,7 @@ export default function Assessment() {
     setActiveIndex(0);
     setShowAllView(false);
     setError(null);
-    setStep("context");
+    setStep(resolvedDefaultStep(resolvedFromUrl.stage));
   }, [flowParam, stageParam, sectionParam, resolvedFromUrl]);
 
   // Reload isolated draft whenever active user changes before writing back to localStorage
@@ -338,7 +403,7 @@ export default function Assessment() {
     if (hydratedDraftKeyRef.current === draftKey) return;
     hydratedDraftKeyRef.current = draftKey;
     if (resolvedFromUrl) {
-      setStep("context");
+      setStep(resolvedDefaultStep(resolvedFromUrl.stage));
       setStage(resolvedFromUrl.stage);
       setStreamId("");
       setDegreeId("");
@@ -352,15 +417,20 @@ export default function Assessment() {
       return;
     }
     const nextDraft = readDraft(draftKey);
-    setStep(nextDraft?.step ?? "stage");
-    setStage(nextDraft?.stage ?? null);
+    const nextStage = nextDraft?.stage ?? null;
+    setStep(
+      nextStage === "tenth" && nextDraft?.step === "context"
+        ? "questions"
+        : nextDraft?.step ?? "stage",
+    );
+    setStage(nextStage);
     setStreamId(nextDraft?.streamId ?? "");
     setDegreeId(nextDraft?.degreeId ?? "");
     setCourse(nextDraft?.course ?? "");
     setDurationYears(nextDraft?.durationYears);
     setYearStage(nextDraft?.yearStage ?? "");
     setParentSectionId(nextDraft?.parentSectionId ?? "");
-    setAnswers(nextDraft?.answers ?? {});
+    setAnswers(normalizeDraftAnswers(nextDraft?.answers));
     setActiveIndex(nextDraft?.activeIndex ?? 0);
     setError(null);
   }, [draftKey, resolvedFromUrl]);
@@ -400,20 +470,29 @@ export default function Assessment() {
 
   const degree = getDegree(degreeId);
   const yearStages = getYearStages(durationYears);
+  const resolvedYearStage: YearStageId | undefined =
+    stage === "recent_graduate"
+      ? "recent_graduate"
+      : stage === "graduation" && yearStage
+        ? (yearStage as YearStageId)
+        : undefined;
 
   const questions = useMemo<Question[]>(() => {
     if (!stage) return [];
     return getQuestionsForStage({
       stage,
       streamId: streamId || undefined,
-      yearStage: stage === "graduation" && yearStage ? (yearStage as YearStageId) : undefined,
+      degreeId: degreeId || undefined,
+      course: course || undefined,
+      yearStage: resolvedYearStage,
       parentSectionId: parentSectionId || undefined,
+      answers,
     });
-  }, [stage, streamId, yearStage, parentSectionId]);
+  }, [stage, streamId, degreeId, course, resolvedYearStage, parentSectionId, answers]);
 
   useEffect(() => {
     if (activeIndex >= questions.length && questions.length > 0) {
-      setActiveIndex(0);
+      setActiveIndex(Math.max(0, questions.length - 1));
     }
   }, [questions.length, activeIndex]);
 
@@ -433,15 +512,17 @@ export default function Assessment() {
     : 0;
 
   const contextReady =
-    stage === "eleventh" || stage === "twelfth"
-      ? Boolean(streamId)
-      : stage === "graduation"
-        ? Boolean(degreeId && course && durationYears && yearStage)
-        : stage === "recent_graduate"
-          ? Boolean(degreeId && course && durationYears)
-          : stage === "parent"
-            ? Boolean(parentSectionId)
-            : false;
+    stage === "tenth"
+      ? true
+      : stage === "eleventh" || stage === "twelfth"
+        ? Boolean(streamId)
+        : stage === "graduation"
+          ? Boolean(degreeId && course && durationYears && yearStage)
+          : stage === "recent_graduate"
+            ? Boolean(degreeId && course && durationYears)
+            : stage === "parent"
+              ? Boolean(parentSectionId)
+              : false;
 
   function resetForStage(next: StageId) {
     setStage(next);
@@ -455,7 +536,7 @@ export default function Assessment() {
     setActiveIndex(0);
     setShowAllView(false);
     setError(null);
-    setStep("context");
+    setStep(next === "tenth" ? "questions" : "context");
   }
 
   function chooseDegree(id: string) {
@@ -498,7 +579,7 @@ export default function Assessment() {
     if (activeIndex > 0) {
       setActiveIndex((idx) => idx - 1);
     } else {
-      setStep("context");
+      setStep(stage === "tenth" ? "stage" : "context");
     }
   }
 
@@ -586,7 +667,7 @@ export default function Assessment() {
                 size="sm"
                 onClick={() => {
                   setError(null);
-                  setStep(step === "questions" ? "context" : "stage");
+                  setStep(step === "questions" && stage !== "tenth" ? "context" : "stage");
                 }}
               >
                 <ArrowLeft className="h-4 w-4" /> Back
@@ -597,12 +678,18 @@ export default function Assessment() {
 
         <div className="mt-6 flex flex-wrap items-center gap-2 text-xs">
           <StepPill active={step === "stage"} done={step !== "stage"} label="1. Stage" />
+          {stage !== "tenth" ? (
+            <StepPill
+              active={step === "context"}
+              done={step === "questions"}
+              label="2. Details"
+            />
+          ) : null}
           <StepPill
-            active={step === "context"}
-            done={step === "questions"}
-            label="2. Details"
+            active={step === "questions"}
+            done={false}
+            label={stage === "tenth" ? "2. Stream Questions" : "3. Questions"}
           />
-          <StepPill active={step === "questions"} done={false} label="3. Questions" />
         </div>
 
         <AnimatePresence mode="wait">
@@ -860,6 +947,8 @@ export default function Assessment() {
                     index={idx}
                     total={questions.length}
                     degree={degree}
+                    course={course || undefined}
+                    yearStage={resolvedYearStage}
                     answers={answers}
                     onChange={(id, value) => {
                       setAnswers((current) => ({ ...current, [id]: value }));
@@ -881,6 +970,8 @@ export default function Assessment() {
                       index={activeIndex}
                       total={questions.length}
                       degree={degree}
+                      course={course || undefined}
+                      yearStage={resolvedYearStage}
                       answers={answers}
                       onChange={(id, value) => {
                         setAnswers((current) => ({ ...current, [id]: value }));
@@ -901,10 +992,14 @@ export default function Assessment() {
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
               <Button
                 variant="secondary"
-                onClick={showAllView ? () => setStep("context") : handlePrevQuestion}
+                onClick={showAllView ? () => setStep(stage === "tenth" ? "stage" : "context") : handlePrevQuestion}
               >
                 <ArrowLeft className="h-4 w-4" />{" "}
-                {showAllView || activeIndex === 0 ? "Back to details" : "Previous"}
+                {showAllView || activeIndex === 0
+                  ? stage === "tenth"
+                    ? "Back to stage"
+                    : "Back to details"
+                  : "Previous"}
               </Button>
 
               {!showAllView && !isLastQuestion ? (

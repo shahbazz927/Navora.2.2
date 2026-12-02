@@ -71,7 +71,9 @@ export interface ScoringLogic {
     specialization_match: number;
     interest_match: number;
     skill_match: number;
+    stage_fit?: number;
     experience_bonus: number;
+    exam_match?: number;
   };
   max_score: number;
   year_filter: { rule: string; year_order: string[] };
@@ -80,6 +82,7 @@ export interface ScoringLogic {
 
 export interface QuestionBank {
   stages: { id: string; label: string; flow: string }[];
+  tenthQuestions?: Question[];
   streams: Stream[];
   degrees: Degree[];
   stageTemplates: StageTemplate[];
@@ -89,11 +92,13 @@ export interface QuestionBank {
   scoringLogic: ScoringLogic;
 }
 
-export type StageId = "eleventh" | "twelfth" | "graduation" | "recent_graduate" | "parent";
+export type StageId = "tenth" | "eleventh" | "twelfth" | "graduation" | "recent_graduate" | "parent";
 export type YearStageId = "first_year" | "second_year" | "third_year" | "fourth_year" | "final_year" | "recent_graduate";
 
 export type AnswerValue = string | string[] | Record<string, string | string[]>;
 export type AssessmentAnswers = Record<string, AnswerValue>;
+
+export type SignalBucketName = "goal" | "specialization" | "interest" | "skill" | "experience" | "exam";
 
 export interface AssessmentProfile {
   stage: StageId;
@@ -123,6 +128,12 @@ export interface AssessmentProfile {
   boardStatus?: string;
   worry?: string;
   hasMaths?: boolean;
+  mathsPreference?: string;
+  learningStyle?: string;
+  shownQuestionIds?: string[];
+  confirmedEmptyBuckets?: Partial<Record<SignalBucketName, boolean>>;
+  unansweredBuckets?: Partial<Record<SignalBucketName, boolean>>;
+  uncertainBuckets?: Partial<Record<SignalBucketName, boolean>>;
   raw: AssessmentAnswers;
 }
 
@@ -140,10 +151,12 @@ export interface AssessmentInput {
 export type ScoreContributionKey =
   | "goal"
   | "specialization"
+  | "goal_specialization"
   | "interest"
   | "skill"
   | "experience"
-  | "stage";
+  | "stage"
+  | "exam";
 
 export interface ScoreContribution {
   key: ScoreContributionKey;
@@ -151,9 +164,18 @@ export interface ScoreContribution {
   points: number;
   max: number;
   matched: string[];
+  detail?: string;
 }
 
-export type MatchCategory = "Strong Match" | "Good Match" | "Worth Exploring";
+export type MatchCategory = "Strong Match" | "Skills to Develop" | "Good Match" | "Worth Exploring";
+
+export type ConfidenceLevel = "High Confidence" | "Medium Confidence" | "Exploratory";
+
+export interface ConfidenceAssessment {
+  level: ConfidenceLevel;
+  reasons: string[];
+  improvementTips: string[];
+}
 
 export type SkillGapPriority = "High Priority" | "Medium Priority" | "Low Priority";
 
@@ -194,6 +216,22 @@ export interface CareerRecommendation {
   futurePotentialNote: string;
   missingQualifications: string[];
   nextSteps: string[];
+  coreSkillCoverage?: {
+    matched: number;
+    total: number;
+    ratio: number;
+  };
+  goalPoints?: number;
+  specializationPoints?: number;
+  interestPoints?: number;
+  skillPoints?: number;
+  stagePoints?: number;
+  experiencePoints?: number;
+  examPoints?: number;
+  activeMax?: number;
+  rawPoints?: number;
+  confidence?: ConfidenceLevel;
+  categoryReason?: string;
 }
 
 export interface RecommendationResult {
@@ -206,6 +244,9 @@ export interface RecommendationResult {
   skillGaps: string[];
   prioritySkillGaps: SkillGapItem[];
   keySkills: string[];
+  confidence?: ConfidenceAssessment;
+  activeMax?: number;
+  normalizationNote?: string;
 }
 
 export interface RoadmapMilestone {
@@ -252,9 +293,20 @@ export interface AssessmentResult {
   version: number;
 }
 
+export interface StreamOptionRecommendation {
+  streamId: string;
+  streamName: string;
+  fitLabel: string;
+  reason: string;
+  mathsTrack: string;
+}
+
 export interface StreamGuidance {
   headline: string;
   summary: string;
+  isClass10StreamDiscovery?: boolean;
+  streamDirections?: StreamOptionRecommendation[];
+  mathsGuidance?: string;
   degreeDirections: {
     degreeId: string;
     degreeName: string;

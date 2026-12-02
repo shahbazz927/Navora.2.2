@@ -11,7 +11,11 @@ import type {
   Stream,
   YearStageId,
 } from "../types";
-import { selectQuestions, type QuestionSelection } from "./assessmentEngine";
+import {
+  filterExamOptionsForCourseStage,
+  selectQuestions,
+  type QuestionSelection,
+} from "./assessmentEngine";
 
 export const questionBank = rawBank as unknown as QuestionBank;
 
@@ -52,9 +56,16 @@ export function getQuestionsForStage(selection: QuestionSelection): Question[] {
   return selectQuestions(questionBank, selection);
 }
 
-export function optionsForBank(degree: Degree | undefined, bank?: BankCode): string[] {
+export function optionsForBank(
+  degree: Degree | undefined,
+  bank?: BankCode,
+  course?: string,
+  yearStage?: YearStageId,
+): string[] {
   if (!degree || !bank) return [];
-  return degree.banks[bank] ?? [];
+  const raw = degree.banks[bank] ?? [];
+  if (bank !== "X") return raw;
+  return filterExamOptionsForCourseStage(raw, degree.id, course, yearStage);
 }
 
 export function stageLabel(stage: StageId): string {

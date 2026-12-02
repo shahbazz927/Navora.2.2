@@ -24,7 +24,7 @@ export function buildRoadmap(
     ? result.prioritySkillGaps.map((g) => g.skill)
     : result.skillGaps
   ).slice(0, 3);
-  const exams = unique(profile.exams);
+  const exams = unique(profile.exams.filter((e) => !/^none yet$/i.test(e.trim())));
   const hours = profile.hoursPerWeek ?? "a consistent weekly schedule";
   const stage = profile.yearStage ?? (profile.stage === "recent_graduate" ? "recent_graduate" : "second_year");
 
@@ -205,7 +205,7 @@ export function buildRoadmap(
       {
         key: "plan_next_step",
         title: "Plan Your Next Step",
-        subtitle: exams.length ? `Internship + ${exams[0]} prep` : "Internship conversion & placement prep",
+        subtitle: exams.length ? `Internship + ${exams.join(", ")} prep` : "Internship conversion & placement prep",
         stageGuidance: "Convert internships into PPOs or lock your entrance exam preparation schedule.",
         actionLabel: "Book Mentor Review",
         recommendedActions: ["Run a resume and interview readiness check with a human mentor."],
@@ -259,7 +259,7 @@ export function buildRoadmap(
       },
       {
         month: 5,
-        title: exams.length ? `Structured ${exams[0]} & interview prep` : "Mock interviews & technical rounds",
+        title: exams.length ? `Structured ${exams.join(", ")} & interview prep` : "Mock interviews & technical rounds",
         focus: exams.length ? exams.join(" / ") : "Interviews",
         actions: exams.length
           ? [
@@ -341,7 +341,7 @@ export function buildRoadmap(
       subtitle: isRecentGrad
         ? `Job sprint / ${profile.timeline ?? "3–6 month window"}`
         : exams.length
-          ? `Placements + ${exams[0]}`
+          ? `Placements + ${exams.join(", ")}`
           : `Campus & off-campus applications (${profile.timeline ?? "Within 6 months"})`,
       stageGuidance: isRecentGrad
         ? "Execute weekly targeted applications, referrals, and mock interviews with clear weekly targets."
@@ -402,7 +402,7 @@ export function buildRoadmap(
     },
     {
       month: 5,
-      title: exams.length ? `Gate execution: ${exams[0]}` : "Final-round conversion & negotiation",
+      title: exams.length ? `Gate execution: ${exams.join(", ")}` : "Final-round conversion & negotiation",
       focus: exams.length ? exams.join(" / ") : targetRole,
       actions: exams.length
         ? [
@@ -452,6 +452,162 @@ export function buildStreamRoadmap(
   profile: AssessmentProfile,
   guidance: StreamGuidance,
 ): { roadmap: CareerRoadmap; prioritySkillGaps: SkillGapItem[] } {
+  if (profile.stage === "tenth" || guidance.isClass10StreamDiscovery) {
+    const primaryStream = guidance.streamDirections?.[0]?.streamName ?? "Science / Commerce / Humanities";
+    const altStream = guidance.streamDirections?.[1]?.streamName ?? "your alternative stream";
+    const topDeg = guidance.degreeDirections[0]?.degreeName ?? "aligned post-12th degrees";
+    const favSubjects = profile.strongestSubject ?? "your strongest Class 10 subjects";
+
+    const prioritySkillGaps: SkillGapItem[] = [
+      {
+        skill: "Class 10 Concept Strength & Study Routine",
+        priority: "High Priority",
+        currentGap: `Strong board foundations in ${favSubjects} expand your Class 11 stream eligibility.`,
+        whyMatters: "Keeping board fundamentals sharp removes forced stream compromises at school admission.",
+        recommendedAction: "Follow a consistent weekly schedule separating Class 10 board revision from stream exploration.",
+        relatedRoles: [topDeg],
+      },
+      {
+        skill: "Mathematics Decision Clarity (Maths vs Non-Maths)",
+        priority: "High Priority",
+        currentGap: guidance.mathsGuidance ?? "Verify whether your target Class 11–12 courses require Mathematics.",
+        whyMatters: "Dropping Maths closes Engineering, Architecture, Economics (Hons), and Quantitative Finance; keeping it maximizes flexibility.",
+        recommendedAction: "Review Class 11 Maths vs Applied Maths options with a subject teacher before stream registration.",
+        relatedRoles: guidance.degreeDirections.map((d) => d.degreeName),
+      },
+      {
+        skill: "Hands-On Stream Exploration",
+        priority: "Medium Priority",
+        currentGap: "Compare what daily work looks like across Science, Commerce, Humanities, and Vocational tracks.",
+        whyMatters: "Testing real mini-projects prevents choosing a stream purely out of peer pressure.",
+        recommendedAction: "Spend 2–3 weeks previewing beginner topics in your top two stream directions alongside a consistent weekly schedule.",
+        relatedRoles: guidance.degreeDirections.map((d) => d.degreeName),
+      },
+    ];
+
+    const stageNodes: RoadmapStageNode[] = [
+      {
+        key: "complete_assessment",
+        title: "Complete Stream Discovery",
+        subtitle: "Done · Class 10 Profile",
+        stageGuidance: "Your favorite subjects, activities, learning style, and Maths comfort are captured.",
+        actionLabel: "Review Profile",
+        recommendedActions: ["Keep comparing your top 2–3 streams calmly before Class 11 lock-in."],
+      },
+      {
+        key: "build_core_skills",
+        title: "Build Core Foundations",
+        subtitle: prioritySkillGaps.map((g) => g.skill).slice(0, 2).join(", "),
+        stageGuidance: "Maintain a consistent weekly schedule to strengthen Class 10 subjects without premature exam burnout.",
+        actionLabel: "Open Priority Focus",
+        recommendedActions: [prioritySkillGaps[0].recommendedAction],
+      },
+      {
+        key: "explore_top_careers",
+        title: "Compare Stream & Degree Paths",
+        subtitle: `${primaryStream.split(" (")[0]} & ${altStream.split(" (")[0]}`,
+        stageGuidance: "Preview degree families behind each stream instead of locking into a single narrow job title.",
+        actionLabel: "View Stream Guide",
+        recommendedActions: [prioritySkillGaps[1].recommendedAction],
+      },
+      {
+        key: "plan_next_step",
+        title: "Lock Class 11 Subject Combination",
+        subtitle: "Maths check + parent alignment",
+        stageGuidance: "Confirm subject availability at your school and align budget & interests with your parents.",
+        actionLabel: "Talk to Mentor",
+        recommendedActions: [guidance.nextSteps[0] ?? "Speak with a NAVORA human career mentor."],
+      },
+    ];
+
+    const months: RoadmapMilestone[] = [
+      {
+        month: 1,
+        title: "Strengthen Class 10 board fundamentals",
+        focus: favSubjects,
+        actions: [
+          `Maintain a consistent weekly schedule for core Class 10 revision across ${favSubjects}.`,
+          "Identify which concepts feel energizing vs exhausting during weekly practice.",
+          "Inspect sample Class 11 NCERT / board chapters in your top two streams.",
+        ],
+        evidence: "Weekly study log and 2 previewed Class 11 chapters.",
+      },
+      {
+        month: 2,
+        title: "Settle your Maths vs Non-Maths decision",
+        focus: "Subject combination clarity",
+        actions: [
+          guidance.mathsGuidance ?? "Check whether Mathematics or Applied Maths keeps your target degrees open.",
+          "Speak honestly with your Mathematics teacher about Class 11 transition readiness.",
+          "Compare PCM, PCB, Commerce with Maths, Commerce without Maths, and Humanities options.",
+        ],
+        evidence: "Confirmed Maths vs Non-Maths preference sheet.",
+      },
+      {
+        month: 3,
+        title: `Compare ${primaryStream.split(" (")[0]} vs ${altStream.split(" (")[0]}`,
+        focus: "Side-by-side stream comparison",
+        actions: [
+          `Explore ${topDeg} inside NAVORA Career Library to understand post-12th subjects and skills.`,
+          "Try one beginner hands-on exercise or reading module from each of your top two streams.",
+          "Avoid picking a stream based only on friends or coaching ads.",
+        ],
+        evidence: "Short comparison notes on top 2 stream directions.",
+      },
+      {
+        month: 4,
+        title: "Align interests, budget & school subject offerings",
+        focus: "Family & school alignment",
+        actions: [
+          "Check exact Class 11 elective combinations offered by your target schools.",
+          "Review degree timelines and fees calmly with parents using NAVORA Parent Guidance.",
+          "Keep Vocational & Applied skill tracks visible if you prefer hands-on learning.",
+        ],
+        evidence: "Verified list of 2 school subject combinations that fit both interest and budget.",
+      },
+      {
+        month: 5,
+        title: "Board readiness & calm stress management",
+        focus: "Pre-board / board preparation",
+        actions: [
+          "Stick to a consistent weekly schedule with balanced sleep and mock paper practice.",
+          "Verify admission dates and stream cutoff criteria for Class 11.",
+          "Schedule a 15-minute call with a NAVORA human mentor if you remain torn between two streams.",
+        ],
+        evidence: "Completed Class 10 revision schedule and mentor notes.",
+      },
+      {
+        month: 6,
+        title: "Smooth Class 11 stream registration",
+        focus: "Class 11 onboarding",
+        actions: [
+          `Confirm final Class 11 registration (${primaryStream.split(" (")[0]} or ${altStream.split(" (")[0]}).`,
+          "Save 3 compatible post-12th degree families in NAVORA.",
+          "Re-run NAVORA's Class 11 assessment once Term 1 begins.",
+        ],
+        evidence: "Locked Class 11 stream choice and starter Term 1 plan.",
+      },
+    ];
+
+    return {
+      roadmap: {
+        headline: `Class 10 Stream Discovery: Plan toward ${primaryStream.split(" (")[0]}`,
+        summary: `Designed specifically for Class 10 students comparing Science, Commerce, Arts/Humanities, and Vocational tracks alongside Maths clarity — keeping focus on calm discovery using a consistent weekly schedule.`,
+        stageBadge: "Class 10 Stream Discovery",
+        months,
+        stageNodes,
+        exams: guidance.exams,
+        skills: prioritySkillGaps.map((g) => g.skill),
+        projects: [
+          `Compare ${primaryStream.split(" (")[0]} vs ${altStream.split(" (")[0]} chapters cleanly.`,
+          prioritySkillGaps[1].recommendedAction,
+        ],
+        progression: (guidance.streamDirections ?? []).map((s) => s.streamName),
+      },
+      prioritySkillGaps,
+    };
+  }
+
   const isEleventh = profile.stage === "eleventh";
   const topDir = guidance.degreeDirections[0]?.degreeName ?? "your target degree";
   const stream = profile.streamLabel ?? "School Stream";

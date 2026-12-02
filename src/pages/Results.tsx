@@ -14,6 +14,7 @@ import {
   SectionHeading,
 } from "../components/ui";
 import { useApp } from "../context/AppContext";
+import { confidenceBadgeTone, matchCategoryBadgeTone } from "../lib/matchCategory";
 import { formatDate, formatSalary, titleCase } from "../lib/utils";
 import type {
   AssessmentOutcome,
@@ -36,12 +37,7 @@ function CareerCard({
   onSave: () => void;
   onRemove: () => void;
 }) {
-  const categoryTone =
-    rec.matchCategory === "Strong Match"
-      ? "positive"
-      : rec.matchCategory === "Good Match"
-        ? "accent"
-        : "neutral";
+  const categoryTone = matchCategoryBadgeTone(rec.matchCategory);
 
   return (
     <AppleCardReveal delay={Math.min(rank - 1, 3) * 0.05}>
@@ -55,6 +51,9 @@ function CareerCard({
           <div className="flex flex-wrap items-center gap-2">
             <p className="eyebrow">Match {rank}</p>
             <Badge tone={categoryTone}>{rec.matchCategory}</Badge>
+            {rec.confidence ? (
+              <Badge tone={confidenceBadgeTone(rec.confidence)}>{rec.confidence}</Badge>
+            ) : null}
           </div>
           <h3 className="mt-1.5 text-[20px] sm:text-[22px] lg:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">{rec.job.role}</h3>
           <p className="mt-1 text-sm text-ink-mute">
@@ -71,6 +70,13 @@ function CareerCard({
           </Badge>
         </div>
       </div>
+
+      {rec.matchCategory === "Skills to Develop" && rec.categoryReason ? (
+        <div className="mt-4 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs leading-5 text-[#92400E]">
+          <strong className="font-semibold text-[#78350F]">Why “Skills to Develop”:</strong>{" "}
+          {rec.categoryReason}
+        </div>
+      ) : null}
 
       <div className="mt-4 space-y-1.5 rounded-xl bg-[#F5F8FE] px-4 py-3 text-sm leading-6 text-[#1E2F4D]">
         <p>
@@ -95,6 +101,7 @@ function CareerCard({
             label={contribution.label}
             points={contribution.points}
             max={contribution.max}
+            detail={contribution.detail}
           />
         ))}
       </div>
@@ -220,9 +227,24 @@ function ReportActionsBar({ outcome }: { outcome: AssessmentOutcome }) {
   );
 }
 
+function LegacyVersionBanner({ version }: { version?: number }) {
+  if ((version ?? 1) >= 3) return null;
+  return (
+    <div className="mt-6 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-4 text-xs leading-5 text-[#92400E]">
+      <strong className="font-semibold text-[#78350F]">Legacy Report (v{version ?? 1}):</strong>{" "}
+      This saved assessment was generated under NAVORA&apos;s earlier scoring version and is preserved as-is without recalculating scores.{" "}
+      <Link to="/assessment" className="font-semibold underline hover:text-[#0B1729]">
+        Run a new assessment
+      </Link>{" "}
+      to generate a v3 report with Confidence indicators, ActiveMax normalization, and updated scoring weights.
+    </div>
+  );
+}
+
 function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result: AssessmentResult }) {
   const { profile, recommendations, roadmap } = result;
   const { saveCareer, removeCareer, isSaved } = useApp();
+  const isLegacy = (result.version ?? 1) < 3;
   const primary = recommendations.ranked.length
     ? recommendations.ranked
     : recommendations.futureRoles;
@@ -250,10 +272,56 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
           <ReportActionsBar outcome={outcome} />
         </div>
         <div className="flex flex-wrap gap-2">
+          {recommendations.confidence ? (
+            <Badge tone={confidenceBadgeTone(recommendations.confidence.level)}>
+              {recommendations.confidence.level}
+            </Badge>
+          ) : null}
           <Badge tone="accent">{recommendations.totalEligible} open now</Badge>
           <Badge>{recommendations.totalRoles} roles evaluated</Badge>
         </div>
       </header>
+
+      <LegacyVersionBanner version={result.version} />
+
+      {recommendations.confidence ? (
+        <section className="mt-6 rounded-2xl border border-[#DCE6F5] bg-[#F8FAFE] p-5">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="text-xs font-semibold uppercase tracking-wide text-[#52627C]">
+                Evidence Quality
+              </span>
+              <Badge tone={confidenceBadgeTone(recommendations.confidence.level)}>
+                {recommendations.confidence.level}
+              </Badge>
+            </div>
+            {recommendations.activeMax ? (
+              <span className="text-xs font-medium text-[#52627C]">
+                ActiveMax denominator: {recommendations.activeMax} pts
+              </span>
+            ) : null}
+          </div>
+          {recommendations.confidence.reasons.length ? (
+            <p className="mt-2.5 text-sm leading-6 text-[#1E2F4D]">
+              {recommendations.confidence.reasons.join(" ")}
+            </p>
+          ) : null}
+          {recommendations.confidence.level !== "High Confidence" &&
+          recommendations.confidence.improvementTips.length ? (
+            <ul className="mt-2.5 space-y-1 text-xs leading-5 text-[#52627C]">
+              {recommendations.confidence.improvementTips.map((tip) => (
+                <li key={tip}>• To improve recommendation confidence: {tip}</li>
+              ))}
+            </ul>
+          ) : null}
+          {recommendations.normalizationNote ? (
+            <p className="mt-2.5 border-t border-[#E6EEF8] pt-2.5 text-xs leading-5 text-[#52627C]">
+              <strong className="text-[#0B1729]">How your score was normalized:</strong>{" "}
+              {recommendations.normalizationNote}
+            </p>
+          ) : null}
+        </section>
+      ) : null}
 
       {recommendations.ranked.length === 0 ? (
         <div className="mt-8 rounded-xl border border-[#DCE6F5] bg-[#EEF5FD] p-5 text-sm leading-6 text-[#1E2F4D]">
@@ -265,7 +333,11 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
         <SectionHeading
           eyebrow={recommendations.ranked.length ? "Ranked by explainable match" : "Target roles (Building toward)"}
           title={recommendations.ranked.length ? "Your strongest career matches" : "Top roles to prepare for"}
-          description="Every score reflects goal alignment, specialization fit, domain interest, active skills, experience, and education-stage suitability. Most of this score comes from the goals and specializations you chose — goal and specialization carry 70 of the 100 points."
+          description={
+            isLegacy
+              ? "Preserved career fit breakdown from your saved assessment version."
+              : "Scores reflect six transparent pillars: Interest (30 pts), Skill readiness (25 pts), Goal + Specialization (25 pts combined: Goal 15 + Specialization 10), Education-stage fit (10 pts), Experience (5 pts), and Entrance Exam alignment (5 pts). Only questions actually shown to you count toward ActiveMax."
+          }
         />
         <div className="mt-6 space-y-5">
           {top.map((rec, index) => (
@@ -401,6 +473,7 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
 
 function StreamResults({ outcome, result }: { outcome: AssessmentOutcome; result: StreamAssessmentResult }) {
   const { profile, guidance } = result;
+  const isClass10 = Boolean(guidance.isClass10StreamDiscovery);
 
   return (
     <div>
@@ -416,8 +489,46 @@ function StreamResults({ outcome, result }: { outcome: AssessmentOutcome; result
         <ReportActionsBar outcome={outcome} />
       </header>
 
+      <LegacyVersionBanner version={result.version} />
+
+      {isClass10 && guidance.mathsGuidance ? (
+        <section className="mt-8 rounded-2xl border border-[#DCE6F5] bg-[#F5F9FF] p-5 sm:p-6">
+          <p className="eyebrow text-[#1466E8]">Maths vs Non-Maths Subject Clarity</p>
+          <p className="mt-2 text-sm leading-6 text-[#1E2F4D]">{guidance.mathsGuidance}</p>
+        </section>
+      ) : null}
+
+      {isClass10 && guidance.streamDirections?.length ? (
+        <section className="mt-10">
+          <SectionHeading
+            eyebrow="Stream Discovery Comparison"
+            title="Class 11–12 streams to compare"
+            description="Class 10 focuses on stream and subject-combination discovery rather than premature job-role percentages."
+          />
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            {guidance.streamDirections.map((streamOpt) => (
+              <div key={streamOpt.streamId} className="card-surface p-5 sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="text-base font-semibold text-[#0B1729]">{streamOpt.streamName}</h3>
+                  <Badge tone={streamOpt.fitLabel === "Primary Stream to Explore" ? "positive" : streamOpt.fitLabel === "Strong Alternative" ? "accent" : "neutral"}>
+                    {streamOpt.fitLabel}
+                  </Badge>
+                </div>
+                <p className="mt-2 text-sm leading-6 text-ink-soft">{streamOpt.reason}</p>
+                <p className="mt-3 border-t border-line pt-3 text-xs leading-5 text-ink-mute">
+                  <strong className="text-[#0B1729]">Maths track:</strong> {streamOpt.mathsTrack}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       <section className="mt-10">
-        <SectionHeading eyebrow="Directions to check" title="Recommended degree directions" />
+        <SectionHeading
+          eyebrow="Directions to check"
+          title={isClass10 ? "Compatible degree families to preview" : "Recommended degree directions"}
+        />
         <AppleSectionReveal className="mt-6 grid gap-4 md:grid-cols-3">
           {guidance.degreeDirections.map((direction) => (
             <InteractiveLinkCard
@@ -468,7 +579,7 @@ function StreamResults({ outcome, result }: { outcome: AssessmentOutcome; result
 
       <div className="mt-12 flex flex-wrap gap-3 border-t border-line pt-8">
         <LinkButton to="/assessment" variant="secondary">
-          Try another stream
+          {isClass10 ? "Retake Class 10 discovery" : "Try another stream"}
         </LinkButton>
         <LinkButton to="/mentor" variant="ghost">
           Talk to Human Mentor
@@ -494,6 +605,8 @@ function ParentResults({ outcome, result }: { outcome: AssessmentOutcome; result
         <p className="mt-3 max-w-2xl text-[16px] sm:text-[17px] font-normal leading-[1.6] text-ink-soft">{guidance.summary}</p>
         <ReportActionsBar outcome={outcome} />
       </header>
+
+      <LegacyVersionBanner version={result.version} />
 
       <AppleSectionReveal className="mt-10 grid gap-6 lg:grid-cols-3">
         <Panel title="Keep in view" items={guidance.focus} />

@@ -18,9 +18,11 @@ import {
 } from "lucide-react";
 import { useApp } from "../../context/AppContext";
 import { CONTACT_EMAIL } from "../../lib/contact";
+import { confidenceBadgeTone, matchCategoryPillClass } from "../../lib/matchCategory";
 import { formatDate, formatSalary, titleCase } from "../../lib/utils";
 import { getDegree, getJob, questionBank } from "../../services/questionBank";
 import type { CareerRecommendation, Job, SkillGapItem, StageId } from "../../types";
+import { Badge } from "../ui";
 import { AnimatePresence, motion } from "motion/react";
 import { MentorBookingModal } from "../MentorBookingModal";
 import { MentorRequestsSkeleton } from "../Skeletons";
@@ -56,18 +58,36 @@ export function MatchesSubView({
     );
   }
 
+  const isLegacy = (latest.result.version ?? 1) < 3;
+
   if (latest.kind === "degree") {
-    const { ranked, futureRoles } = latest.result.recommendations;
+    const { ranked, futureRoles, confidence } = latest.result.recommendations;
     const list = ranked.length ? ranked : futureRoles;
 
     return (
       <div className="space-y-6">
+        {isLegacy ? (
+          <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs leading-5 text-[#92400E]">
+            <strong className="font-semibold text-[#78350F]">Legacy Report (v{latest.result.version ?? 1}):</strong>{" "}
+            Preserved under earlier scoring weights without recalculating.{" "}
+            <Link to="/assessment" className="font-semibold underline">
+              Run a new assessment
+            </Link>{" "}
+            for v3 Confidence indicators and updated weights.
+          </div>
+        ) : null}
+
         <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-[21px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">
-                {ranked.length ? "Your Ranked Career Matches" : "Target Roles to Prepare Toward"}
-              </h2>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-[21px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">
+                  {ranked.length ? "Your Ranked Career Matches" : "Target Roles to Prepare Toward"}
+                </h2>
+                {confidence ? (
+                  <Badge tone={confidenceBadgeTone(confidence.level)}>{confidence.level}</Badge>
+                ) : null}
+              </div>
               <p className="mt-1 text-xs text-[#52627C]">
                 {latest.result.profile.degreeName} · {latest.result.profile.course} ·{" "}
                 {titleCase(latest.result.profile.yearStage ?? latest.result.profile.stage)}
@@ -101,13 +121,7 @@ export function MatchesSubView({
                       <div className="flex flex-wrap items-center gap-2">
                         <h3 className="text-[15px] font-semibold text-[#0B1729]">{rec.job.role}</h3>
                         <span
-                          className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${
-                            rec.matchCategory === "Strong Match"
-                              ? "bg-[#ECFDF5] text-[#15803D]"
-                              : rec.matchCategory === "Good Match"
-                                ? "bg-[#EAF2FE] text-[#1466E8]"
-                                : "bg-[#F1F5F9] text-[#475569]"
-                          }`}
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${matchCategoryPillClass(rec.matchCategory)}`}
                         >
                           {rec.matchCategory}
                         </span>
@@ -124,6 +138,11 @@ export function MatchesSubView({
                       <p className="mt-0.5 text-xs text-[#52627C]">
                         {degree?.name} · {rec.job.sector} · {formatSalary(rec.job.salary_lpa)} · {rec.readinessStatus}
                       </p>
+                      {rec.matchCategory === "Skills to Develop" && rec.categoryReason ? (
+                        <p className="mt-1.5 rounded-lg border border-[#FDE68A] bg-[#FFFBEB] px-2.5 py-1.5 text-[11.5px] leading-5 text-[#92400E]">
+                          <strong>Why “Skills to Develop”:</strong> {rec.categoryReason}
+                        </p>
+                      ) : null}
                       <p className="mt-1.5 text-xs leading-5 text-[#334663]">{rec.whyMatches}</p>
                       <p className="mt-1 text-xs leading-5 text-[#52627C]">
                         {rec.readinessSummary}
@@ -175,29 +194,67 @@ export function MatchesSubView({
   if (latest.kind === "stream") {
     const { guidance, profile } = latest.result;
     return (
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
-        <h2 className="text-xl font-bold text-[#0B1729]">{guidance.headline}</h2>
-        <p className="mt-2 text-sm text-[#52627C]">{guidance.summary}</p>
-        <div className="mt-5 grid gap-4 md:grid-cols-3">
-          {guidance.degreeDirections.map((dir) => (
-            <InteractiveLinkCard
-              key={dir.degreeId}
-              to={`/careers?degree=${dir.degreeId}`}
-              size="default"
-              className="group block rounded-xl border border-[#E6EEF8] bg-[#F8FAFE] p-4 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#BFD5F5] hover:bg-[#F2F7FF] hover:shadow-card"
+      <div className="space-y-4">
+        {isLegacy ? (
+          <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs leading-5 text-[#92400E]">
+            <strong className="font-semibold text-[#78350F]">Legacy Report (v{latest.result.version ?? 1}):</strong>{" "}
+            Saved under an earlier version without recalculating.
+          </div>
+        ) : null}
+        <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-bold text-[#0B1729]">{guidance.headline}</h2>
+            <Link
+              to="/results"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE6F5] bg-[#F8FAFE] px-4 py-2 text-xs font-semibold text-[#1466E8] hover:bg-[#EAF2FE]"
             >
-              <p className="text-sm font-semibold text-[#0B1729] group-hover:text-[#1466E8]">
-                {dir.degreeName}
-              </p>
-              <p className="mt-1.5 text-xs leading-5 text-[#52627C]">{dir.reason}</p>
-              <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#1466E8] group-hover:underline">
-                Explore roles <ArrowRight className="h-3 w-3" />
-              </span>
-            </InteractiveLinkCard>
-          ))}
-        </div>
-        <div className="mt-5 text-xs text-[#52627C]">
-          Stage: {profile.stageLabel} · Stream: {profile.streamLabel}
+              View Full Report <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+          <p className="mt-2 text-sm text-[#52627C]">{guidance.summary}</p>
+          {guidance.isClass10StreamDiscovery && guidance.mathsGuidance ? (
+            <div className="mt-4 rounded-xl border border-[#DCE6F5] bg-[#F5F9FF] p-3.5 text-xs leading-5 text-[#1E2F4D]">
+              <strong className="font-semibold text-[#0B1729]">Maths vs Non-Maths Clarity:</strong>{" "}
+              {guidance.mathsGuidance}
+            </div>
+          ) : null}
+          {guidance.isClass10StreamDiscovery && guidance.streamDirections?.length ? (
+            <div className="mt-4 grid gap-3 md:grid-cols-2">
+              {guidance.streamDirections.map((dir) => (
+                <div key={dir.streamId} className="rounded-xl border border-[#E6EEF8] bg-[#FAFBFD] p-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-semibold text-[#0B1729]">{dir.streamName}</p>
+                    <span className="rounded-full bg-[#EAF2FE] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#1466E8]">
+                      {dir.fitLabel}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-5 text-[#52627C]">{dir.reason}</p>
+                  <p className="mt-1.5 text-[11px] text-[#334663]">{dir.mathsTrack}</p>
+                </div>
+              ))}
+            </div>
+          ) : null}
+          <div className="mt-5 grid gap-4 md:grid-cols-3">
+            {guidance.degreeDirections.map((dir) => (
+              <InteractiveLinkCard
+                key={dir.degreeId}
+                to={`/careers?degree=${dir.degreeId}`}
+                size="default"
+                className="group block rounded-xl border border-[#E6EEF8] bg-[#F8FAFE] p-4 transition-[border-color,background-color,box-shadow] duration-200 hover:border-[#BFD5F5] hover:bg-[#F2F7FF] hover:shadow-card"
+              >
+                <p className="text-sm font-semibold text-[#0B1729] group-hover:text-[#1466E8]">
+                  {dir.degreeName}
+                </p>
+                <p className="mt-1.5 text-xs leading-5 text-[#52627C]">{dir.reason}</p>
+                <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#1466E8] group-hover:underline">
+                  Explore roles <ArrowRight className="h-3 w-3" />
+                </span>
+              </InteractiveLinkCard>
+            ))}
+          </div>
+          <div className="mt-5 text-xs text-[#52627C]">
+            Stage: {profile.stageLabel}{profile.streamLabel ? ` · Stream: ${profile.streamLabel}` : ""}
+          </div>
         </div>
       </div>
     );

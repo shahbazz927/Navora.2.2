@@ -37,7 +37,7 @@ const ARTICLES: GuideArticle[] = [
       "Parents and students can run NAVORA's Class 10 stream assessment together to compare aptitude signals with real degree pathways before school subject forms close.",
     ],
     ctaLabel: "Run Class 10 Assessment",
-    ctaTo: "/assessment?stage=eleventh",
+    ctaTo: "/assessment?stage=tenth",
   },
   {
     id: "class-12-entrance-strategy",

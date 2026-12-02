@@ -2,10 +2,12 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Bookmark, Check, ExternalLink, Scale, X } from "lucide-react";
 import { useApp } from "../../context/AppContext";
+import { confidenceBadgeTone, matchCategoryPillClass } from "../../lib/matchCategory";
 import { modalBackdropVariants, modalPanelVariants } from "../../lib/motion";
 import { formatSalary, titleCase } from "../../lib/utils";
 import { getDegree } from "../../services/questionBank";
 import type { CareerRecommendation } from "../../types";
+import { Badge } from "../ui";
 import { getCareerThumbnail } from "./dashboardHelpers";
 
 interface CareerReportModalProps {
@@ -44,12 +46,7 @@ function CareerReportModalContent({
   const degree = getDegree(rec.job.degree_id);
   const thumb = getCareerThumbnail(rec.job);
 
-  const badgeClass =
-    rec.matchCategory === "Strong Match"
-      ? "bg-[#ECFDF5] text-[#15803D] border-[#BBF7D0]"
-      : rec.matchCategory === "Good Match"
-        ? "bg-[#EAF2FE] text-[#1466E8] border-[#BFDBFE]"
-        : "bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]";
+  const badgeClass = matchCategoryPillClass(rec.matchCategory);
 
   return (
     <motion.div
@@ -87,6 +84,9 @@ function CareerReportModalContent({
                 <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeClass}`}>
                   {rec.matchCategory}
                 </span>
+                {rec.confidence ? (
+                  <Badge tone={confidenceBadgeTone(rec.confidence)}>{rec.confidence}</Badge>
+                ) : null}
                 <span className="text-xs font-medium text-[#52627C]">
                   {rec.eligible ? "Open at your stage" : `Opens from ${titleCase(rec.job.min_year)}`}
                 </span>
@@ -142,6 +142,13 @@ function CareerReportModalContent({
             </div>
           </div>
 
+          {rec.matchCategory === "Skills to Develop" && rec.categoryReason ? (
+            <div className="rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-3.5 py-2.5 text-xs leading-5 text-[#92400E]">
+              <strong className="font-semibold text-[#78350F]">Why “Skills to Develop”:</strong>{" "}
+              {rec.categoryReason}
+            </div>
+          ) : null}
+
           <div className="rounded-2xl border border-[#E2ECF9] bg-[#F6FAFF] p-4">
             <p className="text-xs font-semibold uppercase tracking-wider text-[#1466E8]">
               Why This Career Matches You
@@ -167,6 +174,9 @@ function CareerReportModalContent({
                     style={{ width: `${Math.round((c.points / Math.max(1, c.max)) * 100)}%` }}
                   />
                 </div>
+                {c.detail ? (
+                  <p className="mt-1.5 text-[11px] leading-4 text-[#64748B]">{c.detail}</p>
+                ) : null}
               </div>
             ))}
           </div>

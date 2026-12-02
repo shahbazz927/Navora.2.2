@@ -6,6 +6,7 @@ import { Badge, Button, EmptyState, LinkButton } from "../components/ui";
 import { InteractiveLinkCard } from "../components/InteractiveCard";
 import { UndoToast } from "../components/UndoToast";
 import { useApp } from "../context/AppContext";
+import { confidenceBadgeTone, matchCategoryBadgeTone } from "../lib/matchCategory";
 import { applyDocumentSeo, buildCareerDetailSeo, NOT_FOUND_SEO } from "../lib/seo";
 import { formatSalary, titleCase } from "../lib/utils";
 import { getDegree, getJob, questionBank } from "../services/questionBank";
@@ -122,14 +123,31 @@ export default function CareerDetail() {
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="eyebrow">Your Assessment Fit &amp; Readiness</p>
-                  <h2 className="mt-1 text-lg font-semibold tracking-tight">
-                    {personalizedMatch.score}% Career Fit · {personalizedMatch.matchCategory}
-                  </h2>
+                  <div className="mt-1 flex flex-wrap items-center gap-2">
+                    <h2 className="text-lg font-semibold tracking-tight">
+                      {personalizedMatch.score}% Career Fit
+                    </h2>
+                    <Badge tone={matchCategoryBadgeTone(personalizedMatch.matchCategory)}>
+                      {personalizedMatch.matchCategory}
+                    </Badge>
+                    {personalizedMatch.confidence ? (
+                      <Badge tone={confidenceBadgeTone(personalizedMatch.confidence)}>
+                        {personalizedMatch.confidence}
+                      </Badge>
+                    ) : null}
+                  </div>
                 </div>
                 <Badge tone={personalizedMatch.eligible ? "positive" : "neutral"}>
                   {personalizedMatch.educationEligibilityStatus}
                 </Badge>
               </div>
+              {personalizedMatch.matchCategory === "Skills to Develop" &&
+              personalizedMatch.categoryReason ? (
+                <p className="mt-2.5 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-3.5 py-2 text-xs leading-5 text-[#92400E]">
+                  <strong className="font-semibold text-[#78350F]">Why “Skills to Develop”:</strong>{" "}
+                  {personalizedMatch.categoryReason}
+                </p>
+              ) : null}
               <p className="mt-3 text-sm leading-6 text-ink-soft">{personalizedMatch.whyMatches}</p>
               <p className="mt-2 rounded-xl bg-[#F5F8FE] px-3.5 py-2.5 text-xs leading-5 text-[#334663]">
                 <strong className="text-[#0B1729]">{personalizedMatch.readinessStatus}:</strong>{" "}

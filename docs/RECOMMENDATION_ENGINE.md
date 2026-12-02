@@ -1,89 +1,56 @@
-# Recommendation engine
+# Recommendation engine (v3)
 
-The recommendation engine scores jobs for a degree-based profile. It is deterministic: the same
-profile and bank produce the same ranking.
+The recommendation engine scores roles deterministically inside the selected degree family (`RESULT_VERSION = 3`). Existing saved v1 and v2 reports remain readable in Dashboard and Results with a clear legacy-version banner without recalculating their historical scores.
 
-## Inputs
+## Inputs & Data Integrity
 
-- `QuestionBank` from `src/data/questionBank.json`.
-- `AssessmentProfile` with degree, year stage, goals, specialization, interests, skills, experience,
-  and exams.
+- `QuestionBank` (`src/data/questionBank.json`): **162 total source roles** across 12 degrees. Note: `law` preserves the **11** readable source records documented in `questionBank.validation.json` (the missing 12th source row is preserved as a documented gap rather than invented).
+- `ROLE_SKILL_BLUEPRINTS` & `ROLE_INTEREST_SIGNALS` (`src/services/roleBlueprints.ts`): Curated per-role core/supporting skill blueprints and primary/adjacent interests for all 162 roles, plus deterministic `SIGNAL_EXPANSIONS` and `SKILL_EXPANSIONS` eliminating semantic dead ends (e.g. `Study abroad`, `MBA`, `Gaming and animation`).
 
-## Candidate set
+## Approved Scoring Weights (100-Point Model)
 
-Only jobs whose `degree_id` matches the profile's degree are scored. All jobs in the source library
-for that degree are considered, including roles that are not yet open to the student.
+| Signal | Max Weight | Visible Bar | Scoring Rule |
+| --- | --- | --- | --- |
+| Interest match | 30 | `Interest match` (/30) | Graded match against `ROLE_INTEREST_SIGNALS` (primary = full/high match, adjacent = partial match). Zero inferred substitution. |
+| Skill readiness | 25 | `Skill readiness` (/25) | Weighted 80% core skill coverage + 20% supporting skill coverage from `ROLE_SKILL_BLUEPRINTS`. |
+| Goal match | 15 | `Goal + Specialization` (/25) | Matches student goals against `job.goal_tags` + `SIGNAL_EXPANSIONS`. |
+| Specialization match | 10 | `Goal + Specialization` (/25) | Matches branch/specialization + license course track (`10/10` direct, `6/10` wildcard with valid specialization, `0` on license mismatch). Displayed combined as `/25` with `Goal X/15 · Specialization Y/10` detail. |
+| Education-stage fit | 10 | `Education-stage fit` (/10) | Eligibility vs `min_year` (`10` current exact stage, `8` eligible beyond `min_year`, `6` next stage away, `2` further future, `0` license mismatch). |
+| Experience bonus | 5 | `Experience bonus` (/5) | Awarded when practical experience is asked and provided (`"None yet"` scores `0`). |
+| Entrance exam alignment | 5 | `Entrance exam alignment` (/5) | Role-relevant exam scoring via `scoreExamRelevanceForRole`: `5/5` direct, `2/5` adjacent/general prep, `0/5` unrelated. |
 
-## Weights
+## ActiveMax Normalization
 
-| Signal | Points | Rule |
-| --- | --- | --- |
-| Goal match | 40 | Any selected goal matches a job goal tag. |
-| Specialization match | 30 | Any selected specialization matches a job specialization tag. |
-| Interest match | 10 | Up to 10, one point per matched interest against role/spec text. |
-| Skill match | 5 | Up to 5, one point per matched core skill. |
-| Experience bonus | 5 | Any experience other than “None yet”. |
-| Education-stage fit | 10 | Full points when your academic year meets the role's minimum stage. |
+`score = Math.round((rawPoints / activeMax) * 100)`:
 
-The score is normalized as `Math.round((rawScore / MAX_SCORE) * 100)` across all six weights (`MAX_SCORE = 100`), ensuring the percentage scale stays aligned with the configured signal weights.
+- Only questions actually shown to the student contribute to `activeMax` (`unasked` or skipped conditional branches such as `experience` in Year 1 or `fu_college_exams` when no exam track is selected are excluded from `activeMax`).
+- When a student IS asked a question and explicitly selects `"None yet"` or `"Not sure"` / `"Not sure yet"`, the engine awards `0` points while keeping that signal's weight inside `activeMax`.
 
-## Matching
+## Standalone 3-Tier Confidence Indicator
 
-`matches` in `src/lib/text.ts` normalises case and punctuation, then tries:
+`computeConfidence()` evaluates completeness, clarity, and Goal + Specialization coherence without subtracting arbitrary points from match percentages:
 
-1. exact equality;
-2. substring containment;
-3. token containment: every token of the shorter phrase appears in the longer phrase.
+- **High Confidence**: Clear, consistent Goal, Specialization, Interests, and active Skills.
+- **Medium Confidence**: Partial evidence, `"None yet"` skills, minor mixed Goal/Specialization signals, or one uncertain core field.
+- **Exploratory**: Multiple uncertain, missing, or conflicting core answers. Returns plain-English improvement tips and prevents any role from being classified as `Strong Match` until core evidence is clarified.
 
-Stop words such as “or” and “and” are ignored, and a trailing plural “s” is trimmed for tokens longer
-than three characters. This makes source labels line up without inventing synonyms:
+## 4-Category Suitability Classifier & Tie-Breaker
 
-- `Software or IT job` matches `Software job`.
-- `CSE or IT` matches `CSE`.
-- `GATE, PSU or government jobs` matches `PSU or government job`.
-- `Core engineering job` does not match `Software job`.
+Roles are classified strictly in this order:
 
-## Year filter
+1. **Strong Match**: `eligible === true` AND `confidence !== "Exploratory"` AND `score >= 75` AND `coreSkillCoverage.ratio >= 0.50`.
+2. **Skills to Develop**: `score >= 55` AND `coreSkillCoverage.ratio < 0.50` AND `((interestNorm + goalSpecNorm) / 2) >= 0.60`.
+3. **Good Match**: `score >= 60` (and not Strong Match or Skills to Develop).
+4. **Worth Exploring**: All remaining roles.
 
-The order is:
+Sorting (`byScore`) uses the approved deterministic tie-breaker order:
+1. Higher overall percentage `score`
+2. Higher combined `interestPoints + skillPoints`
+3. Fewer missing core skills
+4. Higher `stagePoints`
+5. Alphabetical `job.role`
 
-```
-second_year < third_year < fourth_year < final_year < recent_graduate
-```
+## Multi-Exam Next Steps & 6-Month Roadmap
 
-A job is eligible when the student's stage is at or beyond the job's `min_year`. Ineligible jobs are
-returned separately as `futureRoles`, not hidden. First-year students therefore see future roles
-rather than an empty screen.
-
-## Interest limitation
-
-The source job records contain specialization and goal tags but no interest tags. Interest matching
-uses the job role and specialization text as a proxy. It is deliberately conservative. Add a real
-interest-tag column to the library if interest scoring needs to carry more weight.
-
-## Output
-
-`RecommendationResult` contains:
-
-- `ranked`: eligible roles, sorted by score descending, then role name.
-- `futureRoles`: ineligible roles, same sort.
-- `totalEligible`, `totalRoles`.
-- `keySkills`: the degree's core skill options, excluding “None yet”.
-- `skillGaps`: core skills the student did not select.
-
-Each `CareerRecommendation` contains the score, five contributions with matched values, matching and
-missing skills, eligibility, a note, and next steps.
-
-## Roadmap
-
-`buildRoadmap` uses the top ranked role, the first skill gaps, the student's selected exams, and
-their available hours. It produces six months:
-
-1. Confirm the direction.
-2. Close the first skill gap.
-3. Build one piece of proof.
-4. Get real exposure.
-5. Prepare the gate (exam or application).
-6. Review and apply.
-
-The roadmap is a starting plan, not a guarantee. It never invents exam dates or salary figures.
+- `withNextSteps()` and `buildRoadmap()` display **all** selected exams (never truncated to `exams[0]`).
+- `buildStreamRoadmap()` handles Class 10 (`tenth`), Class 11 (`eleventh`), and Class 12 (`twelfth`) flows separately; Class 10 plans use a neutral `"consistent weekly schedule"` without weekly-hour prompts.

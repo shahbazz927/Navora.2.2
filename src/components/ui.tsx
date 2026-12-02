@@ -116,10 +116,12 @@ export function ScoreBar({
   label,
   points,
   max,
+  detail,
 }: {
   label: string;
   points: number;
   max: number;
+  detail?: string;
 }) {
   const width = max > 0 ? Math.round((points / max) * 100) : 0;
   return (
@@ -144,6 +146,7 @@ export function ScoreBar({
           style={{ width: `${width}%` }}
         />
       </div>
+      {detail ? <p className="mt-1 text-[11px] leading-4 text-ink-mute">{detail}</p> : null}
     </div>
   );
 }

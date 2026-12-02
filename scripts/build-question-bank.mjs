@@ -78,11 +78,83 @@ const hoursWeekDeviceTimeline = (id, text) =>
 // STAGES
 // =====================================================================
 const stages = [
+  { id: "tenth", label: "In 10th", flow: "stream" },
   { id: "eleventh", label: "In 11th", flow: "stream" },
   { id: "twelfth", label: "In 12th", flow: "stream" },
   { id: "graduation", label: "In College (Graduation)", flow: "degree" },
   { id: "recent_graduate", label: "Recent Graduate", flow: "degree" },
   { id: "parent", label: "Parent", flow: "parent" },
+];
+
+// =====================================================================
+// CLASS 10 STREAM DISCOVERY QUESTIONS (Approved P6-TECH-03)
+// =====================================================================
+const tenthQuestions = [
+  q(
+    "c10_q1",
+    "Which school subjects do you enjoy or feel strongest in right now?",
+    [
+      "Mathematics",
+      "Science (Physics, Chemistry, Biology)",
+      "Social Studies (History, Civics, Geography)",
+      "English or Languages",
+      "Computer Applications / IT",
+      "Art, Music, or Practical Subjects",
+      "Not sure yet",
+    ],
+    "multi_max3",
+  ),
+  q("c10_q2", "Which Class 11 stream direction are you most curious about exploring?", [
+    "Science (Physics, Chemistry, Maths / Biology)",
+    "Commerce (Accounts, Business, Economics)",
+    "Arts and Humanities (History, Psychology, Political Science, Languages)",
+    "Vocational or Skill-Based Track (IT, Healthcare, Design, Hospitality)",
+    "Open to more than one stream",
+    "Not sure yet — help me compare all options",
+  ]),
+  q("c10_q3", "How do you feel about continuing with Mathematics after Class 10?", [
+    "I enjoy Maths and want to keep it in Class 11–12",
+    "I am comfortable enough with Maths to keep it as an option",
+    "I prefer paths without heavy Maths if possible",
+    "Not sure yet",
+  ]),
+  q(
+    "c10_q4",
+    "What kinds of activities and topics do you enjoy most?",
+    [
+      "Solving logical puzzles, coding, or working with technology",
+      "Science experiments, understanding health, nature, or how things work",
+      "Understanding business, money, numbers, or organizing people",
+      "Reading, writing, debating, or current affairs",
+      "Drawing, visual design, storytelling, or media",
+      "Hands-on building, fixing, or practical everyday skills",
+      "Helping, mentoring, or supporting people",
+      "Not sure yet",
+    ],
+    "multi_max3",
+  ),
+  q("c10_q5", "How do you prefer learning and working on school tasks?", [
+    "Step-by-step problem solving and numerical reasoning",
+    "Observing, experimenting, and lab or real-world investigations",
+    "Reading, expressing ideas in writing, and group discussions",
+    "Creating visual projects, designs, or practical prototypes",
+    "Hands-on workshops, teamwork, and applied tasks",
+    "Still figuring out my learning style",
+  ]),
+  q(
+    "c10_q6",
+    "Which broad career areas sound interesting to explore after school?",
+    [
+      "Engineering, Software, or Technology",
+      "Medicine, Healthcare, or Life Sciences",
+      "Finance, Accounting, Business, or Entrepreneurship",
+      "Law, Civil Services, Journalism, or Psychology",
+      "Design, Architecture, Animation, or Media",
+      "Applied Skills, Hospitality, Aviation, Sports, or Social Work",
+      "Not sure yet — show me balanced stream options",
+    ],
+    "multi_max3",
+  ),
 ];
 
 // =====================================================================
@@ -856,7 +928,7 @@ const stageTemplates = [
     bankQ("sy_q1", "Have you chosen a specialization?", "S", "single", ["Not yet"]),
     bankQ("sy_q2", "What have you done outside classes?", "E", "multi"),
     bankQ("sy_q3", "What is your plan after graduation?", "G"),
-    bankQ("sy_q4", "What is your strongest skill right now?", "K"),
+    bankQ("sy_q4", "What are your strongest skills right now?", "K", "multi"),
     q("sy_q5", "What do you feel you lack most?", LACK_OPTIONS),
     hoursWeekDevice("sy_q6", "How many hours a week can you give, and what device do you have?"),
   ]),
@@ -867,7 +939,7 @@ const stageTemplates = [
       bankPart("ty_q3_goal", "Plan after graduation", "G"),
       part("ty_q3_sure", "How sure are you about this goal", ["Very sure", "Somewhat sure", "Not sure"]),
     ]),
-    bankQ("ty_q4", "What is your strongest skill?", "K"),
+    bankQ("ty_q4", "What are your strongest skills?", "K", "multi"),
     bankQ("ty_q5", "Which exam, test, or certification are you preparing for or planning?", "X", "multi", ["None yet"]),
     hoursWeekDevice("ty_q6", "How many hours a week can you give, and what device do you have?"),
   ]),
@@ -875,7 +947,7 @@ const stageTemplates = [
     bankQ("fry_q1", "What is your main focus area now?", "S"),
     bankQ("fry_q2", "What experience do you have?", "E", "multi"),
     bankQ("fry_q3", "What is your plan after graduation?", "G"),
-    bankQ("fry_q4", "What is your strongest selling point?", "K"),
+    bankQ("fry_q4", "What are your strongest selling points?", "K", "multi"),
     q("fry_q5", "Where are you in your preparation?", PROCESS_OPTIONS),
     hoursWeekDeviceTimeline(
       "fry_q6",
@@ -889,7 +961,7 @@ const stageTemplates = [
       bankPart("finy_q2_exp", "Experience", "E", "multi"),
     ]),
     q("finy_q3", "Where are you in the process?", PROCESS_OPTIONS),
-    bankQ("finy_q4", "What is your strongest selling point?", "K"),
+    bankQ("finy_q4", "What are your strongest selling points?", "K", "multi"),
     q("finy_q5", "What worries you most?", WORRY_OPTIONS),
     hoursWeekDeviceTimeline(
       "finy_q6",
@@ -911,7 +983,7 @@ const stageTemplates = [
       bankPart("rg_q4_spec", "Specialization", "S"),
       bankPart("rg_q4_exp", "Experience", "E", "multi"),
     ]),
-    bankQ("rg_q5", "What is your strongest selling point?", "K"),
+    bankQ("rg_q5", "What are your strongest selling points?", "K", "multi"),
     q("rg_q6", "What is stopping you right now?", [
       "Few or no interview calls",
       "Weak interviews",
@@ -1343,11 +1415,13 @@ const jobLibrary = [
 // =====================================================================
 const scoringLogic = {
   weights: {
-    goal_match: 40,
-    specialization_match: 30,
-    interest_match: 10,
-    skill_match: 5,
+    goal_match: 15,
+    specialization_match: 10,
+    interest_match: 30,
+    skill_match: 25,
+    stage_fit: 10,
     experience_bonus: 5,
+    exam_match: 5,
   },
   max_score: 100,
   year_filter: {
@@ -1355,10 +1429,11 @@ const scoringLogic = {
     year_order: ["second_year", "third_year", "fourth_year", "final_year", "recent_graduate"],
   },
   notes: [
-    "Weights are preserved exactly as specified in the source prompt.",
-    "The Job Library document describes goal and specialization as High, interests and skills as Medium, and experience as Low. It does not restate numeric weights; the numeric weights are the ones supplied in the build brief and are preserved here unchanged.",
+    "Approved NAVORA v3 100-point allocation: Interest (30), Skill (25), Goal (15) + Specialization (10), Education Stage Fit (10), Experience (5), Entrance Exam (5).",
+    "Active-question normalization divides earned points by ActiveMax (the sum of weights for questions actually shown to the student).",
+    "Explicit 'None yet' and 'Not sure' responses earn 0 points while keeping their slot weight in ActiveMax.",
     "A role's min_year of 'second_year' is available from second year onward; 'final_year' from final year onward; 'recent_graduate' only after graduation.",
-    "Roles beyond the current stage are hidden from the ranked list and may be shown separately as future roles.",
+    "Roles beyond the current stage are tracked separately as future roles and never hidden from career discovery.",
   ],
 };
 
@@ -1367,6 +1442,7 @@ const scoringLogic = {
 // =====================================================================
 const questionBank = {
   stages,
+  tenthQuestions,
   streams,
   degrees,
   stageTemplates,
@@ -1397,7 +1473,7 @@ function assert(cond, message) {
   if (!cond) throw new Error(message);
 }
 
-const REQUIRED_TOP_LEVEL = ["stages", "streams", "degrees", "stageTemplates", "yearsByDuration", "parentSections", "jobLibrary", "scoringLogic"];
+const REQUIRED_TOP_LEVEL = ["stages", "tenthQuestions", "streams", "degrees", "stageTemplates", "yearsByDuration", "parentSections", "jobLibrary", "scoringLogic"];
 
 check("Required top-level keys", () => {
   const missing = REQUIRED_TOP_LEVEL.filter((k) => !(k in questionBank));
@@ -1406,10 +1482,23 @@ check("Required top-level keys", () => {
 });
 
 check("Stages", () => {
-  assert(stages.length === 5, `Expected 5 stages, found ${stages.length}`);
+  assert(stages.length === 6, `Expected 6 stages, found ${stages.length}`);
   const ids = stages.map((s) => s.id);
   assert(new Set(ids).size === ids.length, "Duplicate stage id");
+  assert(ids.includes("tenth"), "Missing tenth stage");
+  const tenthStage = stages.find((s) => s.id === "tenth");
+  assert(tenthStage?.flow === "stream", "Class 10 must route to stream flow, never degree job-role scoring");
   return `${stages.length} stages`;
+});
+
+check("Class 10 questions", () => {
+  assert(tenthQuestions.length === 6, `Expected 6 tenth questions, found ${tenthQuestions.length}`);
+  const expectedIds = ["c10_q1", "c10_q2", "c10_q3", "c10_q4", "c10_q5", "c10_q6"];
+  assert(
+    JSON.stringify(tenthQuestions.map((item) => item.id)) === JSON.stringify(expectedIds),
+    "Class 10 question IDs must match c10_q1..c10_q6",
+  );
+  return "6 Class 10 stream discovery questions (c10_q1..c10_q6)";
 });
 
 check("Streams", () => {
@@ -1450,7 +1539,15 @@ check("Stage templates", () => {
   for (const t of stageTemplates) {
     assert(t.questions.length === expected[t.id], `${t.id}: expected ${expected[t.id]} questions, found ${t.questions.length}`);
   }
-  return "6 templates (37 questions)";
+  const multiSkillIds = new Set(["sy_q4", "ty_q4", "fry_q4", "finy_q4", "rg_q5"]);
+  for (const t of stageTemplates) {
+    for (const qItem of t.questions) {
+      if (multiSkillIds.has(qItem.id)) {
+        assert(qItem.type === "multi", `${qItem.id} must be multi-select`);
+      }
+    }
+  }
+  return "6 templates (37 questions, Y2-RG skill questions multi-select)";
 });
 
 check("Bank references resolve", () => {
@@ -1489,7 +1586,9 @@ check("Parent sections", () => {
 });
 
 check("Job library", () => {
-  assert(jobLibrary.length > 0, "No job records");
+  assert(jobLibrary.length === 162, `Expected 162 job records, found ${jobLibrary.length}`);
+  const lawCount = jobLibrary.filter((j) => j.degree_id === "law").length;
+  assert(lawCount === 11, `Expected 11 readable Law roles, found ${lawCount}`);
   const ids = jobLibrary.map((j) => j.id);
   const dupes = ids.filter((id, i) => ids.indexOf(id) !== i);
   if (dupes.length) duplicateIdentifiers.push(...new Set(dupes.map((d) => `job:${d}`)));
@@ -1502,18 +1601,21 @@ check("Job library", () => {
     assert(["second_year", "third_year", "fourth_year", "final_year", "recent_graduate"].includes(j.min_year), `${j.id}: invalid min_year ${j.min_year}`);
     assert(typeof j.salary_lpa === "string" && j.salary_lpa.length > 0, `${j.id}: no salary`);
   }
-  return `${jobLibrary.length} job records`;
+  return `${jobLibrary.length} job records (11 readable Law roles preserved)`;
 });
 
 check("Scoring logic", () => {
   const w = scoringLogic.weights;
-  assert(w.goal_match === 40, "goal_match must be 40");
-  assert(w.specialization_match === 30, "specialization_match must be 30");
-  assert(w.interest_match === 10, "interest_match must be 10");
-  assert(w.skill_match === 5, "skill_match must be 5");
+  assert(w.interest_match === 30, "interest_match must be 30");
+  assert(w.skill_match === 25, "skill_match must be 25");
+  assert(w.goal_match === 15, "goal_match must be 15");
+  assert(w.specialization_match === 10, "specialization_match must be 10");
+  assert(w.stage_fit === 10, "stage_fit must be 10");
   assert(w.experience_bonus === 5, "experience_bonus must be 5");
-  assert(scoringLogic.max_score === 100, "max_score must be 100");
-  return "weights 40/30/10/5/5, max 100";
+  assert(w.exam_match === 5, "exam_match must be 5");
+  const total = w.interest_match + w.skill_match + w.goal_match + w.specialization_match + w.stage_fit + w.experience_bonus + w.exam_match;
+  assert(total === 100 && scoringLogic.max_score === 100, "Total weight and max_score must equal 100");
+  return "weights 30/25/15/10/10/5/5, max 100";
 });
 
 check("Duplicate question IDs", () => {
@@ -1524,6 +1626,7 @@ check("Duplicate question IDs", () => {
       for (const p of question.parts ?? []) all.push({ id: p.id, scope });
     }
   };
+  collect(tenthQuestions, "tenth");
   for (const s of streams) {
     collect(s.eleventh_questions, `${s.id}.eleventh`);
     collect(s.twelfth_questions, `${s.id}.twelfth`);
@@ -1546,11 +1649,11 @@ missingContent.push(
   "Law job library: the quick-count table states 12 Law roles, but only 11 role rows are readable in the supplied Job Library text. One role record is missing/unreadable and was not invented. The 11 readable roles are included."
 );
 conflictingContent.push(
-  "Job Library numeric weights: the Job Library document labels signals High/Medium/Low and does not restate numeric weights. The build brief supplies the numeric weights (40/30/10/5/5). The brief's weights are preserved and the qualitative source labels are recorded in scoringLogic.notes."
+  "Job Library numeric weights: the Product Owner approved the v3 100-point allocation (Interest 30, Skill 25, Goal 15, Specialization 10, Education Stage Fit 10, Experience 5, Entrance Exam 5) replacing the legacy 40/30/10/5/5 table."
 );
 
 const countQuestions = () => {
-  let n = 0;
+  let n = tenthQuestions.length;
   for (const s of streams) n += s.eleventh_questions.length + s.twelfth_questions.length;
   for (const t of stageTemplates) n += t.questions.length;
   for (const p of parentSections) n += p.questions.length;
@@ -1568,10 +1671,13 @@ const validation = {
     "Question Bank: Student Journey Roadmap App (graduation stages, 12 degree banks)",
     "FuturePath — Job Library v1.0 (163 stated roles)",
     "FuturePath — Complete Question Bank v2.0 (11th, 12th, parent)",
+    "NAVORA Approved Class 10 Stream & Subject Discovery Template (c10_q1..c10_q6)",
   ],
   totals: {
     storedQuestionObjects: countQuestions(),
-    effectiveQuestionInstantiations: 444 + 96,
+    effectiveQuestionInstantiations: 444 + 96 + tenthQuestions.length,
+    tenthQuestions: tenthQuestions.length,
+    stages: stages.length,
     streams: streams.length,
     degrees: degrees.length,
     courses: countCourses(),
@@ -1587,7 +1693,7 @@ const validation = {
   checks,
   validationStatus,
   note:
-    "storedQuestionObjects counts the templates actually stored (37 graduation + 72 stream + 24 parent = 133). effectiveQuestionInstantiations counts what the templates expand to (12 degrees x 37 = 444 graduation, plus 96 stream/parent = 540), matching the source summary. A course duration of 5.5 or 4.5 is stored as 5 or 4 with duration_note preserving the original text.",
+    "storedQuestionObjects counts the templates actually stored (37 graduation + 72 stream + 24 parent + 6 tenth = 139). effectiveQuestionInstantiations counts what the templates expand to (12 degrees x 37 = 444 graduation, plus 96 stream/parent + 6 tenth = 546). A course duration of 5.5 or 4.5 is stored as 5 or 4 with duration_note preserving the original text.",
 };
 
 // ---------- write ----------

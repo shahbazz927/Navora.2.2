@@ -24,6 +24,7 @@ export function getVerifiedPlatformStats(): VerifiedPlatformStats {
   );
   const careerRolesCount = questionBank.jobLibrary.length;
 
+  const tenthQs = questionBank.tenthQuestions?.length ?? 0;
   const streamQs = questionBank.streams.reduce(
     (sum, s) => sum + s.eleventh_questions.length + s.twelfth_questions.length,
     0,
@@ -37,9 +38,9 @@ export function getVerifiedPlatformStats(): VerifiedPlatformStats {
     0,
   );
 
-  // Effective instantiations: 12 degrees × 37 degree-stage template questions + stream (72) + parent (24)
-  const effectiveQuestionsCount = degreesCount * graduationTemplateQs + streamQs + parentQs;
-  const storedTemplatesCount = graduationTemplateQs + streamQs + parentQs;
+  // Effective instantiations: 12 degrees × degree-stage template questions + Class 10 (6) + stream (72) + parent (24)
+  const effectiveQuestionsCount = degreesCount * graduationTemplateQs + tenthQs + streamQs + parentQs;
+  const storedTemplatesCount = graduationTemplateQs + tenthQs + streamQs + parentQs;
 
   return {
     stagesCount,

@@ -102,6 +102,13 @@ function describeOutcome(outcome: AssessmentOutcome): { title: string; subtitle:
     };
   }
   if (outcome.kind === "stream") {
+    if (outcome.result.guidance.isClass10StreamDiscovery) {
+      return {
+        title: "Class 10 Stream Discovery Report",
+        subtitle: outcome.result.guidance.streamDirections?.[0]?.streamName ?? "Stream & Subject Discovery",
+        stageLabel: outcome.result.profile.stageLabel,
+      };
+    }
     return {
       title: `${outcome.result.profile.streamLabel ?? "Stream"} Report`,
       subtitle: outcome.result.guidance.degreeDirections[0]?.degreeName ?? "Degree Exploration",

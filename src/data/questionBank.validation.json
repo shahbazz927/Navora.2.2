@@ -1,13 +1,16 @@
 {
-  "generatedAt": "2026-11-26T07:25:15.659Z",
+  "generatedAt": "2026-12-02T06:10:08.159Z",
   "sourceDocuments": [
     "Question Bank: Student Journey Roadmap App (graduation stages, 12 degree banks)",
     "FuturePath — Job Library v1.0 (163 stated roles)",
-    "FuturePath — Complete Question Bank v2.0 (11th, 12th, parent)"
+    "FuturePath — Complete Question Bank v2.0 (11th, 12th, parent)",
+    "NAVORA Approved Class 10 Stream & Subject Discovery Template (c10_q1..c10_q6)"
   ],
   "totals": {
-    "storedQuestionObjects": 133,
-    "effectiveQuestionInstantiations": 540,
+    "storedQuestionObjects": 139,
+    "effectiveQuestionInstantiations": 546,
+    "tenthQuestions": 6,
+    "stages": 6,
     "streams": 6,
     "degrees": 12,
     "courses": 55,
@@ -21,19 +24,24 @@
     "Law job library: the quick-count table states 12 Law roles, but only 11 role rows are readable in the supplied Job Library text. One role record is missing/unreadable and was not invented. The 11 readable roles are included."
   ],
   "conflictingContent": [
-    "Job Library numeric weights: the Job Library document labels signals High/Medium/Low and does not restate numeric weights. The build brief supplies the numeric weights (40/30/10/5/5). The brief's weights are preserved and the qualitative source labels are recorded in scoringLogic.notes."
+    "Job Library numeric weights: the Product Owner approved the v3 100-point allocation (Interest 30, Skill 25, Goal 15, Specialization 10, Education Stage Fit 10, Experience 5, Entrance Exam 5) replacing the legacy 40/30/10/5/5 table."
   ],
   "duplicateIdentifiers": [],
   "checks": [
     {
       "name": "Required top-level keys",
       "status": "pass",
-      "detail": "stages, streams, degrees, stageTemplates, yearsByDuration, parentSections, jobLibrary, scoringLogic"
+      "detail": "stages, tenthQuestions, streams, degrees, stageTemplates, yearsByDuration, parentSections, jobLibrary, scoringLogic"
     },
     {
       "name": "Stages",
       "status": "pass",
-      "detail": "5 stages"
+      "detail": "6 stages"
+    },
+    {
+      "name": "Class 10 questions",
+      "status": "pass",
+      "detail": "6 Class 10 stream discovery questions (c10_q1..c10_q6)"
     },
     {
       "name": "Streams",
@@ -48,7 +56,7 @@
     {
       "name": "Stage templates",
       "status": "pass",
-      "detail": "6 templates (37 questions)"
+      "detail": "6 templates (37 questions, Y2-RG skill questions multi-select)"
     },
     {
       "name": "Bank references resolve",
@@ -68,19 +76,19 @@
     {
       "name": "Job library",
       "status": "pass",
-      "detail": "162 job records"
+      "detail": "162 job records (11 readable Law roles preserved)"
     },
     {
       "name": "Scoring logic",
       "status": "pass",
-      "detail": "weights 40/30/10/5/5, max 100"
+      "detail": "weights 30/25/15/10/10/5/5, max 100"
     },
     {
       "name": "Duplicate question IDs",
       "status": "pass",
-      "detail": "179 question/part ids unique"
+      "detail": "185 question/part ids unique"
     }
   ],
   "validationStatus": "pass_with_source_gaps",
-  "note": "storedQuestionObjects counts the templates actually stored (37 graduation + 72 stream + 24 parent = 133). effectiveQuestionInstantiations counts what the templates expand to (12 degrees x 37 = 444 graduation, plus 96 stream/parent = 540), matching the source summary. A course duration of 5.5 or 4.5 is stored as 5 or 4 with duration_note preserving the original text."
+  "note": "storedQuestionObjects counts the templates actually stored (37 graduation + 72 stream + 24 parent + 6 tenth = 139). effectiveQuestionInstantiations counts what the templates expand to (12 degrees x 37 = 444 graduation, plus 96 stream/parent + 6 tenth = 546). A course duration of 5.5 or 4.5 is stored as 5 or 4 with duration_note preserving the original text."
 }

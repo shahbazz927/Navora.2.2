@@ -9,7 +9,7 @@ import {
 import { recommend } from "./recommendationEngine";
 import { buildParentRoadmap, buildRoadmap, buildStreamRoadmap } from "./roadmap";
 
-export const RESULT_VERSION = 2;
+export const RESULT_VERSION = 3;
 
 export function runAssessment(input: AssessmentInput): AssessmentOutcome {
   const profile = deriveProfile(questionBank, input);

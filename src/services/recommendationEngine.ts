@@ -1,6 +1,8 @@
 import type {
   AssessmentProfile,
   CareerRecommendation,
+  ConfidenceAssessment,
+  ConfidenceLevel,
   EducationEligibilityStatus,
   ImmediateReadinessStatus,
   MatchCategory,
@@ -12,6 +14,13 @@ import type {
   YearStageId,
 } from "../types";
 import { anyMatch, clamp, matches, normalise, unique } from "../lib/text.ts";
+import {
+  getRoleBlueprint,
+  ROLE_INTEREST_SIGNALS,
+  scoreExamRelevanceForRole,
+  SIGNAL_EXPANSIONS,
+  SKILL_EXPANSIONS,
+} from "./roleBlueprints.ts";
 
 const FULL_YEAR_ORDER: YearStageId[] = [
   "first_year",
@@ -62,135 +71,6 @@ function isWildcardSpec(tags: string[]): boolean {
   return tags.some((tag) => WILDCARD_SPEC_PATTERNS.includes(normalise(tag)));
 }
 
-/**
- * Deterministic semantic expansion mapping student question options (Banks I, S, G, K)
- * and selected course tracks into canonical role/spec/goal/skill terms used by jobLibrary.
- */
-const SIGNAL_EXPANSIONS: Record<string, string[]> = {
-  // Commerce & Business Management
-  "financial analysis": ["Financial analytics", "Financial Analyst", "Investments", "Investment Analyst", "Stock markets"],
-  "business and entrepreneurship": ["Own practice", "MBA", "Finance job", "Entrepreneurship", "Startup"],
-  "selling and persuading": ["Marketing", "Sales", "Entrepreneurship", "Business Development", "Brand Manager"],
-  "numbers": ["Finance", "Financial Analyst", "Business analytics", "Accounting", "Bank PO"],
-  "managing people": ["HR", "Management Trainee", "Operations", "Product Manager", "Leadership"],
-  "creating content": ["Marketing", "Digital Marketing", "Brand Manager", "Content Writer"],
-  "organizing events": ["Operations", "Marketing", "Supply Chain", "Event management"],
-  "solving problems": ["Business analytics", "Operations", "Product Manager", "MBA", "DSA", "Software Developer"],
-  "starting a business": ["Entrepreneurship", "Startup", "Own startup", "Family business"],
-  "own practice or business": ["Own practice", "Startup", "Entrepreneurship"],
-  "government exams": ["Banking jobs", "Government exams", "Government or banking exams", "UPSC", "SSC"],
-  "international business": ["MBA", "Corporate job", "Supply Chain", "Business analytics"],
-
-  // Engineering & Computer Applications
-  "coding": ["CSE", "IT", "Software Developer", "Frontend / Backend Developer", "Software job", "Web development", "App development"],
-  "building machines or hardware": ["Mechanical", "ECE", "EEE", "Embedded Systems", "VLSI", "CAD"],
-  "cad and design": ["CAD", "Mechanical", "Civil", "Design Engineer"],
-  "data and ai": ["AI/ML", "Data Science", "Data Analyst", "Data Scientist", "Machine Learning"],
-  "managing projects": ["Product Manager", "Construction Project Manager", "MBA", "Startup"],
-  "starting a company": ["Startup", "Entrepreneur", "Founder"],
-  "building apps and websites": ["Web development", "App development", "Software Developer", "Web Developer", "Mobile App Developer"],
-  "security": ["Cybersecurity", "Cybersecurity Analyst"],
-  "ui and design": ["UI / UX Designer", "UX and UI", "Web development", "App development"],
-  "games": ["Gaming and animation", "App development", "Freelance Developer"],
-  "it support": ["IT Support", "IT job", "Cloud Support"],
-  "starting a tech company": ["Startup", "Freelancing", "Software Developer"],
-  "startup or freelancing": ["Startup", "Freelancing"],
-  "cybersecurity analyst": ["Cybersecurity"],
-
-  // Medicine & Healthcare
-  "treating patients": ["General clinical", "MBBS", "Nursing", "BDS", "BPT", "BAMS", "Hospital job", "Own practice"],
-  "pharmacy": ["B.Pharm", "Pharmacist", "Pharma industry"],
-  "lab and diagnostics": ["Diagnostics", "BMLT", "Lab Technician", "Clinical Research"],
-  "rehab and physiotherapy": ["Rehab", "BPT", "Physiotherapist"],
-  "nursing and patient care": ["Nursing", "Hospital job"],
-  "diagnostics and lab": ["Diagnostics", "BMLT"],
-  "pharma industry": ["Pharma industry", "B.Pharm", "Clinical Research Associate"],
-  "hospital management": ["Hospital management", "Healthcare Administrator"],
-  "hospital job": ["General clinical", "MBBS Doctor / Junior Resident", "Nurse", "Physiotherapist"],
-  "pg specialization": ["MBBS Doctor / Junior Resident", "Specialist Doctor (after PG)", "Dentist (BDS Graduate)"],
-
-  // Science
-  "lab work": ["Lab Technician", "Quality Control", "Biotechnology", "Chemistry", "Microbiology", "Research"],
-  "applied science in industry": ["Industry job", "Pharma industry", "Quality Control", "Biotechnology", "Data Analyst"],
-  "medical or health science": ["Pharma industry", "Biotechnology", "Microbiology", "Quality Control"],
-  "technology": ["Data Analyst", "Data Scientist", "Government Scientist"],
-  "data and statistics": ["Statistics", "Mathematics", "Data Analyst", "Statistician", "Actuary"],
-
-  // Arts & Humanities
-  "current affairs and civil services": ["UPSC", "State PSC", "Civil Services", "SSC", "Political Science", "Public Admin"],
-  "writing": ["Content Writer", "Copywriter", "Journalist", "English", "Journalism", "Media and content"],
-  "speaking and debate": ["Public Relations", "Journalist", "Teacher", "Political Science", "Public speaking and moots"],
-  "social work": ["Social Worker", "NGO", "Sociology", "Social sector"],
-  "psychology and counseling": ["Psychologist", "Counselor", "HR Executive", "Psychology"],
-  "geography or public administration": ["Public Admin", "Political Science", "UPSC", "State PSC"],
-  "economics": ["Civil Services", "Corporate roles", "Researcher", "MBA", "Banking"],
-  "research": ["Researcher", "M.Tech", "PhD", "UGC NET", "LLM", "Clinical Research", "Legal Researcher"],
-
-  // Law
-  "courtroom advocacy": ["Litigation", "Criminal", "Civil", "AIBE"],
-  "corporate and contracts": ["Corporate", "Contracts", "Corporate law firm", "IPR"],
-  "research and writing": ["LLM", "Legal Researcher", "Civil services", "Judiciary"],
-  "negotiation and mediation": ["Corporate", "Contracts", "In-house", "Litigation"],
-  "human rights": ["Constitutional", "Public law", "Civil"],
-  "policy": ["Constitutional", "Public law", "Policy Analyst", "Civil services"],
-  "intellectual property": ["IPR", "Corporate"],
-  "family law": ["Civil", "Litigation"],
-
-  // Design & Craft
-  "making things by hand": ["Product and industrial", "Fashion and textile", "Interior"],
-  "storytelling and animation": ["Animation and VFX", "Motion Graphics", "Photography and film"],
-  "spaces and architecture": ["Interior", "Architect", "Civil"],
-  "branding": ["Brand Identity Designer", "Graphic and visual", "UX and UI"],
-  "user research": ["UX and UI", "Design Research", "Digital design"],
-  "digital design": ["UX and UI", "Graphic and visual", "UI / UX Designer"],
-
-  // Agriculture & Environment
-  "farming practice": ["Agronomy", "Horticulture", "Farm Manager", "Agriculture Officer"],
-  "environment and sustainability": ["Environmental science", "Environmental Consultant", "Forestry"],
-  "forestry and wildlife": ["Forestry", "Indian Forest Service"],
-  "agribusiness and startups": ["Agribusiness", "Own farm or agri startup", "NABARD"],
-  "government schemes": ["Agriculture Officer", "NABARD", "Government jobs"],
-
-  // Education
-  "classroom teaching": ["Primary teaching", "Secondary teaching", "Subject teaching", "Private School Teacher", "Government school teacher"],
-  "curriculum and content creation": ["Curriculum Designer", "Content Creator", "EdTech job"],
-  "counseling": ["School Counselor", "Special education", "Early childhood"],
-  "coaching and tutoring": ["Coaching Institute Educator", "EdTech Executive", "Online Tutor"],
-  "educational technology": ["EdTech job", "Curriculum Designer", "EdTech Executive"],
-  "school leadership": ["School Principal", "M.Ed Researcher"],
-
-  // Other Professional
-  "cooking": ["Culinary arts", "Chef", "Hospitality"],
-  "helping communities": ["Social work", "NGO"],
-  "managing operations": ["Hotel / Resort Manager", "Airport Operations Executive", "Event Manager"],
-  "customer service": ["Hospitality", "Front Office", "Customer service", "Aviation"],
-  "travel": ["Tourism and travel", "Travel Consultant", "Aviation"],
-  "events": ["Event management", "Event Manager"],
-};
-
-const SKILL_EXPANSIONS: Record<string, string[]> = {
-  "c, java or python": ["Programming", "Python / R Analysis", "DSA & Problem Solving"],
-  "html, css and javascript": ["Programming", "Web development", "Frontend / Backend Developer"],
-  "git": ["Git & Portfolio", "Programming"],
-  "problem solving": ["DSA & Problem Solving", "Problem solving"],
-  "sql": ["SQL / Databases", "SQL"],
-  "excel and data": ["Excel", "Excel and data", "Analytics & reporting", "Data analysis"],
-  "excel": ["Excel", "Excel and data"],
-  "data analysis (excel, python, r)": ["Excel", "Excel and data", "Python / R Analysis", "Programming", "SQL"],
-  "data analysis": ["Excel", "Excel and data", "GIS and remote sensing"],
-  "communication": ["Communication", "English speaking", "Patient communication", "Classroom communication"],
-  "english speaking": ["English speaking", "Communication", "English"],
-  "english": ["English", "English speaking", "Communication"],
-  "english or a foreign language": ["English speaking", "Communication", "Foreign Language"],
-  "legal writing and drafting": ["Legal writing and drafting", "Communication"],
-  "research and writing": ["Research and writing", "Research writing", "Writing"],
-  "research writing": ["Research writing", "Research and writing"],
-  "writing": ["Writing", "Content creation", "Research writing"],
-  "digital teaching tools": ["Digital teaching tools", "EdTech"],
-  "classroom communication": ["Classroom communication", "Communication"],
-  "programming": ["Programming", "DSA & Problem Solving", "Python / R Analysis"],
-};
-
 function expandTerms(values: string[], map: Record<string, string[]> = SIGNAL_EXPANSIONS): string[] {
   const expanded: string[] = [];
   for (const val of values) {
@@ -206,6 +86,12 @@ function expandTerms(values: string[], map: Record<string, string[]> = SIGNAL_EX
     }
   }
   return unique(expanded);
+}
+
+function userSignalsMatchSkill(expandedUserSignals: string[], targetSkill: string): boolean {
+  return expandedUserSignals.some(
+    (userSkill) => matches(userSkill, targetSkill) || matches(targetSkill, userSkill),
+  );
 }
 
 /**
@@ -247,7 +133,6 @@ function isWrongMedicalLicenseTrack(course: string | undefined, job: QuestionBan
   const jobHay = `${job.role} ${job.spec_tags.join(" ")}`.toLowerCase();
   const EXCLUSIVE = ["mbbs", "bds", "b.pharm", "bpt", "nursing", "bams", "bhms", "bmlt"];
 
-  // Roles tagged with "All" or "Public health" or "Hospital management" are open across medical streams
   if (isWildcardSpec(job.spec_tags) || jobSpecs.some((s) => s.includes("public health") || s.includes("hospital management"))) {
     return false;
   }
@@ -261,125 +146,30 @@ function isWrongMedicalLicenseTrack(course: string | undefined, job: QuestionBan
   return !jobExclusive.some((tag) => courseExclusive.includes(tag));
 }
 
+/**
+ * Approved DEC-05 Tie-Breaker Order:
+ * 1. Higher overall score
+ * 2. Higher combined Interest + Skill score
+ * 3. Fewer missing core skills
+ * 4. Higher Education Stage Fit
+ * 5. Alphabetical role name
+ */
 function byScore(a: CareerRecommendation, b: CareerRecommendation): number {
   if (b.score !== a.score) return b.score - a.score;
-  const aSignals = a.relevantInterests.length + a.matchingSkills.length;
-  const bSignals = b.relevantInterests.length + b.matchingSkills.length;
-  if (bSignals !== aSignals) return bSignals - aSignals;
-  return a.job.spec_tags.length !== b.job.spec_tags.length
-    ? b.job.spec_tags.length - a.job.spec_tags.length
-    : a.job.role.localeCompare(b.job.role);
-}
 
-interface RoleSkillBlueprint {
-  core: string[];
-  supporting: string[];
-  whyPrefix: string;
-}
+  const aCombined = (a.interestPoints ?? 0) + (a.skillPoints ?? 0);
+  const bCombined = (b.interestPoints ?? 0) + (b.skillPoints ?? 0);
+  if (bCombined !== aCombined) return bCombined - aCombined;
 
-function deriveRoleRequiredSkills(
-  job: QuestionBank["jobLibrary"][number],
-  degreeKeySkills: string[],
-): RoleSkillBlueprint {
-  const hay = `${job.role} ${job.sector} ${job.spec_tags.join(" ")} ${job.goal_tags.join(" ")}`.toLowerCase();
+  const aMissingCore = (a.coreSkillCoverage?.total ?? 0) - (a.coreSkillCoverage?.matched ?? 0);
+  const bMissingCore = (b.coreSkillCoverage?.total ?? 0) - (b.coreSkillCoverage?.matched ?? 0);
+  if (aMissingCore !== bMissingCore) return aMissingCore - bMissingCore;
 
-  if (/content writer|copywriter|journalist|digital content|public relations|translator/.test(hay)) {
-    return {
-      core: ["Writing", "Content creation", "English speaking", "Research"],
-      supporting: ["Communication", "Computer basics"],
-      whyPrefix: "Editorial clarity, audience storytelling, and structured research samples drive media and communications hiring.",
-    };
-  }
-  if (/financial analyst|investment analyst|equity research|cfa|actuary|wealth|stock market|financial planner/.test(hay)) {
-    return {
-      core: ["Excel", "Financial modeling basics", "Accounting basics", "Taxation / Markets"],
-      supporting: ["Communication", "Research and valuation"],
-      whyPrefix: "Quantitative spreadsheet modeling, accounting ratios, and valuation fluency are checked directly in finance interviews.",
-    };
-  }
-  if (/chartered accountant|cma|acca|tax consultant|gst|tally|company secretary/.test(hay)) {
-    return {
-      core: ["Accounting basics", "Tally", "GST and taxation", "Excel"],
-      supporting: ["Communication", "Auditing standards"],
-      whyPrefix: "Practical accounting entries, GST compliance, and Excel reconciliation form daily work in finance and tax practice.",
-    };
-  }
-  if (/bank po|banking/.test(hay)) {
-    return {
-      core: ["Accounting basics", "Excel", "Communication", "Quantitative aptitude"],
-      supporting: ["Banking regulations awareness"],
-      whyPrefix: "Quantitative speed, banking domain knowledge, and clear structured communication decide selection rounds.",
-    };
-  }
-  if (/software|developer|frontend|backend|mobile|cloud|devops|cybersecurity|qa/.test(hay)) {
-    return {
-      core: ["Programming", "DSA & Problem Solving", "SQL / Databases", "Git & Portfolio"],
-      supporting: ["Communication", "Excel and data"],
-      whyPrefix: "Production coding fluency, problem-solving in DSA, and verifiable GitHub projects separate shortlisted candidates.",
-    };
-  }
-  if (/data analyst|data scientist|machine learning|business intelligence|statistician/.test(hay)) {
-    return {
-      core: ["Excel and data", "SQL", "Python / R Analysis", "Programming"],
-      supporting: ["Communication", "Statistical reasoning"],
-      whyPrefix: "Analysts and data roles are screened on SQL querying, Python/Excel data cleaning, and clear insight storytelling.",
-    };
-  }
-  if (/sales executive|business development|pharma sales|medical rep/.test(hay)) {
-    return {
-      core: ["Sales", "Communication", "English speaking", "Leadership"],
-      supporting: ["Excel"],
-      whyPrefix: "Consultative selling, pipeline execution, and clear client communication drive sales and BD roles.",
-    };
-  }
-  if (/marketing|brand manager|digital marketing/.test(hay)) {
-    return {
-      core: ["Social media", "Design basics", "English speaking", "Excel"],
-      supporting: ["Communication", "Leadership"],
-      whyPrefix: "Campaign execution, digital/brand content craft, and measurable growth experiments drive marketing hiring.",
-    };
-  }
-  if (/hr|recruit|operations|supply chain|management trainee|product manager|business analyst/.test(hay)) {
-    return {
-      core: ["Excel", "Communication", "Leadership", "Problem solving"],
-      supporting: ["English speaking", "Analytics & reporting"],
-      whyPrefix: "Cross-functional execution relies on structured Excel analysis, stakeholder communication, and ownership.",
-    };
-  }
-  if (/cad|mechanical|electrical|vlsi|embedded|civil|structural|chemical|biotech/.test(hay)) {
-    return {
-      core: ["CAD", "Electronics and circuits", "Technical domain tools", "Excel and data"],
-      supporting: ["Communication", "Programming"],
-      whyPrefix: "Core engineering recruiters look for hands-on CAD/circuit simulation work and verified lab or industrial projects.",
-    };
-  }
-  if (/ui \/ ux|graphic|product \/ industrial|fashion|interior|architect|animat|brand identity|motion|photo/.test(hay)) {
-    return {
-      core: ["Figma", "Adobe tools", "Sketching", "Portfolio case studies"],
-      supporting: ["3D or CAD", "Communication"],
-      whyPrefix: "Design roles hire primarily on case-study clarity, tool craft, and visual problem-solving depth.",
-    };
-  }
-  if (/lawyer|advocate|legal|judicial|compliance/.test(hay)) {
-    return {
-      core: ["Legal writing and drafting", "Legal research", "Public speaking and moots", "Reading case law"],
-      supporting: ["English"],
-      whyPrefix: "Chambers, law firms, and judiciary prep test precise statutory reading, case research, and drafting.",
-    };
-  }
-  if (/doctor|nurse|physio|pharma|clinical|lab technician|medical|public health|ayush/.test(hay)) {
-    return {
-      core: ["Clinical skills", "Patient communication", "Lab techniques", "Research and writing"],
-      supporting: ["Basic biostatistics"],
-      whyPrefix: "Clinical accuracy, diagnostic discipline, and calm patient communication are essential from early postings.",
-    };
-  }
+  const aStage = a.stagePoints ?? 0;
+  const bStage = b.stagePoints ?? 0;
+  if (bStage !== aStage) return bStage - aStage;
 
-  return {
-    core: degreeKeySkills.slice(0, 4),
-    supporting: degreeKeySkills.slice(4, 6),
-    whyPrefix: "These core degree competencies appear repeatedly across entry-level job descriptions and mentor reviews.",
-  };
+  return a.job.role.localeCompare(b.job.role);
 }
 
 function recommendedLearningAction(skill: string, jobRole: string, yearStage?: YearStageId): string {
@@ -391,57 +181,75 @@ function recommendedLearningAction(skill: string, jobRole: string, yearStage?: Y
         : "Schedule structured practice to";
 
   const lower = skill.toLowerCase();
-  if (/excel/.test(lower)) {
-    return `${stagePrefix} master PivotTables, VLOOKUP/XLOOKUP, and build one clean 3-sheet workbook relevant to ${jobRole}.`;
+  if (/excel|data analysis/.test(lower)) {
+    return `${stagePrefix} master PivotTables, lookups, and build one clean analytical workbook relevant to ${jobRole}.`;
   }
   if (/financial modeling|valuation/.test(lower)) {
-    return `${stagePrefix} build a 3-statement financial model and DCF template for one listed company.`;
+    return `${stagePrefix} build a 3-statement financial model and valuation template for one real company.`;
   }
   if (/accounting|tally|tax|gst/.test(lower)) {
-    return `${stagePrefix} practice journal-to-balance-sheet workflows and GST filing reconciliations using real sample ledgers.`;
+    return `${stagePrefix} practice journal-to-balance-sheet workflows and compliance reconciliations using sample ledgers.`;
   }
-  if (/programming|dsa|python|c, java/.test(lower)) {
-    return `${stagePrefix} solve 25–30 structured problems and push 1 cleanly documented code repository on GitHub.`;
+  if (/programming|c, java|html, css|python/.test(lower)) {
+    return `${stagePrefix} solve 25–30 structured problems and push 1 cleanly documented project repository on GitHub.`;
   }
   if (/sql/.test(lower)) {
-    return `${stagePrefix} complete hands-on SQL joins, aggregations, and window-function exercises using public datasets.`;
+    return `${stagePrefix} complete hands-on SQL joins, aggregations, and query exercises using public datasets.`;
   }
-  if (/git|portfolio/.test(lower)) {
-    return `${stagePrefix} publish a clean GitHub or portfolio project with problem statement, screenshots, and outcome metrics.`;
+  if (/git|github|portfolio/.test(lower)) {
+    return `${stagePrefix} publish a clean GitHub or portfolio project with problem statement, artifacts, and outcome metrics.`;
   }
-  if (/figma|adobe|cad|sketch/.test(lower)) {
+  if (/figma|adobe|cad|sketch|3d/.test(lower)) {
     return `${stagePrefix} create one end-to-end portfolio piece demonstrating process, iterations, and final deliverable.`;
   }
-  if (/communication|speaking|leadership|sales/.test(lower)) {
+  if (/communication|speaking|leadership|sales|customer/.test(lower)) {
     return `${stagePrefix} practice 3 structured case/interview answers aloud and present one project to a mentor or peer group.`;
   }
-  return `${stagePrefix} complete a focused practical exercise or mini-project demonstrating ${skill} for ${jobRole}.`;
+  return `${stagePrefix} complete a focused practical exercise or proof project demonstrating ${skill} for ${jobRole}.`;
 }
 
 function buildRoleSkillGaps(
   job: QuestionBank["jobLibrary"][number],
   profile: AssessmentProfile,
   degreeKeySkills: string[],
-): { matchingSkills: string[]; missingSkills: string[]; skillsToDevelop: SkillGapItem[] } {
-  const blueprint = deriveRoleRequiredSkills(job, degreeKeySkills);
+): {
+  matchingSkills: string[];
+  missingSkills: string[];
+  skillsToDevelop: SkillGapItem[];
+  coreMatched: string[];
+  supportingMatched: string[];
+  missingCoreCount: number;
+  coreSkillCoverage: { matched: number; total: number; ratio: number };
+} {
+  const blueprint = getRoleBlueprint(job, degreeKeySkills);
   const allRelevant = unique([...blueprint.core, ...blueprint.supporting]).filter(
     (s) => normalise(s) !== "none yet",
   );
   const expandedUserSignals = expandTerms(
-    unique([...profile.skills, ...profile.experience]),
+    unique([...profile.skills, ...profile.experience].filter((x) => normalise(x) !== "none yet")),
     SKILL_EXPANSIONS,
   );
 
-  const matchingSkills = allRelevant.filter((skill) =>
-    expandedUserSignals.some((userSkill) => matches(userSkill, skill) || matches(skill, userSkill)),
+  const coreMatched = blueprint.core.filter((skill) =>
+    userSignalsMatchSkill(expandedUserSignals, skill),
   );
+  const supportingMatched = blueprint.supporting.filter((skill) =>
+    userSignalsMatchSkill(expandedUserSignals, skill),
+  );
+  const matchingSkills = unique([...coreMatched, ...supportingMatched]).filter((s) =>
+    allRelevant.some((rel) => normalise(rel) === normalise(s)),
+  );
+
   const missingCore = blueprint.core.filter(
-    (skill) => !matchingSkills.some((m) => normalise(m) === normalise(skill)),
+    (skill) => !coreMatched.some((m) => normalise(m) === normalise(skill)),
   );
   const missingSupport = blueprint.supporting.filter(
-    (skill) => !matchingSkills.some((m) => normalise(m) === normalise(skill)),
+    (skill) => !supportingMatched.some((m) => normalise(m) === normalise(skill)),
   );
   const missingSkills = unique([...missingCore, ...missingSupport]);
+
+  const coreTotal = blueprint.core.length;
+  const coreRatio = coreTotal > 0 ? coreMatched.length / coreTotal : 0;
 
   const skillsToDevelop: SkillGapItem[] = missingSkills.slice(0, 4).map((skill, idx) => {
     const isCore = missingCore.includes(skill);
@@ -451,7 +259,7 @@ function buildRoleSkillGaps(
       skill,
       priority,
       currentGap: matchingSkills.length
-        ? `Not yet evidenced in your current profile alongside ${matchingSkills.slice(0, 2).join(", ")}.`
+        ? `Not yet evidenced alongside your current strengths (${matchingSkills.slice(0, 2).join(", ")}).`
         : `Not currently selected in your active skill set for ${job.role}.`,
       whyMatters: `${blueprint.whyPrefix} (${job.role} · ${job.sector}).`,
       recommendedAction: recommendedLearningAction(skill, job.role, profile.yearStage),
@@ -459,13 +267,26 @@ function buildRoleSkillGaps(
     };
   });
 
-  return { matchingSkills, missingSkills, skillsToDevelop };
+  return {
+    matchingSkills,
+    missingSkills,
+    skillsToDevelop,
+    coreMatched,
+    supportingMatched,
+    missingCoreCount: missingCore.length,
+    coreSkillCoverage: {
+      matched: coreMatched.length,
+      total: coreTotal,
+      ratio: Number(coreRatio.toFixed(4)),
+    },
+  };
 }
 
 function stageScoreAndNote(
   profile: AssessmentProfile,
   jobMinYear: string,
   eligible: boolean,
+  stageMax: number,
 ): { points: number; note: string; suitabilityText: string } {
   const studentStage = profile.yearStage ?? (profile.stage === "recent_graduate" ? "recent_graduate" : undefined);
   const studentPos = yearPosition(studentStage, profile.durationYears);
@@ -473,68 +294,217 @@ function stageScoreAndNote(
 
   if (studentPos < 0 || jobPos < 0) {
     return {
-      points: 4,
+      points: Math.round(stageMax * 0.4),
       note: "Exploratory direction from your degree library.",
       suitabilityText: "Matches your degree direction; confirm year prerequisites before applying.",
     };
   }
 
-  const diff = studentPos - jobPos; // >= 0 means eligible
+  const diff = studentPos - jobPos;
 
   if (eligible) {
     if (studentStage === "recent_graduate" && jobMinYear === "recent_graduate") {
       return {
-        points: 10,
+        points: stageMax,
         note: "Open now · tailored for recent graduates.",
         suitabilityText: "Strong stage fit: this role expects graduate-level readiness and is open for immediate applications.",
       };
     }
     if (studentStage === "recent_graduate") {
       return {
-        points: 8,
+        points: Math.round(stageMax * 0.8),
         note: "Open now · entry-level graduate eligibility met.",
         suitabilityText: "Stage ready: you meet all academic prerequisites and can apply directly with proof of skills.",
       };
     }
     if (diff === 0) {
       return {
-        points: 10,
+        points: stageMax,
         note: "Open at your current stage.",
         suitabilityText: `Optimal timing for ${stageName(studentStage ?? "")}: you have reached the exact entry stage for this role.`,
       };
     }
     return {
-      points: 8,
+      points: Math.round(stageMax * 0.8),
       note: "Open at your current stage.",
       suitabilityText: `Eligible in ${stageName(studentStage ?? "")}: you exceed the minimum ${stageName(jobMinYear)} threshold.`,
     };
   }
 
-  // Not yet eligible (upcoming / future role) measured along actual degree duration
   const stepsAway = jobPos - studentPos;
   if (stepsAway <= 1) {
     return {
-      points: 6,
+      points: Math.round(stageMax * 0.6),
       note: `Opens in your next stage (${stageName(jobMinYear)}) — build skills & internships now.`,
       suitabilityText: `One stage ahead (${stageName(jobMinYear)}): ideal target to prepare skills, projects, and internships for right now.`,
     };
   }
   return {
-    points: 2,
+    points: Math.round(stageMax * 0.2),
     note: `Relevant from ${stageName(jobMinYear)}.`,
     suitabilityText: `Longer-horizon role (opens from ${stageName(jobMinYear)}): focus on foundational skills and early exposure first.`,
   };
 }
 
-function categoryForScore(score: number, eligible: boolean): MatchCategory {
-  if (eligible && score >= 75) return "Strong Match";
-  if (score >= 60) return "Good Match";
-  return "Worth Exploring";
+/**
+ * Approved P6-TECH-01 Career Suitability Classification:
+ * 1. Strong Match: eligible === true && confidence !== "Exploratory" && score >= 75 && coreSkillCoverage.ratio >= 0.50
+ * 2. Skills to Develop: score >= 55 && coreSkillCoverage.ratio < 0.50 && ((interestNorm + goalSpecNorm) / 2) >= 0.60
+ * 3. Good Match: score >= 60
+ * 4. Worth Exploring: all remaining roles
+ */
+function classifyRecommendation(params: {
+  score: number;
+  eligible: boolean;
+  confidence: ConfidenceLevel;
+  coreSkillRatio: number;
+  interestNorm: number;
+  goalSpecNorm: number;
+}): { matchCategory: MatchCategory; categoryReason: string } {
+  const { score, eligible, confidence, coreSkillRatio, interestNorm, goalSpecNorm } = params;
+
+  if (eligible && confidence !== "Exploratory" && score >= 75 && coreSkillRatio >= 0.5) {
+    return {
+      matchCategory: "Strong Match",
+      categoryReason:
+        "Meets stage eligibility, achieves >=75% overall fit, has confident profile evidence, and covers >=50% of role-specific core skills.",
+    };
+  }
+
+  const intentAlignment = (interestNorm + goalSpecNorm) / 2;
+  if (score >= 55 && coreSkillRatio < 0.5 && intentAlignment >= 0.6) {
+    return {
+      matchCategory: "Skills to Develop",
+      categoryReason: `Strong Interest and Goal + Specialization alignment (${Math.round(intentAlignment * 100)}%), while core role skills covered are currently ${Math.round(coreSkillRatio * 100)}% (below 50%). Closing 1–2 missing core skills is the main step toward Strong Match.`,
+    };
+  }
+
+  if (score >= 60) {
+    return {
+      matchCategory: "Good Match",
+      categoryReason: !eligible
+        ? "Strong fit (>=60%) currently classified as Good Match until you reach the minimum academic stage."
+        : confidence === "Exploratory"
+          ? "Fit score >=60%, currently held at Good Match until exploratory/uncertain answers are clarified."
+          : "Solid overall alignment (>=60%); build additional core skills or role alignment to reach Strong Match.",
+    };
+  }
+
+  return {
+    matchCategory: "Worth Exploring",
+    categoryReason: "Partial signal overlap inside your degree library; treat as an option to compare or clarify further.",
+  };
 }
 
-function aggregatePrioritySkillGaps(
-  primaryList: CareerRecommendation[],
-): SkillGapItem[] {
+/**
+ * Approved DEC-07 Standalone 3-Tier Confidence Indicator.
+ * Evaluates completeness, clarity, and coherence without subtracting points from match scores.
+ */
+export function computeConfidence(
+  profile: AssessmentProfile,
+  degreeJobs: QuestionBank["jobLibrary"],
+  courseSpecs: string[],
+): ConfidenceAssessment {
+  const reasons: string[] = [];
+  const improvementTips: string[] = [];
+
+  const goalEmptyOrUncertain =
+    profile.goals.length === 0 ||
+    Boolean(profile.confirmedEmptyBuckets?.goal) ||
+    Boolean(profile.unansweredBuckets?.goal) ||
+    Boolean(profile.uncertainBuckets?.goal);
+
+  const specExplicitMissing =
+    profile.specialization.length === 0 ||
+    Boolean(profile.confirmedEmptyBuckets?.specialization) ||
+    Boolean(profile.unansweredBuckets?.specialization) ||
+    Boolean(profile.uncertainBuckets?.specialization);
+
+  const interestMissingOrUncertain =
+    profile.interests.length === 0 ||
+    Boolean(profile.confirmedEmptyBuckets?.interest) ||
+    Boolean(profile.unansweredBuckets?.interest) ||
+    Boolean(profile.uncertainBuckets?.interest);
+
+  const skillEmpty =
+    profile.skills.length === 0 ||
+    Boolean(profile.confirmedEmptyBuckets?.skill) ||
+    Boolean(profile.unansweredBuckets?.skill);
+
+  const lowCertaintyFlag = /low certainty|not sure|not clear/i.test(profile.certainty ?? "");
+  const somewhatSureFlag = /somewhat sure/i.test(profile.certainty ?? "");
+
+  if (goalEmptyOrUncertain) {
+    reasons.push("Career goal was left undecided or unanswered.");
+    improvementTips.push("Pick a concrete post-degree goal (e.g., corporate role, higher studies, or startup) to sharpen Goal alignment.");
+  }
+  if (specExplicitMissing) {
+    reasons.push("Academic specialization or branch was marked 'Not sure' or left blank.");
+    improvementTips.push("Select your closest academic branch or specialization so open-track and branch-specific roles rank accurately.");
+  }
+  if (interestMissingOrUncertain) {
+    reasons.push("Work-area interests were undecided or omitted.");
+    improvementTips.push("Select up to 3 work-area interests that reflect what tasks you actually enjoy doing.");
+  }
+  if (skillEmpty) {
+    reasons.push("Active skills were marked 'None yet' or omitted.");
+    improvementTips.push("Build and log at least 1–2 practical skills or college projects to move matches out of skill-gap exploration.");
+  }
+
+  // Check Goal + Specialization consistency across degree jobs
+  let hasMixedGoalSpec = false;
+  if (profile.goals.length > 0 && (profile.specialization.length > 0 || courseSpecs.length > 0)) {
+    const expandedGoals = expandTerms(profile.goals, SIGNAL_EXPANSIONS);
+    const expandedSpecs = expandTerms(unique([...profile.specialization, ...courseSpecs]), SIGNAL_EXPANSIONS);
+    const dualAligned = degreeJobs.some((job) => {
+      const gHit =
+        anyMatch(profile.goals, job.goal_tags).length > 0 ||
+        anyMatch(expandedGoals, unique([...job.goal_tags, job.role])).length > 0;
+      const sHit =
+        anyMatch(profile.specialization, job.spec_tags).length > 0 ||
+        anyMatch(expandedSpecs, unique([...job.spec_tags, job.role])).length > 0 ||
+        isWildcardSpec(job.spec_tags);
+      return gHit && sHit;
+    });
+    if (!dualAligned) {
+      hasMixedGoalSpec = true;
+      reasons.push("Selected Goal and Specialization point in slightly different directions across roles in this degree.");
+      improvementTips.push("Review whether you want a specialization pivot or a core-branch career so your roadmap prioritizes the right transition skills.");
+    }
+  }
+
+  const uncertainCoreCount = [
+    goalEmptyOrUncertain,
+    specExplicitMissing,
+    interestMissingOrUncertain,
+  ].filter(Boolean).length;
+
+  let level: ConfidenceLevel;
+  if (
+    uncertainCoreCount >= 2 ||
+    (uncertainCoreCount >= 1 && skillEmpty) ||
+    (lowCertaintyFlag && (uncertainCoreCount >= 1 || skillEmpty))
+  ) {
+    level = "Exploratory";
+  } else if (uncertainCoreCount === 1 || skillEmpty || hasMixedGoalSpec || somewhatSureFlag) {
+    level = "Medium Confidence";
+  } else {
+    level = "High Confidence";
+    reasons.push("Clear Goal, Specialization, Interest, and active Skill signals point consistently toward these matches.");
+  }
+
+  if (level === "High Confidence" && improvementTips.length === 0) {
+    improvementTips.push("Keep validating your top 1–2 targets with live job descriptions and portfolio projects.");
+  }
+
+  return {
+    level,
+    reasons: unique(reasons),
+    improvementTips: unique(improvementTips),
+  };
+}
+
+function aggregatePrioritySkillGaps(primaryList: CareerRecommendation[]): SkillGapItem[] {
   if (!primaryList.length) return [];
 
   const topScore = primaryList[0].score;
@@ -586,15 +556,12 @@ function aggregatePrioritySkillGaps(
   };
 
   return [...bySkill.values()]
-    .sort(
-      (a, b) =>
-        b.weight - a.weight ||
-        order[a.item.priority] - order[b.item.priority],
-    )
+    .sort((a, b) => b.weight - a.weight || order[a.item.priority] - order[b.item.priority])
     .map((entry) => entry.item);
 }
 
 function withNextSteps(profile: AssessmentProfile) {
+  const selectedExams = unique(profile.exams.filter((e) => normalise(e) !== "none yet"));
   return (rec: CareerRecommendation): CareerRecommendation => {
     const steps: string[] = [];
     if (rec.eligible) {
@@ -609,8 +576,16 @@ function withNextSteps(profile: AssessmentProfile) {
 
     const gaps = rec.missingSkills.slice(0, 2);
     if (gaps.length) steps.push(`Build ${gaps.join(" and ")} through one structured proof project.`);
-    if (profile.exams.length) {
-      steps.push(`Track ${profile.exams[0]} eligibility and upcoming deadlines.`);
+
+    if (selectedExams.length) {
+      const roleMatchedExams = rec.contributions.find((c) => c.key === "exam")?.matched ?? [];
+      if (roleMatchedExams.length > 0 && selectedExams.length > roleMatchedExams.length) {
+        steps.push(
+          `Track ${selectedExams.join(", ")} eligibility and deadlines (${roleMatchedExams.join(", ")} directly supports this role).`,
+        );
+      } else {
+        steps.push(`Track ${selectedExams.join(", ")} eligibility and upcoming deadlines.`);
+      }
     }
     return { ...rec, nextSteps: steps };
   };
@@ -621,23 +596,65 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
   if (!degree) throw new Error(`Unknown degree: ${profile.degreeId ?? "none"}`);
 
   const weights = bank.scoringLogic.weights;
+  const interestWeight = weights.interest_match;
+  const skillWeight = weights.skill_match;
+  const goalWeight = weights.goal_match;
+  const specWeight = weights.specialization_match;
+  const stageWeight = weights.stage_fit ?? 10;
+  const expWeight = weights.experience_bonus;
+  const examWeight = weights.exam_match ?? 5;
+
   const jobs = bank.jobLibrary.filter((job) => job.degree_id === degree.id);
   const keySkills = unique(degree.banks.K.filter((skill) => normalise(skill) !== "none yet"));
   const effectiveYearStage =
     profile.yearStage ?? (profile.stage === "recent_graduate" ? "recent_graduate" : undefined);
   const studentPos = yearPosition(effectiveYearStage, profile.durationYears);
 
+  const shown = new Set(profile.shownQuestionIds ?? []);
+  const hasShownLog = shown.size > 0;
+
+  const experienceAsked = hasShownLog
+    ? ["sy_q2", "ty_q2_exp", "fry_q2_exp", "finy_q2_exp", "rg_q4_exp"].some((id) => shown.has(id)) ||
+      Boolean(profile.confirmedEmptyBuckets?.experience) ||
+      Boolean(profile.unansweredBuckets?.experience) ||
+      profile.experience.length > 0
+    : effectiveYearStage !== "first_year" ||
+      profile.experience.length > 0 ||
+      Boolean(profile.confirmedEmptyBuckets?.experience);
+
+  const examAsked = hasShownLog
+    ? shown.has("ty_q5") ||
+      shown.has("fu_college_exams") ||
+      Boolean(profile.confirmedEmptyBuckets?.exam) ||
+      Boolean(profile.unansweredBuckets?.exam) ||
+      profile.exams.length > 0
+    : effectiveYearStage === "third_year" ||
+      profile.exams.length > 0 ||
+      Boolean(profile.confirmedEmptyBuckets?.exam);
+
+  const activeMax =
+    interestWeight +
+    skillWeight +
+    goalWeight +
+    specWeight +
+    stageWeight +
+    (experienceAsked ? expWeight : 0) +
+    (examAsked ? examWeight : 0);
+
+  const excludedBuckets: string[] = [];
+  if (!experienceAsked) excludedBuckets.push("Experience (not asked in First Year)");
+  if (!examAsked) excludedBuckets.push("Entrance Exams (skipped because your answers did not indicate an exam track)");
+  const normalizationNote = excludedBuckets.length
+    ? `ActiveMax = ${activeMax} pts (excluded unasked: ${excludedBuckets.join("; ")}). Explicit "None yet" or "Not sure" answers score 0 while keeping their question points in ActiveMax.`
+    : `ActiveMax = ${activeMax} pts (all 7 scoring signals were asked). Explicit "None yet" or "Not sure" answers score 0 while keeping their question points in ActiveMax.`;
+
   const courseSpecs = courseSpecializationTokens(degree.id, profile.course);
-  const expandedGoals = expandTerms(profile.goals);
-  const expandedSpecs = expandTerms(unique([...profile.specialization, ...courseSpecs]));
-  const expandedInterests = expandTerms(profile.interests);
-  const weakEvidence =
-    profile.specialization.length === 0 &&
-    profile.goals.length === 0 &&
-    profile.interests.length === 0;
+  const expandedGoals = expandTerms(profile.goals, SIGNAL_EXPANSIONS);
+  const expandedSpecs = expandTerms(unique([...profile.specialization, ...courseSpecs]), SIGNAL_EXPANSIONS);
+  const confidenceAssessment = computeConfidence(profile, jobs, courseSpecs);
 
   const scored = jobs.map((job) => {
-    // Goal matching using original tokens first for clean display, plus semantic expansions
+    // 1. Goal matching (15 pts)
     const rawGoalMatched = anyMatch(profile.goals, job.goal_tags);
     const expandedGoalHit =
       rawGoalMatched.length === 0 &&
@@ -647,9 +664,9 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
       : expandedGoalHit
         ? profile.goals.slice(0, 1)
         : [];
-    const goalPoints = goalMatched.length ? weights.goal_match : 0;
+    const goalPoints = goalMatched.length ? goalWeight : 0;
 
-    // Specialization matching (direct, course-aligned, or partial wildcard open-track)
+    // 2. Specialization matching (10 pts)
     const rawSpecMatched = anyMatch(profile.specialization, job.spec_tags);
     const expandedSpecMatched =
       rawSpecMatched.length > 0
@@ -666,12 +683,10 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
       specPoints = 0;
       specDisplayMatched = [];
     } else if (expandedSpecMatched.length > 0) {
-      specPoints = weights.specialization_match;
+      specPoints = specWeight;
     } else if (wildcardSpec) {
-      // Award partial open-track credit only when student declared a real specialization.
-      // Never award specialization points for undecided / "Not sure" profiles.
       if (profile.specialization.length > 0) {
-        specPoints = Math.round(weights.specialization_match * 0.55);
+        specPoints = Math.round(specWeight * 0.6);
         specDisplayMatched = ["Open across specializations"];
       } else {
         specPoints = 0;
@@ -679,27 +694,81 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
       }
     }
 
-    // Interest matching across original and expanded domain signals
-    const interestTargetTags = unique([...job.spec_tags, ...job.goal_tags, job.role]);
-    const rawInterestMatched = anyMatch(profile.interests, interestTargetTags);
-    const semanticInterestMatched = profile.interests.filter((interest) =>
-      anyMatch(expandTerms([interest]), interestTargetTags).length > 0,
-    );
-    const interestMatched = unique([...rawInterestMatched, ...semanticInterestMatched]);
-    const interestPoints = Math.min(
-      weights.interest_match,
-      interestMatched.length ? weights.interest_match : 0,
-    );
+    const goalSpecPoints = goalPoints + specPoints;
+    const goalSpecMax = goalWeight + specWeight;
 
-    const { matchingSkills, missingSkills, skillsToDevelop } = buildRoleSkillGaps(
-      job,
-      profile,
-      keySkills,
-    );
-    const experienceMatched = profile.experience.filter(
-      (entry) => normalise(entry) !== "none yet",
-    );
+    // 3. Explicit Interest matching (30 pts) using curated ROLE_INTEREST_SIGNALS
+    const roleInterest = ROLE_INTEREST_SIGNALS[job.id];
+    const primaryTargets = roleInterest?.primary ?? job.spec_tags;
+    const adjacentTargets = roleInterest?.adjacent ?? job.goal_tags;
 
+    const primaryMatchedInterests: string[] = [];
+    const adjacentMatchedInterests: string[] = [];
+    const cleanInterests = profile.interests.filter((i) => normalise(i) !== "not sure yet");
+
+    for (const selected of cleanInterests) {
+      const expanded = expandTerms([selected], SIGNAL_EXPANSIONS);
+      if (
+        anyMatch([selected], primaryTargets).length > 0 ||
+        anyMatch(expanded, primaryTargets).length > 0
+      ) {
+        primaryMatchedInterests.push(selected);
+      } else if (
+        anyMatch([selected], adjacentTargets).length > 0 ||
+        anyMatch(expanded, adjacentTargets).length > 0 ||
+        anyMatch(expanded, unique([...job.spec_tags, ...job.goal_tags, job.role])).length > 0
+      ) {
+        adjacentMatchedInterests.push(selected);
+      }
+    }
+
+    const interestMatched = unique([...primaryMatchedInterests, ...adjacentMatchedInterests]);
+    let interestPoints = 0;
+    if (primaryMatchedInterests.length > 0) {
+      if (cleanInterests.length <= 1) {
+        interestPoints = interestWeight;
+      } else {
+        const density =
+          (primaryMatchedInterests.length + 0.5 * adjacentMatchedInterests.length) /
+          cleanInterests.length;
+        interestPoints = Math.min(
+          interestWeight,
+          Math.round(interestWeight * (0.8 + 0.2 * clamp(density, 0, 1))),
+        );
+      }
+    } else if (adjacentMatchedInterests.length > 0) {
+      interestPoints = Math.round(
+        interestWeight * (adjacentMatchedInterests.length >= 2 ? 0.65 : 0.6),
+      );
+    }
+
+    // 4. Skill readiness matching (25 pts = 80% core + 20% supporting)
+    const {
+      matchingSkills,
+      missingSkills,
+      skillsToDevelop,
+      coreMatched,
+      supportingMatched,
+      missingCoreCount,
+      coreSkillCoverage,
+    } = buildRoleSkillGaps(job, profile, keySkills);
+
+    const blueprint = getRoleBlueprint(job, keySkills);
+    const supportTotal = blueprint.supporting.length;
+    const supportingRatio = supportTotal > 0 ? supportingMatched.length / supportTotal : 0;
+    const skillPoints = matchingSkills.length
+      ? clamp(
+          Math.round(skillWeight * (0.8 * coreSkillCoverage.ratio + 0.2 * supportingRatio)),
+          0,
+          skillWeight,
+        )
+      : 0;
+
+    // 5. Experience bonus (5 pts when asked)
+    const experienceMatched = profile.experience.filter((entry) => normalise(entry) !== "none yet");
+    const experiencePoints = experienceAsked && experienceMatched.length > 0 ? expWeight : 0;
+
+    // 6. Stage fit & eligibility (10 pts)
     const jobPos = yearPosition(job.min_year as YearStageId, profile.durationYears);
     const yearEligible = studentPos >= 0 && jobPos >= 0 && studentPos >= jobPos;
     const eligible = yearEligible && !wrongLicense;
@@ -709,72 +778,112 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
           note: `Requires a ${job.spec_tags.join(" / ")} license qualification rather than ${profile.course}.`,
           suitabilityText: `Requires a different clinical qualification (${job.spec_tags.join(" / ")}) than your ${profile.course} degree.`,
         }
-      : stageScoreAndNote(profile, job.min_year, eligible);
+      : stageScoreAndNote(profile, job.min_year, eligible, stageWeight);
 
-    const STAGE_FIT_MAX = 10;
-    const MAX_SCORE =
-      weights.goal_match +
-      weights.specialization_match +
-      weights.interest_match +
-      weights.skill_match +
-      weights.experience_bonus +
-      STAGE_FIT_MAX;
+    // 7. Role-relevant Entrance Exam scoring (5 pts direct / 2 pts adjacent / 0 pts unrelated when asked)
+    const examScore = examAsked
+      ? scoreExamRelevanceForRole(job, profile.exams)
+      : { points: 0, matched: [] as string[], relevanceLevel: "none" as const };
+    const examPoints = Math.min(examWeight, examScore.points);
 
+    // Build exact 6 visible breakdown bars (P6-TECH-02)
     const contributions: ScoreContribution[] = [
-      {
-        key: "goal",
-        label: "Goal match",
-        points: goalPoints,
-        max: weights.goal_match,
-        matched: goalMatched,
-      },
-      {
-        key: "specialization",
-        label: "Specialization match",
-        points: specPoints,
-        max: weights.specialization_match,
-        matched: specDisplayMatched,
-      },
       {
         key: "interest",
         label: "Interest match",
         points: interestPoints,
-        max: weights.interest_match,
+        max: interestWeight,
         matched: interestMatched,
+        detail: profile.confirmedEmptyBuckets?.interest
+          ? `Selected "Not sure yet" — 0/${interestWeight} included in ActiveMax`
+          : primaryMatchedInterests.length
+            ? `Primary interest alignment (${interestPoints}/${interestWeight})`
+            : adjacentMatchedInterests.length
+              ? `Adjacent interest alignment (${interestPoints}/${interestWeight})`
+              : `No direct interest overlap (${interestPoints}/${interestWeight})`,
       },
       {
         key: "skill",
         label: "Skill readiness",
-        points: Math.min(weights.skill_match, matchingSkills.length ? weights.skill_match : 0),
-        max: weights.skill_match,
+        points: skillPoints,
+        max: skillWeight,
         matched: matchingSkills,
+        detail: profile.confirmedEmptyBuckets?.skill
+          ? `Selected "None yet" — 0/${skillWeight} included in ActiveMax`
+          : `${coreMatched.length}/${coreSkillCoverage.total} core skills · ${supportingMatched.length}/${supportTotal} supporting`,
       },
       {
-        key: "experience",
-        label: "Experience bonus",
-        points: experienceMatched.length ? weights.experience_bonus : 0,
-        max: weights.experience_bonus,
-        matched: experienceMatched,
+        key: "goal_specialization",
+        label: "Goal + Specialization",
+        points: goalSpecPoints,
+        max: goalSpecMax,
+        matched: unique([...goalMatched, ...specDisplayMatched]),
+        detail: `Goal ${goalPoints}/${goalWeight} · Specialization ${specPoints}/${specWeight}`,
       },
       {
         key: "stage",
         label: "Education-stage fit",
         points: stageFit.points,
-        max: STAGE_FIT_MAX,
+        max: stageWeight,
         matched: effectiveYearStage && !wrongLicense ? [stageName(effectiveYearStage)] : [],
+        detail: stageFit.note,
+      },
+      {
+        key: "experience",
+        label: "Experience bonus",
+        points: experiencePoints,
+        max: expWeight,
+        matched: experienceMatched,
+        detail: !experienceAsked
+          ? "Not asked at this stage — excluded from ActiveMax"
+          : profile.confirmedEmptyBuckets?.experience
+            ? `Selected "None yet" — 0/${expWeight} included in ActiveMax`
+            : experienceMatched.length
+              ? `Evidenced by ${experienceMatched.slice(0, 2).join(", ")}`
+              : `No practical proof recorded yet (0/${expWeight})`,
+      },
+      {
+        key: "exam",
+        label: "Entrance exam alignment",
+        points: examPoints,
+        max: examWeight,
+        matched: examScore.matched,
+        detail: !examAsked
+          ? "Not asked for your current goal — excluded from ActiveMax"
+          : profile.confirmedEmptyBuckets?.exam
+            ? `Selected "None yet" — 0/${examWeight} included in ActiveMax`
+            : examScore.relevanceLevel === "direct"
+              ? `Direct exam match: ${examScore.matched.join(", ")} (${examPoints}/${examWeight})`
+              : examScore.relevanceLevel === "adjacent"
+                ? `Adjacent / general prep: ${examScore.matched.join(", ")} (${examPoints}/${examWeight})`
+                : `Selected exams target other pathways (0/${examWeight})`,
       },
     ];
 
-    let rawScore = contributions.reduce((sum, entry) => sum + entry.points, 0);
-    if (wrongLicense) rawScore = Math.max(0, rawScore - 25);
-    if (weakEvidence) rawScore = Math.min(rawScore, 20);
-    const scaled = MAX_SCORE > 0 ? Math.round((rawScore / MAX_SCORE) * 100) : 0;
-    const score = clamp(scaled, 0, 100);
+    let rawPoints =
+      interestPoints +
+      skillPoints +
+      goalPoints +
+      specPoints +
+      stageFit.points +
+      experiencePoints +
+      examPoints;
+    if (wrongLicense) rawPoints = Math.max(0, rawPoints - 25);
 
-    const matchCategory = categoryForScore(score, eligible);
+    const score = clamp(activeMax > 0 ? Math.round((rawPoints / activeMax) * 100) : 0, 0, 100);
+
+    const { matchCategory, categoryReason } = classifyRecommendation({
+      score,
+      eligible,
+      confidence: confidenceAssessment.level,
+      coreSkillRatio: coreSkillCoverage.ratio,
+      interestNorm: interestWeight > 0 ? interestPoints / interestWeight : 0,
+      goalSpecNorm: goalSpecMax > 0 ? goalSpecPoints / goalSpecMax : 0,
+    });
 
     const whyParts: string[] = [];
-    if (goalMatched.length) whyParts.push(`aligns with your career goal (${goalMatched.join(", ")})`);
+    if (interestMatched.length) whyParts.push(`fits your interests (${interestMatched.slice(0, 2).join(", ")})`);
+    if (goalMatched.length) whyParts.push(`aligns with your goal (${goalMatched.join(", ")})`);
     if (expandedSpecMatched.length) {
       whyParts.push(`matches your specialization (${expandedSpecMatched.join(", ")})`);
     } else if (wildcardSpec) {
@@ -784,12 +893,13 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
           : "is an open-track role inside your degree (no specialization selected yet)",
       );
     }
-    if (interestMatched.length) {
-      whyParts.push(`fits your domain interests (${interestMatched.slice(0, 2).join(", ")})`);
+    if (coreMatched.length) {
+      whyParts.push(`uses ${coreMatched.length} of ${coreSkillCoverage.total} core skills you already have`);
     }
+
     const certaintyCaveat =
-      weakEvidence || /Low certainty|Not sure/i.test(profile.certainty ?? "")
-        ? " Note: Several answers indicated you are still exploring, so refine your goal or specialization to sharpen this ranking."
+      confidenceAssessment.level === "Exploratory"
+        ? " Confidence is Exploratory because core signals are still undecided or minimal — review the confidence tips above to sharpen this ranking."
         : "";
     const licenseCaveat = wrongLicense
       ? ` Note: This role typically requires a different clinical license track than ${profile.course}.`
@@ -807,11 +917,6 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
       ...experienceMatched.slice(0, 2).map((e) => `Practical proof: ${e}`),
       ...expandedSpecMatched.slice(0, 1).map((sp) => `Track alignment: ${sp}`),
     ]);
-
-    const blueprint = deriveRoleRequiredSkills(job, keySkills);
-    const missingCoreCount = blueprint.core.filter(
-      (skill) => !matchingSkills.some((m) => normalise(m) === normalise(skill)),
-    ).length;
 
     const educationEligibilityStatus: EducationEligibilityStatus = eligible
       ? "Eligible Now"
@@ -839,10 +944,10 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
     const readinessSummary = wrongLicense
       ? `Not eligible from ${profile.course}: requires a dedicated ${job.spec_tags.join(" / ")} clinical qualification.`
       : !eligible
-        ? `Strong career alignment (${score}%), but not immediately open yet — opens from ${stageName(job.min_year)} while you are in ${stageName(effectiveYearStage ?? "an earlier stage")}.${missingSkills.length ? ` Build ${missingSkills.slice(0, 2).join(" and ")} in the meantime.` : ""}`
+        ? `Opens from ${stageName(job.min_year)} while you are in ${stageName(effectiveYearStage ?? "an earlier stage")}.${missingSkills.length ? ` Build ${missingSkills.slice(0, 2).join(" and ")} in the meantime.` : ""}`
         : missingCoreCount === 0
           ? "Education stage and core role skills are covered; focus on applications and interview proof. Fit % reflects profile alignment, not guaranteed hiring."
-          : `You meet the ${stageName(effectiveYearStage ?? "")} education stage requirement. Complete proof in ${missingSkills.slice(0, 2).join(" and ")} to become application-ready.`;
+          : `You meet the ${stageName(effectiveYearStage ?? "")} education stage requirement. Complete proof in ${missingSkills.slice(0, 2).join(" and ")} to strengthen application readiness.`;
 
     const futurePotentialNote = wrongLicense
       ? `Better suited only if you pursue an accredited ${job.spec_tags.join(" / ")} qualification.`
@@ -859,7 +964,7 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
       missingSkills,
       skillsToDevelop,
       whyMatches,
-      relevantInterests: interestMatched.length ? interestMatched : expandedInterests.slice(0, 3),
+      relevantInterests: interestMatched.length ? interestMatched : primaryTargets.slice(0, 2),
       relevantSkills: unique([...matchingSkills, ...missingSkills.slice(0, 3)]),
       stageSuitability: stageFit.suitabilityText,
       strengths,
@@ -871,15 +976,31 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
       futurePotentialNote,
       missingQualifications,
       nextSteps: [],
+      coreSkillCoverage,
+      goalPoints,
+      specializationPoints: specPoints,
+      interestPoints,
+      skillPoints,
+      stagePoints: stageFit.points,
+      experiencePoints,
+      examPoints,
+      activeMax,
+      rawPoints,
+      confidence: confidenceAssessment.level,
+      categoryReason,
     } satisfies CareerRecommendation;
   });
 
   const eligible = scored.filter((entry) => entry.eligible).sort(byScore);
   const futureRoles = scored.filter((entry) => !entry.eligible).sort(byScore);
-  const expandedPickedSkills = expandTerms(profile.skills, SKILL_EXPANSIONS);
-  const skillGaps = keySkills.filter(
-    (skill) => !expandedPickedSkills.some((picked) => normalise(picked) === normalise(skill)),
+  const expandedPickedSkills = expandTerms(
+    profile.skills.filter((s) => normalise(s) !== "none yet"),
+    SKILL_EXPANSIONS,
   );
+  const skillGaps = keySkills.filter(
+    (skill) => !userSignalsMatchSkill(expandedPickedSkills, skill),
+  );
+
   const decorate = withNextSteps(profile);
   const rankedDecorated = eligible.map(decorate);
   const futureDecorated = futureRoles.map(decorate);
@@ -897,5 +1018,8 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
     skillGaps,
     prioritySkillGaps,
     keySkills,
+    confidence: confidenceAssessment,
+    activeMax,
+    normalizationNote,
   };
 }

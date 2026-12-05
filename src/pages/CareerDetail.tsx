@@ -6,10 +6,12 @@ import { Badge, Button, EmptyState, LinkButton } from "../components/ui";
 import { InteractiveLinkCard } from "../components/InteractiveCard";
 import { UndoToast } from "../components/UndoToast";
 import { useApp } from "../context/AppContext";
+import { latestDegreeAssessment } from "../lib/assessmentSync";
 import { confidenceBadgeTone, matchCategoryBadgeTone } from "../lib/matchCategory";
 import { applyDocumentSeo, buildCareerDetailSeo, NOT_FOUND_SEO } from "../lib/seo";
 import { formatSalary, titleCase } from "../lib/utils";
 import { getDegree, getJob, questionBank } from "../services/questionBank";
+import { buildCareerSkillGaps } from "../services/skillIntelligence";
 import type { SavedCareer } from "../types";
 
 function TagGroup({ title, items }: { title: string; items: string[] }) {
@@ -40,7 +42,16 @@ export default function CareerDetail() {
   const { jobId } = useParams();
   const job = getJob(jobId);
   const degree = job ? getDegree(job.degree_id) : undefined;
-  const { isSaved, saveCareer, removeCareer, restoreCareer, saved: savedEntries, latest } = useApp();
+  const {
+    isSaved,
+    saveCareer,
+    removeCareer,
+    restoreCareer,
+    saved: savedEntries,
+    results,
+    skillProgress,
+  } = useApp();
+  const latest = latestDegreeAssessment(results);
   const [undo, setUndo] = useState<SavedCareer | null>(null);
 
   useEffect(() => {
@@ -64,12 +75,11 @@ export default function CareerDetail() {
   }
 
   const saved = isSaved(job.id);
-  const personalizedMatch =
-    latest?.kind === "degree"
-      ? [...latest.result.recommendations.ranked, ...latest.result.recommendations.futureRoles].find(
-          (entry) => entry.job.id === job.id,
-        )
-      : undefined;
+  const personalizedMatch = latest
+    ? [...latest.result.recommendations.ranked, ...latest.result.recommendations.futureRoles].find(
+        (entry) => entry.job.id === job.id,
+      )
+    : undefined;
   const related = questionBank.jobLibrary
     .filter((entry) => entry.id !== job.id && entry.degree_id === job.degree_id)
     .map((entry) => ({
@@ -78,6 +88,9 @@ export default function CareerDetail() {
     }))
     .sort((a, b) => b.overlap - a.overlap || a.job.role.localeCompare(b.job.role))
     .slice(0, 4);
+  const skillGaps = latest?.result.profile
+    ? buildCareerSkillGaps(job.id, latest.result.profile, skillProgress)
+    : [];
 
   return (
     <div className="container-content py-10 sm:py-14">
@@ -175,6 +188,50 @@ export default function CareerDetail() {
                   </ul>
                 </div>
               )}
+            </AppleSectionReveal>
+          ) : null}
+
+          {skillGaps.length ? (
+            <AppleSectionReveal className="card-surface p-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <p className="eyebrow">Career skill plan</p>
+                  <h2 className="mt-1 text-lg font-semibold tracking-tight">
+                    Skills to build for {job.role}
+                  </h2>
+                </div>
+                <Badge tone="accent">{skillGaps.length} to develop</Badge>
+              </div>
+              <ul className="mt-4 space-y-2.5">
+                {skillGaps.slice(0, 6).map((gap) => (
+                  <li
+                    key={gap.skillId}
+                    className="rounded-xl border border-[#E6EEF8] bg-[#F8FAFE] p-3.5"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <Link
+                        to={`/skills/${gap.skillId}`}
+                        className="text-sm font-semibold text-[#0B1729] hover:text-accent-strong"
+                      >
+                        {gap.skillName}
+                      </Link>
+                      <div className="flex items-center gap-1.5">
+                        <Badge tone={gap.requirement === "core" ? "accent" : "neutral"}>
+                          {gap.requirement === "core" ? "Core" : "Supporting"}
+                        </Badge>
+                        <Badge tone={gap.priority === "High Priority" ? "caution" : "neutral"}>
+                          {gap.priority}
+                        </Badge>
+                      </div>
+                    </div>
+                    <p className="mt-1 text-xs leading-5 text-ink-mute">{gap.explanation}</p>
+                    <p className="mt-1 text-xs leading-5 text-ink-soft">{gap.nextAction}</p>
+                  </li>
+                ))}
+              </ul>
+              <LinkButton to="/skills" variant="secondary" size="sm" className="mt-4">
+                Explore all skills
+              </LinkButton>
             </AppleSectionReveal>
           ) : null}
 

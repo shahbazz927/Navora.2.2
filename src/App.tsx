@@ -21,6 +21,7 @@ const Privacy = lazy(() => import("./pages/Privacy"));
 const Results = lazy(() => import("./pages/Results"));
 const Roadmap = lazy(() => import("./pages/Roadmap"));
 const Saved = lazy(() => import("./pages/Saved"));
+const Skills = lazy(() => import("./pages/Skills"));
 const StudyAbroad = lazy(() => import("./pages/StudyAbroad"));
 const Terms = lazy(() => import("./pages/Terms"));
 const UniversityDetail = lazy(() => import("./pages/UniversityDetail"));
@@ -48,6 +49,8 @@ export default function App() {
             <Route path="courses" element={<Courses />} />
             <Route path="careers" element={<Careers />} />
             <Route path="careers/:jobId" element={<CareerDetail />} />
+            <Route path="skills" element={<Skills />} />
+            <Route path="skills/:skillId" element={<Skills />} />
             <Route path="compare" element={<Compare />} />
             <Route
               path="roadmap"

@@ -3,6 +3,7 @@ import type {
   RoadmapStageKey,
   SavedCareer,
   SavedReport,
+  SkillProgressMap,
 } from "../types";
 
 export function mergeAssessmentsById(
@@ -20,6 +21,35 @@ export function mergeAssessmentsById(
     if (merged.length >= limit) break;
   }
   return merged;
+}
+
+function newest<T extends AssessmentOutcome>(items: T[]): T | null {
+  return items.reduce<T | null>(
+    (latest, item) =>
+      !latest || item.result.createdAt > latest.result.createdAt ? item : latest,
+    null,
+  );
+}
+
+export function latestSkillAssessment(
+  results: AssessmentOutcome[],
+): Extract<AssessmentOutcome, { kind: "degree" | "stream" }> | null {
+  return newest(
+    results.filter(
+      (item): item is Extract<AssessmentOutcome, { kind: "degree" | "stream" }> =>
+        item.kind === "degree" || item.kind === "stream",
+    ),
+  );
+}
+
+export function latestDegreeAssessment(
+  results: AssessmentOutcome[],
+): Extract<AssessmentOutcome, { kind: "degree" }> | null {
+  return newest(
+    results.filter(
+      (item): item is Extract<AssessmentOutcome, { kind: "degree" }> => item.kind === "degree",
+    ),
+  );
 }
 
 export function mergeSavedCareers(
@@ -55,6 +85,19 @@ export function mergeRoadmapStages(
   secondary: RoadmapStageKey[],
 ): RoadmapStageKey[] {
   return Array.from(new Set([...primary, ...secondary]));
+}
+
+export function mergeSkillProgress(
+  ...maps: SkillProgressMap[]
+): SkillProgressMap {
+  const merged: SkillProgressMap = {};
+  for (const map of maps) {
+    for (const [skillId, entry] of Object.entries(map)) {
+      const current = merged[skillId];
+      if (!current || entry.updatedAt > current.updatedAt) merged[skillId] = entry;
+    }
+  }
+  return merged;
 }
 
 export interface SignUpValidationInput {

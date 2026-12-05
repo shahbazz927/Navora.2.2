@@ -954,6 +954,13 @@ export default function Dashboard() {
                         Complete an assessment to reveal specific skill gaps derived from your matched career roles.
                       </div>
                     )}
+                    <Link
+                      to="/skills"
+                      className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#1466E8] hover:underline"
+                    >
+                      Open skills dashboard
+                      <ArrowRight className="h-3.5 w-3.5" />
+                    </Link>
                   </section>
 
                   {/* Quick Actions Card */}

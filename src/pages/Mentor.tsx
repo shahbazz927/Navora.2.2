@@ -8,6 +8,7 @@ import { MentorRequestsSkeleton } from "../components/Skeletons";
 import { Badge, Button, LinkButton } from "../components/ui";
 import { InteractiveCard } from "../components/InteractiveCard";
 import { useApp } from "../context/AppContext";
+import { HUMAN_MENTORS } from "../data/mentors";
 import { CONTACT_EMAIL } from "../lib/contact";
 import { APPLE_EASE, DURATIONS } from "../lib/motion";
 import { formatDate } from "../lib/utils";
@@ -18,25 +19,6 @@ function isValidContact(value: string): boolean {
   const digits = clean.replace(/\D/g, "");
   return isEmail || (digits.length >= 7 && digits.length <= 15);
 }
-
-const HUMAN_MENTORS = [
-  {
-    name: "Shahbaz",
-    role: "Career & Management Counsellor",
-    credentials: "BBA, MBA (Osmania University)",
-    focus: "Business, Finance, BBA/MBA & Stream Selection",
-    languages: "English, Hindi",
-    format: "1-on-1 Video Call · 15 min free",
-  },
-  {
-    name: "Azhar",
-    role: "Finance & Higher Education Advisor",
-    credentials: "BBA (Osmania University), MS Business Finance (Riga Technical University, Latvia)",
-    focus: "Finance Careers, European Study-Abroad Planning, College ROI & PG Pathways",
-    languages: "English, Hindi",
-    format: "1-on-1 Video Call · 15 min free",
-  },
-];
 
 export default function Mentor() {
   const { user, authLoading, latest, mentorRequests, addMentorRequest } = useApp();

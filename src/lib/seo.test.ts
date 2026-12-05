@@ -3,6 +3,7 @@ import questionBank from "../data/questionBank.json";
 import { UNIVERSITIES } from "../data/studyAbroad.js";
 import {
   buildCareerDetailSeo,
+  buildSkillDetailSeo,
   buildUniversityDetailSeo,
   CANONICAL_ORIGIN,
   NOT_FOUND_SEO,
@@ -33,6 +34,21 @@ describe("NAVORA Technical SEO configuration", () => {
     expect(NOT_FOUND_SEO.robots).toBe("noindex, nofollow");
     expect(NOT_FOUND_SEO.canonicalUrl).toBeUndefined();
     expect(resolveStaticRouteSeo("/non-existent-route").robots).toBe("noindex, nofollow");
+  });
+
+  it("provides indexable metadata for the skills library and skill guides", () => {
+    expect(resolveStaticRouteSeo("/skills").title).not.toBe(NOT_FOUND_SEO.title);
+    expect(resolveStaticRouteSeo("/skills/programming").robots).toBe("index, follow");
+
+    const meta = buildSkillDetailSeo({
+      id: "programming",
+      name: "Programming",
+      category: "Technical Skills",
+      definition: "Writing instructions that a computer can execute.",
+    });
+    expect(meta.canonicalUrl).toBe(`${CANONICAL_ORIGIN}/skills/programming`);
+    expect(meta.title).toContain("Programming");
+    expect(meta.ogType).toBe("article");
   });
 
   it("builds unique metadata for every career role and university profile", () => {

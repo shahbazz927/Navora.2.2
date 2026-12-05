@@ -16,6 +16,7 @@ import {
 import { useApp } from "../context/AppContext";
 import { confidenceBadgeTone, matchCategoryBadgeTone } from "../lib/matchCategory";
 import { formatDate, formatSalary, titleCase } from "../lib/utils";
+import { canonicalSkillIds } from "../services/skillIntelligence";
 import type {
   AssessmentOutcome,
   AssessmentResult,
@@ -399,11 +400,21 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
               {recommendations.prioritySkillGaps.slice(0, 4).map((gap) => (
                 <li key={gap.skill} className="rounded-xl border border-[#E6EEF8] bg-[#F8FAFE] p-3.5">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-[#0B1729]">{gap.skill}</span>
+                    {canonicalSkillIds(gap.skill)[0] ? (
+                      <Link
+                        to={`/skills/${canonicalSkillIds(gap.skill)[0]}`}
+                        className="text-sm font-semibold text-[#0B1729] hover:text-accent-strong"
+                      >
+                        {gap.skill}
+                      </Link>
+                    ) : (
+                      <span className="text-sm font-semibold text-[#0B1729]">{gap.skill}</span>
+                    )}
                     <Badge tone={gap.priority === "High Priority" ? "caution" : "neutral"}>
                       {gap.priority}
                     </Badge>
                   </div>
+                  <p className="mt-1 text-xs leading-5 text-ink-mute">{gap.currentGap}</p>
                   <p className="mt-1 text-xs leading-5 text-ink-mute">{gap.recommendedAction}</p>
                 </li>
               ))}
@@ -413,6 +424,9 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
               You already selected the core skills for this track.
             </p>
           )}
+          <LinkButton to="/skills" variant="secondary" size="sm" className="mt-4">
+            Open skills dashboard
+          </LinkButton>
         </div>
         <div className="card-surface p-6">
           <p className="eyebrow">Personalized Roadmap</p>

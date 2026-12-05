@@ -56,7 +56,6 @@ export const SKILL_EXPANSIONS: Record<string, string[]> = {
   "college project": ["College project", "Personal or college projects"],
   "personal or college projects": ["Personal or college projects", "College project"],
   "cloud or google certifications": ["Cloud or Google certifications", "Certifications"],
-  "technical skill of the field": ["Technical skill of the field"],
 };
 
 /**
@@ -388,7 +387,7 @@ export const ROLE_SKILL_BLUEPRINTS: Record<string, RoleSkillBlueprint> = {
   edu_03: { core: ["Classroom communication", "Subject knowledge", "English"], supporting: ["Lesson planning", "Digital teaching tools"], whyPrefix: "Private schools screen heavily on live demo classes, English fluency, and modern pedagogy." },
   edu_04: { core: ["Subject knowledge", "Classroom communication", "English"], supporting: ["Content creation", "Digital teaching tools"], whyPrefix: "College lecturers require scholarly subject rigor paired with clear seminar instruction." },
   edu_05: { core: ["Classroom communication", "Lesson planning", "Volunteering"], supporting: ["Practice teaching", "School internship"], whyPrefix: "Special educators adapt individualized learning plans with patience, structure, and empathy." },
-  edu_06: { core: ["Classroom communication", "Lesson planning", "Practice teaching"], supporting: ["Volunteering", "School internship"], whyPrefix: "PE teachers design safe athletic drills, team leadership activities, and fitness assessments." },
+  edu_06: { core: ["Coaching practice", "Lesson planning", "Classroom communication"], supporting: ["Volunteering", "School internship"], whyPrefix: "PE teachers design safe athletic drills, team leadership activities, and fitness assessments." },
   edu_07: { core: ["Lesson planning", "Digital teaching tools", "Content creation"], supporting: ["Subject knowledge", "English"], whyPrefix: "Curriculum designers turn learning objectives into engaging assessments, modules, and scripts." },
   edu_08: { core: ["Digital teaching tools", "Subject knowledge", "Classroom communication"], supporting: ["Tutoring", "Content creation"], whyPrefix: "EdTech educators excel at interactive screen delivery, quick doubt resolution, and retention." },
   edu_09: { core: ["Classroom communication", "English", "Volunteering"], supporting: ["School internship", "Lesson planning"], whyPrefix: "School counselors partner calmly with students, teachers, and parents on wellbeing and goals." },
@@ -404,8 +403,8 @@ export const ROLE_SKILL_BLUEPRINTS: Record<string, RoleSkillBlueprint> = {
   oth_05: { core: ["Communication", "Customer handling", "Computer basics"], supporting: ["English or a foreign language", "Certifications"], whyPrefix: "Travel consultants design accurate itineraries, visa/fare lookups, and responsive client support." },
   oth_06: { core: ["Communication", "Customer handling", "Industry internship (hotel, airline, event)"], supporting: ["Presentation and grooming", "Part-time job"], whyPrefix: "Event managers thrive on vendor coordination, tight live run-sheets, and calm troubleshooting." },
   oth_07: { core: ["Communication", "Volunteering", "Customer handling"], supporting: ["Computer basics", "Part-time job"], whyPrefix: "Social work professionals drive community programs through field trust, empathy, and documentation." },
-  oth_08: { core: ["Technical skill of the field", "Communication", "Certifications"], supporting: ["Customer handling", "Volunteering"], whyPrefix: "Sports coaches and trainers pair kinesiology fundamentals with clear athlete motivation." },
-  oth_09: { core: ["Technical skill of the field", "Industrial training", "Industry internship (hotel, airline, event)"], supporting: ["Presentation and grooming", "Communication"], whyPrefix: "Culinary professionals prove themselves in kitchen line speed, food safety, and plating consistency." },
+  oth_08: { core: ["Coaching practice", "Communication", "Certifications"], supporting: ["Customer handling", "Volunteering"], whyPrefix: "Sports coaches and trainers pair kinesiology fundamentals with clear athlete motivation." },
+  oth_09: { core: ["Culinary practice", "Industrial training", "Industry internship (hotel, airline, event)"], supporting: ["Presentation and grooming", "Communication"], whyPrefix: "Culinary professionals prove themselves in kitchen line speed, food safety, and plating consistency." },
   oth_10: { core: ["Customer handling", "English or a foreign language", "Industry internship (hotel, airline, event)"], supporting: ["Presentation and grooming", "Certifications"], whyPrefix: "Cruise lines seek resilient hospitality staff with strong spoken English and multi-month training." },
   oth_11: { core: ["Customer handling", "English or a foreign language", "Presentation and grooming"], supporting: ["Industry internship (hotel, airline, event)", "Communication"], whyPrefix: "Global hotel chains reward polished guest experience standards and cross-cultural readiness." },
   oth_12: { core: ["Communication", "Computer basics", "Industry internship (hotel, airline, event)"], supporting: ["Certifications", "English or a foreign language"], whyPrefix: "Specialized PG and MBA admissions value clear career articulation and practical industry exposure." },

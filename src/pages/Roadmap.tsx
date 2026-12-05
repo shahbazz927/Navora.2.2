@@ -1,4 +1,5 @@
 import { CheckCircle2, Circle } from "lucide-react";
+import { Link } from "react-router-dom";
 import {
   AppleSectionReveal,
   AppleStaggerGroup,
@@ -7,10 +8,13 @@ import {
 import { Badge, EmptyState, LinkButton, SectionHeading } from "../components/ui";
 import { InteractiveButtonCard } from "../components/InteractiveCard";
 import { useApp } from "../context/AppContext";
+import { latestSkillAssessment } from "../lib/assessmentSync";
+import { buildCareerSkillRoadmap, getRoleName } from "../services/skillIntelligence";
 import type { CareerRoadmap } from "../types";
 
 export default function Roadmap() {
-  const { latest, roadmapCompleted, toggleRoadmapStage } = useApp();
+  const { results, roadmapCompleted, toggleRoadmapStage, skillProgress } = useApp();
+  const latest = latestSkillAssessment(results);
 
   const roadmap: CareerRoadmap | undefined = latest?.result.roadmap;
 
@@ -27,6 +31,15 @@ export default function Roadmap() {
   }
 
   const profile = latest.result.profile;
+  const topRoleId =
+    latest.kind === "degree"
+      ? latest.result.recommendations.ranked[0]?.job.id ??
+        latest.result.recommendations.futureRoles[0]?.job.id
+      : undefined;
+  const skillRoadmap = topRoleId
+    ? buildCareerSkillRoadmap(topRoleId, profile, skillProgress)
+    : [];
+  const stageOrder = ["Foundation", "Intermediate", "Advanced"] as const;
 
   return (
     <div className="container-content py-10 sm:py-14">
@@ -94,6 +107,66 @@ export default function Roadmap() {
               );
             })}
           </AppleStaggerGroup>
+        </section>
+      ) : null}
+
+      {skillRoadmap.length ? (
+        <section className="mt-10 rounded-2xl border border-line bg-paper p-5 sm:p-6">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <SectionHeading
+              eyebrow="Skill sequence"
+              title={`Skills to build for ${getRoleName(topRoleId ?? "")}`}
+              description="Ordered from foundation to advanced. Open a skill to see practical exercises, tools, and how to check your progress."
+            />
+            <LinkButton to="/skills" variant="secondary" size="sm">
+              Open skills dashboard
+            </LinkButton>
+          </div>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {stageOrder.map((stage) => {
+              const steps = skillRoadmap.filter((step) => step.stage === stage);
+              if (!steps.length) return null;
+              return (
+                <div key={stage}>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-semibold text-[#0B1729]">{stage}</h3>
+                    <Badge>{steps.length}</Badge>
+                  </div>
+                  <ul className="mt-2 space-y-2">
+                    {steps.map((step) => (
+                      <li key={step.skillId} className="rounded-xl border border-line bg-mist/50 p-3">
+                        <Link
+                          to={`/skills/${step.skillId}`}
+                          className="text-sm font-medium text-[#0B1729] hover:text-accent-strong"
+                        >
+                          {step.skillName}
+                        </Link>
+                        <div className="mt-1.5 flex flex-wrap gap-1.5">
+                          <Badge tone={step.requirement === "core" ? "accent" : "neutral"}>
+                            {step.requirement === "core" ? "Core" : "Supporting"}
+                          </Badge>
+                          <Badge
+                            tone={
+                              step.status === "Evidenced by self-report"
+                                ? "positive"
+                                : step.status === "Active learning"
+                                  ? "accent"
+                                  : step.status === "Interest only"
+                                    ? "caution"
+                                    : "neutral"
+                            }
+                          >
+                            {step.status}
+                          </Badge>
+                        </div>
+                        <p className="mt-1.5 text-xs leading-5 text-ink-mute">{step.explanation}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
         </section>
       ) : null}
 

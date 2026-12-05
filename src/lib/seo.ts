@@ -65,6 +65,21 @@ export const STATIC_PUBLIC_SEO: Record<string, RouteSeoMeta> = {
     canonicalUrl: `${CANONICAL_ORIGIN}/careers`,
     robots: "index, follow",
   },
+  "/skills": {
+    title: "Skills Library & Career Skill Guides | NAVORA",
+    description:
+      "Explore 45 career skills by category, see what your assessment supports, and follow practical exercises to build the skills your target roles need.",
+    ogTitle: "Skills Library & Career Skill Guides | NAVORA",
+    ogDescription:
+      "Browse career skills, connect assessment evidence, and track practical learning on NAVORA.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/skills`,
+    twitterTitle: "Skills Library & Career Skill Guides | NAVORA",
+    twitterDescription:
+      "Explore career skills, assessment evidence, and practical exercises on NAVORA.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/skills`,
+    robots: "index, follow",
+  },
   "/courses": {
     title: "Explore Courses & Undergraduate Degrees | NAVORA",
     description:
@@ -254,6 +269,13 @@ export interface CareerSeoInput {
   salary_lpa: string | [number, number];
 }
 
+export interface SkillSeoInput {
+  id: string;
+  name: string;
+  category: string;
+  definition: string;
+}
+
 export interface UniversitySeoInput {
   id: string;
   name: string;
@@ -288,6 +310,24 @@ export function buildCareerDetailSeo(
     ogUrl: url,
     twitterTitle: title,
     twitterDescription: socialDesc,
+    canonicalUrl: url,
+    robots: "index, follow",
+  };
+}
+
+export function buildSkillDetailSeo(skill: SkillSeoInput): RouteSeoMeta {
+  const url = `${CANONICAL_ORIGIN}/skills/${skill.id}`;
+  const title = `${skill.name} - ${skill.category} Guide | NAVORA`;
+  const description = `${skill.definition} Explore how ${skill.name} is used in careers, practical exercises, assessment evidence, and ways to build it on NAVORA.`;
+  return {
+    title,
+    description,
+    ogTitle: title,
+    ogDescription: description,
+    ogType: "article",
+    ogUrl: url,
+    twitterTitle: title,
+    twitterDescription: description,
     canonicalUrl: url,
     robots: "index, follow",
   };
@@ -340,6 +380,23 @@ export function resolveStaticRouteSeo(pathname: string): RouteSeoMeta {
       twitterTitle: "Career Role Details | NAVORA",
       twitterDescription:
         "Inspect role salary benchmarks, required skills, and entry eligibility on NAVORA.",
+      canonicalUrl: `${CANONICAL_ORIGIN}${clean}`,
+      robots: "index, follow",
+    };
+  }
+  if (clean.startsWith("/skills/")) {
+    return {
+      title: "Career Skill Guide | NAVORA",
+      description:
+        "Explore a career skill's practical use, exercises, tools, assessment evidence, and related roles on NAVORA.",
+      ogTitle: "Career Skill Guide | NAVORA",
+      ogDescription:
+        "Explore practical skill development, career links, and assessment evidence on NAVORA.",
+      ogType: "article",
+      ogUrl: `${CANONICAL_ORIGIN}${clean}`,
+      twitterTitle: "Career Skill Guide | NAVORA",
+      twitterDescription:
+        "Explore practical skill development, career links, and assessment evidence on NAVORA.",
       canonicalUrl: `${CANONICAL_ORIGIN}${clean}`,
       robots: "index, follow",
     };

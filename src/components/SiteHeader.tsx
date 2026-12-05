@@ -10,6 +10,7 @@ import {
   Compass,
   GitCompare,
   GraduationCap,
+  Layers,
   Menu,
   MessageSquare,
   Search,
@@ -43,6 +44,12 @@ const resourceItems = [
     label: "6-Month Roadmap",
     description: "Month-by-month skills & project plan",
     icon: GraduationCap,
+  },
+  {
+    to: "/skills",
+    label: "Skills Dashboard",
+    description: "Evidence, gaps & practical next steps",
+    icon: Layers,
   },
   {
     to: "/mentor",

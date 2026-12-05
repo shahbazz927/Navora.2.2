@@ -5,6 +5,7 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {
   buildCareerDetailSeo,
+  buildSkillDetailSeo,
   buildUniversityDetailSeo,
   OG_IMAGE_ALT,
   OG_IMAGE_HEIGHT,
@@ -17,6 +18,8 @@ import {
   type RouteSeoMeta,
 } from './src/lib/seo.ts';
 import {COUNTRIES, UNIVERSITIES} from './src/data/studyAbroad.js';
+import {SKILL_PROFILES} from './src/data/skillTaxonomy.ts';
+import {renderPrerenderedBody} from './src/lib/prerender.ts';
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -70,10 +73,14 @@ function writePrerenderedRouteHtml(
   meta: RouteSeoMeta,
 ): void {
   const cleanRoute = routePath.replace(/^\/+|\/+$/g, '');
-  if (!cleanRoute) return;
   const targetDir = path.join(distDir, cleanRoute);
   fs.mkdirSync(targetDir, {recursive: true});
-  const html = baseHtml.replace(seoBlockRegex, () => renderSeoHeadBlock(meta));
+  const html = baseHtml
+    .replace(seoBlockRegex, () => renderSeoHeadBlock(meta))
+    .replace(
+      /<div id="root">\s*<\/div>/,
+      () => `<div id="root">${renderPrerenderedBody(routePath)}</div>`,
+    );
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
 }
 
@@ -113,7 +120,6 @@ export default defineConfig(() => {
           }
 
           for (const [routePath, meta] of Object.entries(STATIC_PUBLIC_SEO)) {
-            if (routePath === '/') continue;
             writePrerenderedRouteHtml(distDir, baseHtml, seoBlockRegex, routePath, meta);
           }
 
@@ -145,6 +151,22 @@ export default defineConfig(() => {
                 meta,
               );
             }
+          }
+
+          for (const skill of SKILL_PROFILES) {
+            const meta = buildSkillDetailSeo({
+              id: skill.id,
+              name: skill.name,
+              category: skill.category,
+              definition: skill.definition,
+            });
+            writePrerenderedRouteHtml(
+              distDir,
+              baseHtml,
+              seoBlockRegex,
+              `/skills/${skill.id}`,
+              meta,
+            );
           }
 
           const countryMap = new Map(COUNTRIES.map((c) => [c.id, c.name]));

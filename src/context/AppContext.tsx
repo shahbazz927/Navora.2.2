@@ -16,6 +16,9 @@ import type {
   RoadmapStageKey,
   SavedCareer,
   SavedReport,
+  SkillProgressEntry,
+  SkillProgressMap,
+  SkillProgressStatus,
   StageId,
 } from "../types";
 import {
@@ -23,6 +26,7 @@ import {
   mergeRoadmapStages,
   mergeSavedCareers,
   mergeSavedReports,
+  mergeSkillProgress,
   normalizeMobileNumber,
   validateSignUpFields,
 } from "../lib/assessmentSync";
@@ -78,6 +82,7 @@ function clearGuestSlices(): void {
   removeKey(userStorageKey("guest", "roadmap_done"));
   removeKey(userStorageKey("guest", "mentor_reqs"));
   removeKey(userStorageKey("guest", "notifications"));
+  removeKey(userStorageKey("guest", "skill_progress"));
   removeKey("navora.assessmentDraft.guest.v2");
   removeKey("navora.results.v1");
   removeKey("navora.saved.v1");
@@ -159,6 +164,7 @@ interface AppContextValue {
   roadmapCompleted: RoadmapStageKey[];
   mentorRequests: MentorSessionRequest[];
   notifications: DashboardNotification[];
+  skillProgress: SkillProgressMap;
   unreadCount: number;
   authMessage: string | null;
   addResult: (outcome: AssessmentOutcome) => void;
@@ -170,6 +176,9 @@ interface AppContextValue {
   removeReport: (reportId: string) => void;
   isReportSaved: (outcomeId: string) => boolean;
   toggleRoadmapStage: (stageKey: RoadmapStageKey) => void;
+  toggleSkillSaved: (skillId: string) => void;
+  setSkillProgressStatus: (skillId: string, status: SkillProgressStatus) => void;
+  isSkillSaved: (skillId: string) => boolean;
   addMentorRequest: (req: Omit<MentorSessionRequest, "id" | "createdAt">) => Promise<MentorRequestOutcome>;
   markNotificationRead: (id: string) => void;
   markAllNotificationsRead: () => void;
@@ -213,6 +222,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [notifications, setNotifications] = useState<DashboardNotification[]>(() =>
     readJson<DashboardNotification[]>(userStorageKey("guest", "notifications"), []),
   );
+  const [skillProgress, setSkillProgress] = useState<SkillProgressMap>(() =>
+    readJson<SkillProgressMap>(userStorageKey("guest", "skill_progress"), {}),
+  );
   const [aiMessagesRemaining, setAiMessagesRemaining] = useState<number>(() =>
     readJson<number>(userStorageKey("guest", "ai_messages"), 10),
   );
@@ -227,6 +239,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setRoadmapCompleted(readJson<RoadmapStageKey[]>(userStorageKey(targetUserId, "roadmap_done"), []));
     setMentorRequests(readJson<MentorSessionRequest[]>(userStorageKey(targetUserId, "mentor_reqs"), []));
     setNotifications(readJson<DashboardNotification[]>(userStorageKey(targetUserId, "notifications"), []));
+    setSkillProgress(readJson<SkillProgressMap>(userStorageKey(targetUserId, "skill_progress"), {}));
     setAiMessagesRemaining(readJson<number>(userStorageKey(targetUserId, "ai_messages"), 10));
   }, []);
 
@@ -267,12 +280,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
           userStorageKey("guest", "roadmap_done"),
           [],
         );
+        const guestSkillProgress = readJson<SkillProgressMap>(
+          userStorageKey("guest", "skill_progress"),
+          {},
+        );
 
         const hasPendingGuest =
           guestResults.length > 0 ||
           guestSaved.length > 0 ||
           guestReports.length > 0 ||
-          guestRoadmap.length > 0;
+          guestRoadmap.length > 0 ||
+          Object.keys(guestSkillProgress).length > 0;
 
         if (hasPendingGuest) {
           const claimWork = (async () => {
@@ -338,6 +356,37 @@ export function AppProvider({ children }: { children: ReactNode }) {
               if (error) syncOk = false;
             }
 
+            const guestSkillIds = Object.keys(guestSkillProgress);
+            if (guestSkillIds.length > 0) {
+              const { data: existingSkillRows } = await sb
+                .from("skill_progress")
+                .select("skill_id, status, saved, note, updated_at")
+                .eq("user_id", authUser.id)
+                .in("skill_id", guestSkillIds);
+              const existingSkillMap: SkillProgressMap = {};
+              for (const row of existingSkillRows ?? []) {
+                existingSkillMap[row.skill_id] = {
+                  status: row.status as SkillProgressStatus,
+                  saved: Boolean(row.saved),
+                  note: row.note ?? undefined,
+                  updatedAt: row.updated_at,
+                };
+              }
+              const mergedSkillMap = mergeSkillProgress(existingSkillMap, guestSkillProgress);
+              const guestSkillRows = Object.entries(mergedSkillMap).map(([skillId, entry]) => ({
+                user_id: authUser.id,
+                skill_id: skillId,
+                status: entry.status,
+                saved: entry.saved,
+                note: entry.note ?? null,
+                updated_at: entry.updatedAt,
+              }));
+              const { error } = await sb.from("skill_progress").upsert(guestSkillRows, {
+                onConflict: "user_id,skill_id",
+              });
+              if (error) syncOk = false;
+            }
+
             if (syncOk) {
               clearGuestSlices();
             }
@@ -369,6 +418,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
           { data: reportRows },
           { data: roadmapRow },
           { data: mentorRows },
+          { data: skillRows },
         ] = await Promise.all([
           sb
             .from("profiles")
@@ -401,6 +451,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
             .select("*")
             .eq("user_id", authUser.id)
             .order("created_at", { ascending: false }),
+          sb
+            .from("skill_progress")
+            .select("skill_id, status, saved, note, updated_at")
+            .eq("user_id", authUser.id),
         ]);
 
         if (seq !== hydrationSeqRef.current) return;
@@ -481,6 +535,25 @@ export function AppProvider({ children }: { children: ReactNode }) {
           : [];
         setRoadmapCompleted(
           mergeRoadmapStages(mergeRoadmapStages(dbRoadmap, guestRoadmap), localRoadmap),
+        );
+
+        const localSkillProgress = readJson<SkillProgressMap>(
+          userStorageKey(authUser.id, "skill_progress"),
+          {},
+        );
+        const dbSkillProgress: SkillProgressMap = {};
+        if (Array.isArray(skillRows)) {
+          for (const row of skillRows) {
+            dbSkillProgress[row.skill_id] = {
+              status: row.status as SkillProgressStatus,
+              saved: Boolean(row.saved),
+              note: row.note ?? undefined,
+              updatedAt: row.updated_at,
+            };
+          }
+        }
+        setSkillProgress(
+          mergeSkillProgress(dbSkillProgress, guestSkillProgress, localSkillProgress),
         );
 
         if (Array.isArray(mentorRows)) {
@@ -570,6 +643,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => writeJson(userStorageKey(user.id, "roadmap_done"), roadmapCompleted), [user.id, roadmapCompleted]);
   useEffect(() => writeJson(userStorageKey(user.id, "mentor_reqs"), mentorRequests), [user.id, mentorRequests]);
   useEffect(() => writeJson(userStorageKey(user.id, "notifications"), notifications), [user.id, notifications]);
+  useEffect(() => writeJson(userStorageKey(user.id, "skill_progress"), skillProgress), [user.id, skillProgress]);
 
   const pushNotification = useCallback((notif: Omit<DashboardNotification, "id" | "createdAt" | "read">) => {
     const item: DashboardNotification = {
@@ -719,6 +793,60 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
     },
     [user.id, user.isGuest],
+  );
+
+  const persistSkillProgress = useCallback(
+    (skillId: string, entry: SkillProgressEntry) => {
+      if (!isSupabaseConfigured || !supabase || user.isGuest) return;
+      void supabase.from("skill_progress").upsert({
+        user_id: user.id,
+        skill_id: skillId,
+        status: entry.status,
+        saved: entry.saved,
+        note: entry.note ?? null,
+        updated_at: entry.updatedAt,
+      });
+    },
+    [user.id, user.isGuest],
+  );
+
+  const toggleSkillSaved = useCallback(
+    (skillId: string) => {
+      setSkillProgress((current) => {
+        const existing = current[skillId];
+        const entry: SkillProgressEntry = {
+          status: existing?.status ?? "not-started",
+          saved: !existing?.saved,
+          note: existing?.note,
+          updatedAt: new Date().toISOString(),
+        };
+        persistSkillProgress(skillId, entry);
+        return { ...current, [skillId]: entry };
+      });
+    },
+    [persistSkillProgress],
+  );
+
+  const setSkillProgressStatus = useCallback(
+    (skillId: string, status: SkillProgressStatus) => {
+      setSkillProgress((current) => {
+        const existing = current[skillId];
+        const entry: SkillProgressEntry = {
+          status,
+          saved: existing?.saved ?? false,
+          note: existing?.note,
+          updatedAt: new Date().toISOString(),
+        };
+        persistSkillProgress(skillId, entry);
+        return { ...current, [skillId]: entry };
+      });
+    },
+    [persistSkillProgress],
+  );
+
+  const isSkillSaved = useCallback(
+    (skillId: string) => Boolean(skillProgress[skillId]?.saved),
+    [skillProgress],
   );
 
   const addMentorRequest = useCallback(
@@ -969,6 +1097,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setRoadmapCompleted([]);
     setMentorRequests([]);
     setNotifications([]);
+    setSkillProgress({});
     setAiMessagesRemaining(readJson<number>(userStorageKey("guest", "ai_messages"), 10));
   }, []);
 
@@ -995,6 +1124,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       roadmapCompleted,
       mentorRequests,
       notifications,
+      skillProgress,
       unreadCount,
       aiMessagesRemaining,
       authMessage: isSupabaseConfigured ? null : SUPABASE_SETUP_MESSAGE,
@@ -1007,6 +1137,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       removeReport,
       isReportSaved,
       toggleRoadmapStage,
+      toggleSkillSaved,
+      setSkillProgressStatus,
+      isSkillSaved,
       addMentorRequest,
       markNotificationRead,
       markAllNotificationsRead,
@@ -1027,6 +1160,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       roadmapCompleted,
       mentorRequests,
       notifications,
+      skillProgress,
       unreadCount,
       aiMessagesRemaining,
       addResult,
@@ -1038,6 +1172,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       removeReport,
       isReportSaved,
       toggleRoadmapStage,
+      toggleSkillSaved,
+      setSkillProgressStatus,
+      isSkillSaved,
       addMentorRequest,
       markNotificationRead,
       markAllNotificationsRead,

@@ -425,3 +425,93 @@ export interface ParentResult {
   answers: AssessmentAnswers;
   guidance: ParentGuidance;
 }
+
+export type SkillCategory =
+  | "Technical Skills"
+  | "Business Skills"
+  | "Analytical Skills"
+  | "Communication Skills"
+  | "Creative Skills"
+  | "Professional Skills"
+  | "Domain Practice";
+
+export type SkillLearningStage = "Foundation" | "Intermediate" | "Advanced";
+
+export interface SkillProfile {
+  id: string;
+  name: string;
+  category: SkillCategory;
+  learningStage: SkillLearningStage;
+  definition: string;
+  detailedExplanation: string;
+  whyItMatters: string;
+  whereUsed: string[];
+  realWorldApplications: string[];
+  expectedProficiency: {
+    beginner: string;
+    intermediate: string;
+    advanced: string;
+  };
+  howToDevelop: string[];
+  practicalExercises: string[];
+  tools: string[];
+  learningOutcome: string;
+  evaluation: string;
+  careerGrowth: string;
+  aliases: string[];
+}
+
+export interface SkillDetail extends SkillProfile {
+  relatedRoles: { id: string; role: string; requirement: "core" | "supporting" }[];
+  relatedCourses: string[];
+  relatedDegrees: string[];
+}
+
+export type SkillEvidenceKind = "interest" | "self-reported-skill" | "self-reported-experience";
+
+export interface SkillEvidence {
+  skillId: string;
+  kind: SkillEvidenceKind;
+  sourceQuestionId: string;
+  answer: string;
+}
+
+export type SkillEvidenceStatus =
+  | "Evidenced by self-report"
+  | "Active learning"
+  | "Interest only"
+  | "No evidence";
+
+export interface CareerSkillRequirement {
+  roleId: string;
+  role: string;
+  skillId: string;
+  requirement: "core" | "supporting";
+  expectedLevel: "Beginner" | "Intermediate" | "Advanced";
+  levelBasis: string;
+}
+
+export interface CareerSkillGap {
+  roleId: string;
+  role: string;
+  skillId: string;
+  skillName: string;
+  requirement: "core" | "supporting";
+  expectedLevel: "Beginner" | "Intermediate" | "Advanced";
+  status: SkillEvidenceStatus;
+  priority: SkillGapPriority;
+  explanation: string;
+  nextAction: string;
+}
+
+export type SkillProgressStatus = "not-started" | "exploring" | "learning" | "practising" | "applied";
+
+export interface SkillProgressEntry {
+  status: SkillProgressStatus;
+  saved: boolean;
+  note?: string;
+  updatedAt: string;
+}
+
+export type SkillProgressMap = Record<string, SkillProgressEntry>;
+

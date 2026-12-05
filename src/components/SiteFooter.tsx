@@ -56,6 +56,9 @@ export function SiteFooter() {
               <Link to="/careers" className="transition-colors hover:text-[#1466E8]">
                 Careers
               </Link>
+              <Link to="/skills" className="transition-colors hover:text-[#1466E8]">
+                Skills
+              </Link>
               <Link to="/blog" className="transition-colors hover:text-[#1466E8]">
                 Blog
               </Link>

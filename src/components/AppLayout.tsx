@@ -24,6 +24,7 @@ export function AppLayout() {
   useEffect(() => {
     const isDynamicDetail =
       cleanPathname.startsWith("/careers/") ||
+      cleanPathname.startsWith("/skills/") ||
       cleanPathname.startsWith("/study-abroad/universities/");
     if (!isDynamicDetail) {
       applyDocumentSeo(routeSeo);

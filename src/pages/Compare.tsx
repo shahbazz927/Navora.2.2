@@ -43,7 +43,7 @@ export default function Compare() {
       <div className="container-content py-12">
         <EmptyState
           title="Pick at least two roles"
-          description="Open the career library or save roles from your results, then compare them here. Comparison uses only the fields in the source library."
+          description="Open the career library or save roles from your results, then compare them here. Comparison uses only the details we have in our career library."
           action={<LinkButton to="/careers">Browse careers</LinkButton>}
         />
       </div>

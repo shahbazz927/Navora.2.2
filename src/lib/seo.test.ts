@@ -3,6 +3,7 @@ import questionBank from "../data/questionBank.json";
 import { UNIVERSITIES } from "../data/studyAbroad.js";
 import {
   buildCareerDetailSeo,
+  buildRouteJsonLd,
   buildSkillDetailSeo,
   buildUniversityDetailSeo,
   CANONICAL_ORIGIN,
@@ -11,10 +12,11 @@ import {
   resolveStaticRouteSeo,
   STATIC_PUBLIC_SEO,
 } from "./seo";
+import { buildSitemapXml } from "./sitemap";
 
 describe("NAVORA Technical SEO configuration", () => {
-  it("uses canonical https://app.navoraedu.com URLs across all static public routes", () => {
-    expect(CANONICAL_ORIGIN).toBe("https://app.navoraedu.com");
+  it("uses canonical https://www.navoraedu.com URLs across all static public routes", () => {
+    expect(CANONICAL_ORIGIN).toBe("https://www.navoraedu.com");
     for (const [routePath, meta] of Object.entries(STATIC_PUBLIC_SEO)) {
       const expected = routePath === "/" ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}${routePath}`;
       expect(meta.canonicalUrl).toBe(expected);
@@ -49,6 +51,38 @@ describe("NAVORA Technical SEO configuration", () => {
     expect(meta.canonicalUrl).toBe(`${CANONICAL_ORIGIN}/skills/programming`);
     expect(meta.title).toContain("Programming");
     expect(meta.ogType).toBe("article");
+  });
+
+  it("includes trust pages and skills in the static public metadata set", () => {
+    for (const pathname of ["/skills", "/contact", "/methodology", "/sources"]) {
+      expect(STATIC_PUBLIC_SEO[pathname]?.robots).toBe("index, follow");
+      expect(STATIC_PUBLIC_SEO[pathname]?.canonicalUrl).toBe(`${CANONICAL_ORIGIN}${pathname}`);
+    }
+  });
+
+  it("emits valid route JSON-LD with breadcrumbs and no schema for private pages", () => {
+    const home = buildRouteJsonLd(STATIC_PUBLIC_SEO["/"]);
+    expect(home).not.toBeNull();
+    expect(JSON.stringify(home)).toContain("WebApplication");
+
+    const career = buildRouteJsonLd(
+      buildCareerDetailSeo(questionBank.jobLibrary[0], questionBank.degrees[0].name),
+    );
+    expect(JSON.stringify(career)).toContain("BreadcrumbList");
+    expect(JSON.stringify(career)).not.toContain("app.navoraedu.com");
+    expect(buildRouteJsonLd(PRIVATE_ROUTE_SEO["/results"])).toBeNull();
+  });
+
+  it("generates a sitemap on the primary domain with no private or old-domain URLs", () => {
+    const xml = buildSitemapXml();
+    expect(xml.startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?>")).toBe(true);
+    expect(xml).toContain(`${CANONICAL_ORIGIN}/`);
+    expect(xml).toContain(`${CANONICAL_ORIGIN}/skills/programming`);
+    expect(xml).toContain(`${CANONICAL_ORIGIN}/methodology`);
+    expect(xml).not.toContain("app.navoraedu.com");
+    for (const privatePath of ["/dashboard", "/results", "/roadmap", "/saved"]) {
+      expect(xml).not.toContain(`${CANONICAL_ORIGIN}${privatePath}`);
+    }
   });
 
   it("builds unique metadata for every career role and university profile", () => {

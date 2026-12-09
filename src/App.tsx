@@ -15,6 +15,7 @@ const Careers = lazy(() => import("./pages/Careers"));
 const Compare = lazy(() => import("./pages/Compare"));
 const Courses = lazy(() => import("./pages/Courses"));
 const Dashboard = lazy(() => import("./pages/Dashboard"));
+const InfoPage = lazy(() => import("./pages/InfoPage"));
 const Mentor = lazy(() => import("./pages/Mentor"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Privacy = lazy(() => import("./pages/Privacy"));
@@ -71,6 +72,9 @@ export default function App() {
             <Route path="mentor" element={<Mentor />} />
             <Route path="blog" element={<Blog />} />
             <Route path="about" element={<About />} />
+            <Route path="contact" element={<InfoPage />} />
+            <Route path="methodology" element={<InfoPage />} />
+            <Route path="sources" element={<InfoPage />} />
             <Route path="privacy" element={<Privacy />} />
             <Route path="terms" element={<Terms />} />
             <Route path="study-abroad" element={<StudyAbroad />} />

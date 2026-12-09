@@ -11,7 +11,19 @@ The app is a Vite SPA deployed as Cloudflare Workers static assets via `wrangler
 | Assets directory | `dist` |
 | Install command | `bun install --frozen-lockfile` |
 
-`wrangler.jsonc` configures `not_found_handling: "single-page-application"` so BrowserRouter deep links work. Choose one canonical public domain (`https://app.navoraedu.com`) and redirect alternate domains to it in Cloudflare.
+`wrangler.jsonc` configures `not_found_handling: "single-page-application"` so BrowserRouter deep links work. The canonical public domain is `https://www.navoraedu.com`.
+
+### 301 redirect from the old domain
+
+Cloudflare `_redirects` rules match paths, not hostnames, so the `app.navoraedu.com` → `www.navoraedu.com` redirect must be configured in the Cloudflare dashboard:
+
+1. Open **Cloudflare Dashboard → navoraedu.com → Rules → Redirect Rules**.
+2. Create a rule with **When incoming requests match**: `Hostname equals app.navoraedu.com`.
+3. Set **Then redirect to**: `https://www.navoraedu.com` with **Preserve query string** enabled and status **301**.
+4. Ensure the `app` DNS record is proxied so the redirect rule can run, and confirm the `www` record serves the Worker.
+5. Keep the custom domain `www.navoraedu.com` as the primary/Worker route; do not add a rule that redirects `www` back to `app`.
+
+Do not add duplicate domain-level rules in `_redirects`; they will not work for hostname matching.
 
 Add these public build environment variables in Cloudflare:
 
@@ -29,7 +41,7 @@ Do not add `GEMINI_API_KEY` or `SUPABASE_SERVICE_ROLE_KEY` to Cloudflare build v
    ```
 3. Set function secrets:
    ```bash
-   supabase secrets set GEMINI_API_KEY=... ALLOWED_ORIGIN=https://app.navoraedu.com
+   supabase secrets set GEMINI_API_KEY=... ALLOWED_ORIGIN=https://www.navoraedu.com
    ```
 4. Optionally set `GEMINI_MODEL` (defaults to `gemini-2.5-flash`).
 5. Deploy the function:

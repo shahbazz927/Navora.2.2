@@ -50,7 +50,7 @@ export function MatchesSubView({
         </p>
         <Link
           to="/assessment"
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#172C4B]"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#1054C4]"
         >
           Take Assessment <ArrowRight className="h-4 w-4" />
         </Link>
@@ -176,7 +176,7 @@ export function MatchesSubView({
                       <button
                         type="button"
                         onClick={() => onSelectCareer(rec)}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#0B1729] px-3.5 py-1.5 text-xs font-semibold text-white transition duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#172C4B] active:scale-[0.97]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#1466E8] px-3.5 py-1.5 text-xs font-semibold text-white transition duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#1054C4] active:scale-[0.97]"
                       >
                         Full Report <ChevronRight className="h-3.5 w-3.5" />
                       </button>
@@ -289,7 +289,7 @@ export function RoadmapSubView() {
         </p>
         <Link
           to="/assessment"
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#172C4B]"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#1054C4]"
         >
           Take Assessment <ArrowRight className="h-4 w-4" />
         </Link>
@@ -391,7 +391,7 @@ export function SkillGapsSubView({ gaps }: { gaps: SkillGapItem[] }) {
         </p>
         <Link
           to="/assessment"
-          className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#172C4B]"
+          className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#1054C4]"
         >
           Take Assessment <ArrowRight className="h-4 w-4" />
         </Link>
@@ -795,7 +795,7 @@ export function CareerMentorSubView() {
               setBookingMounted(true);
               setBookingOpen(true);
             }}
-            className="inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-5 py-2.5 text-xs font-semibold text-white transition duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#172C4B] active:scale-[0.97]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-5 py-2.5 text-xs font-semibold text-white transition duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#1054C4] active:scale-[0.97]"
           >
             <Video className="h-4 w-4" /> Book Free 15-Min Call
           </button>
@@ -1094,7 +1094,7 @@ export function SettingsSubView({ onOpenAuth }: { onOpenAuth: () => void }) {
             {!user.isGuest ? (
               <button
                 type="submit"
-                className="rounded-full bg-[#0B1729] px-5 py-2.5 text-xs font-semibold text-white transition duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#172C4B] active:scale-[0.97]"
+                className="rounded-full bg-[#1466E8] px-5 py-2.5 text-xs font-semibold text-white transition duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#1054C4] active:scale-[0.97]"
               >
                 Save Preferences
               </button>
@@ -1102,7 +1102,7 @@ export function SettingsSubView({ onOpenAuth }: { onOpenAuth: () => void }) {
               <button
                 type="button"
                 onClick={onOpenAuth}
-                className="rounded-full bg-[#0B1729] px-5 py-2.5 text-xs font-semibold text-white transition duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#172C4B] active:scale-[0.97]"
+                className="rounded-full bg-[#1466E8] px-5 py-2.5 text-xs font-semibold text-white transition duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#1054C4] active:scale-[0.97]"
               >
                 Sign In / Create Account
               </button>

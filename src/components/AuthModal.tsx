@@ -256,7 +256,7 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-full bg-[#0B1729] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white transition hover:bg-[#162948] disabled:opacity-60"
+                className="w-full rounded-full bg-[#1466E8] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white transition hover:bg-[#1054C4] disabled:opacity-60"
               >
                 {submitting ? "Sending recovery link…" : "Send Recovery Link"}
               </button>
@@ -467,7 +467,7 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={submitting || (mode === "signup" && !agreed)}
-                className="mt-1 w-full rounded-full bg-[#0B1729] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white transition hover:bg-[#162948] disabled:opacity-60"
+                className="mt-1 w-full rounded-full bg-[#1466E8] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white transition hover:bg-[#1054C4] disabled:opacity-60"
               >
                 {submitting
                   ? "Please wait…"

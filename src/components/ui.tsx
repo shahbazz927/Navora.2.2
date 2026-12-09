@@ -11,12 +11,12 @@ const base =
 
 const variants: Record<Variant, string> = {
   primary:
-    "bg-ink text-paper shadow-[0_1px_2px_rgba(11,23,41,0.08)] hover:bg-accent-strong hover:shadow-[0_6px_16px_-6px_rgba(16,84,196,0.36)] active:bg-ink",
+    "bg-[#1466E8] text-white shadow-[0_1px_2px_rgba(20,102,232,0.16)] hover:bg-[#1054C4] hover:shadow-[0_8px_18px_-6px_rgba(20,102,232,0.4)] active:bg-[#1054C4]",
   secondary:
-    "border border-line-strong bg-paper text-ink hover:border-ink/25 hover:bg-mist/80 active:bg-mist",
-  ghost: "text-ink-soft hover:bg-mist hover:text-ink active:bg-mist",
+    "border border-[#1466E8] bg-paper text-[#1466E8] hover:bg-[#F0F6FF] active:bg-[#E6F0FF]",
+  ghost: "text-[#1466E8] hover:text-[#1054C4] hover:bg-[#F0F6FF] active:bg-[#E6F0FF]",
   accent:
-    "bg-accent text-paper shadow-[0_1px_2px_rgba(20,102,232,0.16)] hover:bg-accent-strong hover:shadow-[0_8px_18px_-6px_rgba(20,102,232,0.4)] active:bg-accent-strong",
+    "bg-[#1466E8] text-white shadow-[0_1px_2px_rgba(20,102,232,0.16)] hover:bg-[#1054C4] hover:shadow-[0_8px_18px_-6px_rgba(20,102,232,0.4)] active:bg-[#1054C4]",
   inverse: "border border-paper/20 bg-transparent text-paper hover:bg-paper/10 active:bg-paper/15",
 };
 
@@ -241,5 +241,18 @@ export function EmptyState({
 export function Skeleton({ className }: { className?: string }) {
   return (
     <div aria-hidden="true" className={cn("skeleton-shimmer rounded-card", className)} />
+  );
+}
+
+export function Toast({ message }: { message: string | null }) {
+  if (!message) return null;
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-md rounded-card bg-[#0B1729] px-4 py-3 text-center text-sm text-white shadow-overlay lg:bottom-6"
+    >
+      {message}
+    </div>
   );
 }

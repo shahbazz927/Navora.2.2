@@ -144,7 +144,7 @@ export function MentorCarousel({ onBookCall }: MentorCarouselProps) {
                     <button
                       type="button"
                       onClick={onBookCall}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#162948] active:scale-[0.98]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1054C4] active:scale-[0.98]"
                     >
                       <span>{slide.actionLabel}</span>
                       <ArrowRight className="h-4 w-4" />
@@ -152,7 +152,7 @@ export function MentorCarousel({ onBookCall }: MentorCarouselProps) {
                   ) : (
                     <Link
                       to={slide.href || "/mentor"}
-                      className="inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#162948] active:scale-[0.98]"
+                      className="inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-[#1054C4] active:scale-[0.98]"
                     >
                       <span>{slide.actionLabel}</span>
                       <ArrowRight className="h-4 w-4" />

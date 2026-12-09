@@ -91,7 +91,7 @@ export function NavoraProModal({ isOpen, onClose }: NavoraProModalProps) {
               >
                 <X className="h-4 w-4" />
               </button>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0B1729] px-3 py-1 text-[11px] font-semibold text-white">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#1466E8] px-3 py-1 text-[11px] font-semibold text-white">
             <Sparkles className="h-3 w-3" /> NAVORA Pro
           </span>
           <h2 className="mt-3 text-[21px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">Deeper Human Mentorship &amp; Planning</h2>
@@ -147,7 +147,7 @@ export function NavoraProModal({ isOpen, onClose }: NavoraProModalProps) {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full rounded-full bg-[#0B1729] py-2.5 text-[15px] font-semibold tracking-[-0.007em] text-white hover:bg-[#172C49] disabled:opacity-60"
+                className="w-full rounded-full bg-[#1466E8] py-2.5 text-[15px] font-semibold tracking-[-0.007em] text-white hover:bg-[#1054C4] disabled:opacity-60"
               >
                 {saving ? "Recording interest…" : "Join NAVORA Pro Waitlist (No Charge)"}
               </button>

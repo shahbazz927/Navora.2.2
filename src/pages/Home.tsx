@@ -314,9 +314,9 @@ export default function Home() {
               </div>
 
               <h1 className="mt-4 text-[48px] xl:text-[64px] font-semibold leading-[1.08] tracking-[-0.03em] text-[#0B1729]">
-                <span className="block overflow-hidden py-0.5"><AppleLetterReveal text="Your Future." immediate delay={0.05} /></span>
-                <span className="block overflow-hidden py-0.5"><AppleLetterReveal text="Your Path." immediate delay={0.18} className="italic text-[#1466E8]" /></span>
-                <span className="block overflow-hidden py-0.5"><AppleLetterReveal text="Your Next Step." immediate delay={0.31} /></span>
+                <span className="block overflow-hidden py-1 -my-1"><AppleLetterReveal text="Your Future." immediate delay={0.05} /></span>
+                <span className="block overflow-hidden py-1 -my-1"><AppleLetterReveal text="Your Path." immediate delay={0.18} className="italic text-[#1466E8]" /></span>
+                <span className="block overflow-hidden py-1 -my-1"><AppleLetterReveal text="Your Next Step." immediate delay={0.31} /></span>
               </h1>
 
               <AppleParagraph immediate delay={0.32} className="mt-4 max-w-[460px] text-[16px] lg:text-[17px] font-normal leading-[1.6] text-[#243958]">
@@ -359,7 +359,7 @@ export default function Home() {
           <div className="relative min-h-[395px] pb-7 pt-2 sm:min-h-[440px] lg:hidden">
             {/* Student Photography positioned right & bottom-right showing both boy and girl */}
             <div
-              className="pointer-events-none absolute bottom-0 right-[-5%] top-[74px] w-[88%] select-none overflow-hidden sm:right-[-2%] sm:top-[36px] sm:w-[74%]"
+              className="pointer-events-none absolute bottom-0 right-[-5%] top-[74px] w-[72%] select-none overflow-hidden sm:right-[-2%] sm:top-[36px] sm:w-[68%]"
               style={{
                 maskImage: "linear-gradient(to right, transparent 0%, black 32%)",
                 WebkitMaskImage: "linear-gradient(to right, transparent 0%, black 32%)",
@@ -380,12 +380,12 @@ export default function Home() {
             </div>
 
             {/* Foreground Text & Buttons */}
-            <div className="relative z-10 max-w-[58%] sm:max-w-[56%]">
+            <div className="relative z-10 max-w-[58%] rounded-2xl bg-white/95 p-3 shadow-sm backdrop-blur-sm sm:max-w-[56%]">
               <div className="inline-flex items-center whitespace-nowrap rounded-full border border-[#C5DDFC] bg-[#DAEAFE]/95 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.08em] text-[#1D365D]">
                 Education • Career • A Brighter Tomorrow
               </div>
 
-              <h1 className="mt-2.5 text-[34px] sm:text-[42px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0B1729]">
+              <h1 className="mt-2.5 whitespace-nowrap text-[34px] sm:text-[42px] font-semibold leading-[1.08] tracking-[-0.025em] text-[#0B1729]">
                 Your Future.
                 <br />
                 <span className="italic text-[#1466E8]">Your Path</span>.
@@ -444,14 +444,14 @@ export default function Home() {
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:gap-8">
             {/* CARD 1: AI Career Assistant */}
-            <AppleCardReveal delay={0.04} className="h-full">
+            <AppleCardReveal delay={0.04} immediate className="h-full">
               <InteractiveCard
                 size="large"
                 className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#DCE6F5] bg-white p-6 sm:p-8 shadow-[0_10px_30px_-12px_rgba(11,23,41,0.08)] transition-[box-shadow,border-color] duration-200 ease-out hover:border-[#C5D8F5] hover:shadow-[0_20px_42px_-16px_rgba(11,23,41,0.14)]"
               >
                 <div>
                   {/* Generated Editorial Image for AI Assistant */}
-                  <div className="relative mb-6 overflow-hidden rounded-xl border border-[#E2EAF4] aspect-[16/9] shadow-xs">
+                  <div className="relative mb-6 overflow-hidden rounded-xl border border-[#E2EAF4] bg-[#EAF2FE] aspect-[16/9] shadow-xs">
                     <img
                       src="/images/guidance/ai-career-assistant.webp"
                       alt="Young Indian university student using a laptop for AI career guidance"
@@ -506,7 +506,7 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={openAiChat}
-                    className="inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-6 py-3 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-md transition-[transform,background-color,box-shadow] duration-150 hover:bg-[#172C4B] active:scale-[0.97]"
+                    className="inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-6 py-3 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-md transition-[transform,background-color,box-shadow] duration-150 hover:bg-[#1054C4] active:scale-[0.97]"
                   >
                     <span>Start Chatting</span>
                     <ArrowRight className="h-4 w-4" />
@@ -516,14 +516,14 @@ export default function Home() {
             </AppleCardReveal>
 
             {/* CARD 2: Human Career Mentor */}
-            <AppleCardReveal delay={0.12} className="h-full">
+            <AppleCardReveal delay={0.12} immediate className="h-full">
               <InteractiveCard
                 size="large"
                 className="group relative flex h-full flex-col justify-between overflow-hidden rounded-[24px] border border-[#DCE6F5] bg-white p-6 sm:p-8 shadow-[0_10px_30px_-12px_rgba(11,23,41,0.08)] transition-[box-shadow,border-color] duration-200 ease-out hover:border-[#C5D8F5] hover:shadow-[0_20px_42px_-16px_rgba(11,23,41,0.14)]"
               >
                 <div>
                   {/* Generated Editorial Image for Human Mentor */}
-                  <div className="relative mb-6 overflow-hidden rounded-xl border border-[#E2EAF4] aspect-[16/9] shadow-xs">
+                  <div className="relative mb-6 overflow-hidden rounded-xl border border-[#E2EAF4] bg-[#EAF2FE] aspect-[16/9] shadow-xs">
                     <img
                       src="/images/guidance/human-career-mentor.webp"
                       alt="Young Indian student in a one-to-one consultation with a professional career mentor"
@@ -538,7 +538,7 @@ export default function Home() {
                   </div>
 
                   <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#0B1729] text-white shadow-sm">
+                    <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#1466E8] text-white shadow-sm">
                       <Video className="h-6 w-6" />
                     </div>
                     <span className="rounded-full bg-[#ECFDF5] px-3 py-1 text-[12px] font-medium tracking-[0.02em] text-[#15803D] border border-[#BBF7D0]">

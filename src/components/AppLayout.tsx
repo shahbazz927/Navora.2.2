@@ -45,7 +45,7 @@ export function AppLayout() {
     <div className="flex min-h-screen flex-col pb-[calc(3.75rem+env(safe-area-inset-bottom))] lg:pb-0">
       <a
         href="#main"
-        className="fixed left-4 top-4 z-50 -translate-y-24 rounded-control bg-ink px-4 py-2 text-sm font-medium text-paper transition-transform focus:translate-y-0"
+        className="fixed left-4 top-4 z-50 -translate-y-24 rounded-control bg-[#1466E8] px-4 py-2 text-sm font-medium text-white transition-transform focus:translate-y-0"
       >
         Skip to content
       </a>

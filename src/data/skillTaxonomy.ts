@@ -519,7 +519,7 @@ export const SKILL_PROFILES: SkillProfile[] = [
   },
   {
     id: "verbal-communication",
-    name: "Verbal Communication",
+    name: "English speaking",
     category: "Communication Skills",
     learningStage: "Foundation",
     definition: "Explaining ideas clearly and listening accurately in spoken conversation.",
@@ -749,7 +749,7 @@ export const SKILL_PROFILES: SkillProfile[] = [
   },
   {
     id: "project-portfolio",
-    name: "Project Practice",
+    name: "Live project",
     category: "Professional Skills",
     learningStage: "Foundation",
     definition: "Taking a piece of work from a defined question to a completed, explainable outcome.",

@@ -751,7 +751,7 @@ export default function StudyAbroad() {
           </h1>
           <p className="mt-3 max-w-2xl leading-7 text-[#52627C]">
             {uniCountry === "all"
-              ? `Browse ${UNIVERSITIES.length} institutions across ${COUNTRIES.length} destinations. Tuition, entry and scholarship details appear only where the source record published them.`
+              ? `Browse ${UNIVERSITIES.length} institutions across ${COUNTRIES.length} destinations. Tuition, entry and scholarship details appear only where the official listing published them.`
               : `Showing ${filteredUniversities.length} institutions in ${countryName(uniCountry)}. Select any university for admissions, programs and campus details.`}
           </p>
           {uniCountry !== "all" ? (
@@ -1172,7 +1172,7 @@ export default function StudyAbroad() {
                 <button
                   type="button"
                   onClick={() => setShowScholarships(true)}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm transition-[transform,background-color] duration-150 ease-out hover:bg-[#1a2d4b] active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-6 py-3 text-xs sm:text-sm font-semibold text-white shadow-sm transition-[transform,background-color] duration-150 ease-out hover:bg-[#1054C4] active:scale-[0.98]"
                 >
                   <span>Explore Scholarships</span>
                   <ArrowRight className="h-3.5 w-3.5 stroke-[2.2]" aria-hidden="true" />
@@ -1431,7 +1431,7 @@ export default function StudyAbroad() {
               <button
                 type="button"
                 onClick={() => openCountryUniversities(selectedCountry.id)}
-                className="rounded-full bg-[#0B1729] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1a2d4b]"
+                className="rounded-full bg-[#1466E8] px-4 py-2 text-xs font-semibold text-white shadow-xs hover:bg-[#1054C4]"
               >
                 Browse {selectedCountry.name} Directory
               </button>
@@ -1502,7 +1502,7 @@ export default function StudyAbroad() {
                   onClick={() => setScholarshipFilter(tab.id)}
                   className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                     scholarshipFilter === tab.id
-                      ? "bg-[#0B1729] text-white"
+                      ? "bg-[#1466E8] text-white"
                       : "bg-[#F5F7FA] text-[#52627C] hover:text-[#0B1729]"
                   }`}
                 >

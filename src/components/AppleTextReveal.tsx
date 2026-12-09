@@ -101,7 +101,7 @@ export function AppleLetterReveal({
   return (
     <span className={`inline-flex flex-wrap ${className}`}>
       {letters.map((char, i) => (
-        <span key={`${char}-${i}`} className="overflow-hidden inline-block py-1 -my-1">
+        <span key={`${char}-${i}`} className="overflow-hidden inline-block py-1 -my-1 px-4 -mx-4">
           <motion.span
             initial={{ y: "105%", opacity: 0 }}
             animate={immediate ? { y: "0%", opacity: 1 } : undefined}
@@ -215,6 +215,7 @@ interface AppleCardRevealProps {
   children: React.ReactNode;
   className?: string;
   delay?: number;
+  immediate?: boolean;
 }
 
 /**
@@ -224,6 +225,7 @@ export function AppleCardReveal({
   children,
   className = "",
   delay = 0,
+  immediate = false,
 }: AppleCardRevealProps) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -234,8 +236,9 @@ export function AppleCardReveal({
   return (
     <motion.div
       initial={{ y: 18, opacity: 0, scale: 0.985 }}
-      whileInView={{ y: 0, opacity: 1, scale: 1 }}
-      viewport={VIEWPORT_ONCE}
+      animate={immediate ? { y: 0, opacity: 1, scale: 1 } : undefined}
+      whileInView={!immediate ? { y: 0, opacity: 1, scale: 1 } : undefined}
+      viewport={!immediate ? VIEWPORT_ONCE : undefined}
       transition={{
         duration: DURATIONS.section,
         delay,

@@ -7,7 +7,9 @@
   "description": "NAVORA — Navigate Your Future. Career guidance SaaS.",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
+    "prebuild": "tsx scripts/build-sitemap.ts",
     "build": "vite build",
+    "build:sitemap": "tsx scripts/build-sitemap.ts",
     "preview": "vite preview",
     "deploy": "wrangler deploy",
     "clean": "rm -rf dist",

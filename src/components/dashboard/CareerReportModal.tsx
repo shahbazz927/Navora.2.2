@@ -267,7 +267,7 @@ function CareerReportModalContent({
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
                 saved
                   ? "border border-[#BBF7D0] bg-[#ECFDF5] text-[#15803D]"
-                  : "bg-[#0B1729] text-white hover:bg-[#172B49]"
+                  : "bg-[#1466E8] text-white hover:bg-[#1054C4]"
               }`}
             >
               {saved ? <Check className="h-3.5 w-3.5" /> : <Bookmark className="h-3.5 w-3.5" />}

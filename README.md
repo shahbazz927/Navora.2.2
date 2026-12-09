@@ -69,7 +69,7 @@ and the AI mentor.
 | `VITE_SUPABASE_ANON_KEY` | `.env.local` / Cloudflare build | No, guest mode works without it. |
 | `GEMINI_API_KEY` | Supabase function secret | Yes, for the AI mentor. |
 | `GEMINI_MODEL` | Supabase function secret | No, defaults to `gemini-2.5-flash`. |
-| `ALLOWED_ORIGIN` | Supabase function secret | Recommended (`https://app.navoraedu.com`). |
+| `ALLOWED_ORIGIN` | Supabase function secret | Recommended (`https://www.navoraedu.com`). |
 
 Never put `GEMINI_API_KEY` or `SUPABASE_SERVICE_ROLE_KEY` in a `VITE_` variable or commit them.
 Anything prefixed with `VITE_` is shipped to the browser.
@@ -78,7 +78,7 @@ Anything prefixed with `VITE_` is shipped to the browser.
 
 1. Create a new Supabase project. Do not reuse an old untrusted project.
 2. Apply migrations `supabase/migrations/0001_core.sql` through `0007_claim_ai_usage.sql` via `supabase db push`.
-3. Set server-side secrets: `supabase secrets set GEMINI_API_KEY=... ALLOWED_ORIGIN=https://app.navoraedu.com`.
+3. Set server-side secrets: `supabase secrets set GEMINI_API_KEY=... ALLOWED_ORIGIN=https://www.navoraedu.com`.
 4. Deploy the edge function: `supabase functions deploy ai-mentor`.
 5. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` to `.env.local` and restart Vite.
 

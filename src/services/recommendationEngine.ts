@@ -21,6 +21,7 @@ import {
   SIGNAL_EXPANSIONS,
   SKILL_EXPANSIONS,
 } from "./roleBlueprints.ts";
+import { displaySkillName } from "./skillIntelligence.ts";
 
 const FULL_YEAR_ORDER: YearStageId[] = [
   "first_year",
@@ -205,7 +206,7 @@ function recommendedLearningAction(skill: string, jobRole: string, yearStage?: Y
   if (/communication|speaking|leadership|sales|customer/.test(lower)) {
     return `${stagePrefix} practice 3 structured case/interview answers aloud and present one project to a mentor or peer group.`;
   }
-  return `${stagePrefix} complete a focused practical exercise or proof project demonstrating ${skill} for ${jobRole}.`;
+  return `${stagePrefix} complete a focused practical exercise or proof project demonstrating ${displaySkillName(skill)} for ${jobRole}.`;
 }
 
 function buildRoleSkillGaps(
@@ -256,10 +257,10 @@ function buildRoleSkillGaps(
     const priority: SkillGapPriority =
       isCore && idx < 2 ? "High Priority" : isCore || idx < 3 ? "Medium Priority" : "Low Priority";
     return {
-      skill,
+      skill: displaySkillName(skill),
       priority,
       currentGap: matchingSkills.length
-        ? `Not yet evidenced alongside your current strengths (${matchingSkills.slice(0, 2).join(", ")}).`
+        ? `Not yet evidenced alongside your current strengths (${matchingSkills.slice(0, 2).map(displaySkillName).join(", ")}).`
         : `Not currently selected in your active skill set for ${job.role}.`,
       whyMatters: `${blueprint.whyPrefix} (${job.role} · ${job.sector}).`,
       recommendedAction: recommendedLearningAction(skill, job.role, profile.yearStage),
@@ -574,7 +575,7 @@ function withNextSteps(profile: AssessmentProfile) {
       steps.push(`Keep ${rec.job.role} on your roadmap target list for ${stageName(rec.job.min_year)}.`);
     }
 
-    const gaps = rec.missingSkills.slice(0, 2);
+    const gaps = rec.missingSkills.slice(0, 2).map(displaySkillName);
     if (gaps.length) steps.push(`Build ${gaps.join(" and ")} through one structured proof project.`);
 
     if (selectedExams.length) {
@@ -645,8 +646,8 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
   if (!experienceAsked) excludedBuckets.push("Experience (not asked in First Year)");
   if (!examAsked) excludedBuckets.push("Entrance Exams (skipped because your answers did not indicate an exam track)");
   const normalizationNote = excludedBuckets.length
-    ? `ActiveMax = ${activeMax} pts (excluded unasked: ${excludedBuckets.join("; ")}). Explicit "None yet" or "Not sure" answers score 0 while keeping their question points in ActiveMax.`
-    : `ActiveMax = ${activeMax} pts (all 7 scoring signals were asked). Explicit "None yet" or "Not sure" answers score 0 while keeping their question points in ActiveMax.`;
+    ? `Only the questions you were shown are counted. ${excludedBuckets.join(" and ")} were skipped, so they do not lower your score. If you chose "None yet" or "Not sure", that answer scores 0 but the question still counts.`
+    : `All seven scoring areas were asked. If you chose "None yet" or "Not sure", that answer scores 0 but the question still counts.`;
 
   const courseSpecs = courseSpecializationTokens(degree.id, profile.course);
   const expandedGoals = expandTerms(profile.goals, SIGNAL_EXPANSIONS);
@@ -795,7 +796,7 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
         max: interestWeight,
         matched: interestMatched,
         detail: profile.confirmedEmptyBuckets?.interest
-          ? `Selected "Not sure yet" — 0/${interestWeight} included in ActiveMax`
+          ? `Selected "Not sure yet" — 0/${interestWeight} counted in your score`
           : primaryMatchedInterests.length
             ? `Primary interest alignment (${interestPoints}/${interestWeight})`
             : adjacentMatchedInterests.length
@@ -809,7 +810,7 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
         max: skillWeight,
         matched: matchingSkills,
         detail: profile.confirmedEmptyBuckets?.skill
-          ? `Selected "None yet" — 0/${skillWeight} included in ActiveMax`
+          ? `Selected "None yet" — 0/${skillWeight} counted in your score`
           : `${coreMatched.length}/${coreSkillCoverage.total} core skills · ${supportingMatched.length}/${supportTotal} supporting`,
       },
       {
@@ -835,9 +836,9 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
         max: expWeight,
         matched: experienceMatched,
         detail: !experienceAsked
-          ? "Not asked at this stage — excluded from ActiveMax"
+          ? "Not asked at this stage — not counted in your score"
           : profile.confirmedEmptyBuckets?.experience
-            ? `Selected "None yet" — 0/${expWeight} included in ActiveMax`
+            ? `Selected "None yet" — 0/${expWeight} counted in your score`
             : experienceMatched.length
               ? `Evidenced by ${experienceMatched.slice(0, 2).join(", ")}`
               : `No practical proof recorded yet (0/${expWeight})`,
@@ -849,9 +850,9 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
         max: examWeight,
         matched: examScore.matched,
         detail: !examAsked
-          ? "Not asked for your current goal — excluded from ActiveMax"
+          ? "Not asked for your current goal — not counted in your score"
           : profile.confirmedEmptyBuckets?.exam
-            ? `Selected "None yet" — 0/${examWeight} included in ActiveMax`
+            ? `Selected "None yet" — 0/${examWeight} counted in your score`
             : examScore.relevanceLevel === "direct"
               ? `Direct exam match: ${examScore.matched.join(", ")} (${examPoints}/${examWeight})`
               : examScore.relevanceLevel === "adjacent"
@@ -913,7 +914,7 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
       licenseCaveat;
 
     const strengths = unique([
-      ...matchingSkills.map((s) => `Active skill: ${s}`),
+      ...matchingSkills.map((s) => `Active skill: ${displaySkillName(s)}`),
       ...experienceMatched.slice(0, 2).map((e) => `Practical proof: ${e}`),
       ...expandedSpecMatched.slice(0, 1).map((sp) => `Track alignment: ${sp}`),
     ]);
@@ -938,21 +939,23 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
       );
     }
     if (missingSkills.length) {
-      missingQualifications.push(`Build core skills: ${missingSkills.slice(0, 3).join(", ")}`);
+      missingQualifications.push(
+        `Build core skills: ${missingSkills.slice(0, 3).map(displaySkillName).join(", ")}`,
+      );
     }
 
     const readinessSummary = wrongLicense
       ? `Not eligible from ${profile.course}: requires a dedicated ${job.spec_tags.join(" / ")} clinical qualification.`
       : !eligible
-        ? `Opens from ${stageName(job.min_year)} while you are in ${stageName(effectiveYearStage ?? "an earlier stage")}.${missingSkills.length ? ` Build ${missingSkills.slice(0, 2).join(" and ")} in the meantime.` : ""}`
+        ? `Opens from ${stageName(job.min_year)} while you are in ${stageName(effectiveYearStage ?? "an earlier stage")}.${missingSkills.length ? ` Build ${missingSkills.slice(0, 2).map(displaySkillName).join(" and ")} in the meantime.` : ""}`
         : missingCoreCount === 0
           ? "Education stage and core role skills are covered; focus on applications and interview proof. Fit % reflects profile alignment, not guaranteed hiring."
-          : `You meet the ${stageName(effectiveYearStage ?? "")} education stage requirement. Complete proof in ${missingSkills.slice(0, 2).join(" and ")} to strengthen application readiness.`;
+          : `You meet the ${stageName(effectiveYearStage ?? "")} education stage requirement. Complete proof in ${missingSkills.slice(0, 2).map(displaySkillName).join(" and ")} to strengthen application readiness.`;
 
     const futurePotentialNote = wrongLicense
       ? `Better suited only if you pursue an accredited ${job.spec_tags.join(" / ")} qualification.`
       : !eligible
-        ? `${score >= 75 ? "High" : "Solid"} future career target once you reach ${stageName(job.min_year)}${missingSkills.length ? ` and build ${missingSkills.slice(0, 2).join(", ")}` : ""}.`
+        ? `${score >= 75 ? "High" : "Solid"} future career target once you reach ${stageName(job.min_year)}${missingSkills.length ? ` and build ${missingSkills.slice(0, 2).map(displaySkillName).join(", ")}` : ""}.`
         : `${score >= 75 ? "Strong" : "Viable"} current-stage direction based on your answers (scores measure alignment, not guaranteed offers).`;
 
     return {
@@ -965,7 +968,7 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
       skillsToDevelop,
       whyMatches,
       relevantInterests: interestMatched.length ? interestMatched : primaryTargets.slice(0, 2),
-      relevantSkills: unique([...matchingSkills, ...missingSkills.slice(0, 3)]),
+      relevantSkills: unique([...matchingSkills, ...missingSkills.slice(0, 3)].map(displaySkillName)),
       stageSuitability: stageFit.suitabilityText,
       strengths,
       eligible,
@@ -1015,9 +1018,9 @@ export function recommend(bank: QuestionBank, profile: AssessmentProfile): Recom
     futureRoles: futureDecorated,
     totalEligible: rankedDecorated.length,
     totalRoles: scored.length,
-    skillGaps,
+    skillGaps: skillGaps.map(displaySkillName),
     prioritySkillGaps,
-    keySkills,
+    keySkills: keySkills.map(displaySkillName),
     confidence: confidenceAssessment,
     activeMax,
     normalizationNote,

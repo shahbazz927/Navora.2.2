@@ -241,7 +241,7 @@ function assessmentMain(): string {
     "<li>Answer the stage-specific questions.</li>",
     "<li>Review explainable career matches and a six-month action roadmap.</li>",
     "</ol>",
-    `<p>The assessment draws on ${questionBank.degrees.length} degree families and ${questionBank.jobLibrary.length} career roles from NAVORA's structured source library.</p>`,
+    `<p>The assessment draws on ${questionBank.degrees.length} degree families and ${questionBank.jobLibrary.length} career roles from NAVORA's career library.</p>`,
     `<p>${a("/careers", "Explore the career library")} · ${a("/courses", "Explore courses")} · ${a("/mentor", "Talk to a mentor")}</p>`,
     "</section>",
   ].join("\n");
@@ -312,8 +312,8 @@ function careerDetailMain(job: PrerenderJob): string {
     ]),
     "</section>",
     "<section>",
-    "<h2>Signals from the source library</h2>",
-    "<p>The source record lists these tags. It does not include a long role description, so this page does not invent one.</p>",
+    "<h2>Role tags</h2>",
+    "<p>These tags describe the role and how it matches your interests and goals.</p>",
     "<h3>Specializations</h3>",
     ul(job.spec_tags),
     "<h3>Goals</h3>",
@@ -530,7 +530,7 @@ function universityDetailMain(university: University): string {
             ? `<section><h2>Scholarships</h2>${ul(university.scholarships)}</section>`
             : "",
         ].join("\n")
-      : "<section><p>The source record for this institution lists only its name, location, ownership and website. No program, tuition or scholarship data has been published for it yet — open the official website to confirm current details.</p></section>",
+      : "<section><p>The official listing for this institution lists only its name, location, ownership and website. No program, tuition or scholarship data has been published for it yet — open the official website to confirm current details.</p></section>",
     sourceUrls.length
       ? `<section><h2>Sources</h2><ul>${sourceUrls
           .map(
@@ -811,6 +811,101 @@ function skillsMain(): string {
   ].join("\n");
 }
 
+function contactMain(): string {
+  return [
+    "<section>",
+    "<h1>Contact NAVORA</h1>",
+    "<p>Questions about the assessment, saved reports, mentorship, privacy, or a page that looks wrong? Write to the NAVORA guidance team.</p>",
+    "</section>",
+    "<section>",
+    "<h2>Email the guidance team</h2>",
+    `<p>Write to <a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a> and include the email address on your account, the page or assessment stage involved, and a short description of the issue.</p>`,
+    "</section>",
+    "<section>",
+    "<h2>Privacy and data requests</h2>",
+    `<p>You can ask for access to, correction of, or deletion of your account and associated records from your registered email address. Read the ${a("/privacy", "privacy policy")} for details.</p>`,
+    "</section>",
+    "<section>",
+    "<h2>Mentor requests</h2>",
+    `<p>To request a free introductory mentor call or a written question review, use the ${a("/mentor", "mentor page")} so your preferred slot and topic are recorded.</p>`,
+    "</section>",
+    "<section>",
+    "<h2>Corrections</h2>",
+    `<p>If a salary range, eligibility stage, university detail, or study-abroad figure looks out of date, send the page link and the official source you are comparing against. See the ${a("/sources", "sources and accuracy policy")}.</p>`,
+    "</section>",
+    "<section>",
+    "<h2>Before you write</h2>",
+    "<p>NAVORA provides educational guidance, not admission, visa, legal, or financial guarantees. For application deadlines or visa rules, confirm directly with the official university or government portal.</p>",
+    "</section>",
+  ].join("\n");
+}
+
+function methodologyMain(): string {
+  return [
+    "<section>",
+    "<h1>Career recommendation methodology</h1>",
+    "<p>NAVORA uses a stage-aware, rule-based assessment. The goal is to explain why a role appears in your results, not to promise an outcome.</p>",
+    "</section>",
+    "<section>",
+    "<h2>What the assessment does</h2>",
+    "<p>You choose your education stage, share your stream or degree context, and answer questions about interests, goals, skills, experience, and entrance-exam plans. NAVORA compares those answers with a curated library of degree families, career roles, and role skill expectations, then ranks roles that fit your current stage.</p>",
+    "</section>",
+    "<section>",
+    "<h2>The six scored signals</h2>",
+    "<p>The 100-point allocation is split across interest, skills, goal alignment, specialization fit, education-stage fit, experience, and entrance-exam alignment. Experience and entrance exams count only when they are relevant to your stage and goal.</p>",
+    ul([
+      "Interest - 30 points",
+      "Skills - 25 points",
+      "Goal and specialization fit - 25 points",
+      "Education-stage fit - 10 points",
+      "Experience - 5 points",
+      "Entrance-exam alignment - 5 points",
+    ]),
+    "</section>",
+    "<section>",
+    "<h2>How the score is calculated</h2>",
+    "<p>Only the questions you were actually shown count toward your score. Explicit answers such as \"None yet\" or \"Not sure\" earn zero for that signal but still count in the total.</p>",
+    "<p>The result is a fit percentage plus a confidence level. Confidence reflects how much relevant information your answers provided; it does not measure how likely you are to be hired.</p>",
+    "</section>",
+    "<section>",
+    "<h2>What NAVORA does not do</h2>",
+    "<p>NAVORA does not guarantee admission, placement, salary, visa approval, or scholarship awards. It does not sell rankings and does not accept payment to move a role higher in your results.</p>",
+    `<p>Use the results as a structured starting point for your own research and conversations. See the ${a("/sources", "sources and accuracy policy")} and ${a("/terms", "Terms of Use")}.</p>`,
+    "</section>",
+  ].join("\n");
+}
+
+function sourcesMain(): string {
+  return [
+    "<section>",
+    "<h1>Information sources and accuracy policy</h1>",
+    "<p>NAVORA separates its own structured guidance from facts that must be verified on official external sources.</p>",
+    "</section>",
+    "<section>",
+    "<h2>Career and course information</h2>",
+    "<p>Career roles, degree families, specializations, and skill expectations come from NAVORA's curated career library. The library is fixed rather than a live job feed, so it may not reflect every current opening.</p>",
+    "<p>Salary ranges are planning bands, not offers. Entry-stage labels describe the typical academic stage for a pathway, not a guarantee that every employer hires at that stage.</p>",
+    "</section>",
+    "<section>",
+    "<h2>Study-abroad information</h2>",
+    "<p>Country guides link to official government sources, and university profiles link to official institution pages. Figures such as tuition, living costs, visa proof-of-funds requirements, and post-study work rules change over time.</p>",
+    "<p>Where a verification date is shown, treat older details as a starting point and confirm the current rule on the linked official portal before applying or making financial commitments.</p>",
+    "</section>",
+    "<section>",
+    "<h2>Skills and roadmap content</h2>",
+    "<p>Skill definitions, practical exercises, and roadmap actions are authored by NAVORA as educational guidance. They are not accredited course syllabi or professional certifications.</p>",
+    "</section>",
+    "<section>",
+    "<h2>AI career assistant</h2>",
+    "<p>The optional AI assistant uses a third-party language model. It can misunderstand a question or produce an incorrect detail. Use it for brainstorming and explanation, and verify important facts on official sources.</p>",
+    "</section>",
+    "<section>",
+    "<h2>Corrections and feedback</h2>",
+    `<p>If you find an error, email <a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a> with the page link, the current wording, and the official source that should replace it.</p>`,
+    "</section>",
+  ].join("\n");
+}
+
 function privateMain(): string {
   return [
     "<section>",
@@ -858,6 +953,12 @@ export function renderPrerenderedBody(pathname: string): string {
       return pageShell(blogMain());
     case "/about":
       return pageShell(aboutMain());
+    case "/contact":
+      return pageShell(contactMain());
+    case "/methodology":
+      return pageShell(methodologyMain());
+    case "/sources":
+      return pageShell(sourcesMain());
     case "/privacy":
       return pageShell(privacyMain());
     case "/terms":

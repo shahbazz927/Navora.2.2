@@ -5,6 +5,7 @@ import path from 'path';
 import {defineConfig} from 'vite';
 import {
   buildCareerDetailSeo,
+  buildRouteJsonLd,
   buildSkillDetailSeo,
   buildUniversityDetailSeo,
   OG_IMAGE_ALT,
@@ -20,6 +21,7 @@ import {
 import {COUNTRIES, UNIVERSITIES} from './src/data/studyAbroad.js';
 import {SKILL_PROFILES} from './src/data/skillTaxonomy.ts';
 import {renderPrerenderedBody} from './src/lib/prerender.ts';
+import {buildSitemapXml} from './src/lib/sitemap.ts';
 
 function escapeHtmlAttr(value: string): string {
   return value
@@ -75,12 +77,22 @@ function writePrerenderedRouteHtml(
   const cleanRoute = routePath.replace(/^\/+|\/+$/g, '');
   const targetDir = path.join(distDir, cleanRoute);
   fs.mkdirSync(targetDir, {recursive: true});
-  const html = baseHtml
+  let html = baseHtml
     .replace(seoBlockRegex, () => renderSeoHeadBlock(meta))
     .replace(
       /<div id="root">\s*<\/div>/,
       () => `<div id="root">${renderPrerenderedBody(routePath)}</div>`,
     );
+
+  const jsonLd = buildRouteJsonLd(meta);
+  if (jsonLd) {
+    const json = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+    html = html.replace(
+      '</head>',
+      `    <script type="application/ld+json" id="navora-route-jsonld">${json}</script>\n  </head>`,
+    );
+  }
+
   fs.writeFileSync(path.join(targetDir, 'index.html'), html, 'utf8');
 }
 
@@ -185,6 +197,8 @@ export default defineConfig(() => {
               meta,
             );
           }
+
+          fs.writeFileSync(path.join(distDir, 'sitemap.xml'), buildSitemapXml(), 'utf8');
         },
       },
     ],

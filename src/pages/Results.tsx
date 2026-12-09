@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { Bookmark, Check, LayoutDashboard } from "lucide-react";
+import { Bookmark, Check, ChevronDown, Info, LayoutDashboard, X } from "lucide-react";
 import { AuthModal } from "../components/AuthModal";
 import { AppleCardReveal, AppleSectionReveal } from "../components/AppleTextReveal";
 import { ResultsPageSkeleton } from "../components/Skeletons";
@@ -12,11 +12,12 @@ import {
   LinkButton,
   ScoreBar,
   SectionHeading,
+  Toast,
 } from "../components/ui";
 import { useApp } from "../context/AppContext";
 import { confidenceBadgeTone, matchCategoryBadgeTone } from "../lib/matchCategory";
 import { formatDate, formatSalary, titleCase } from "../lib/utils";
-import { canonicalSkillIds } from "../services/skillIntelligence";
+import { canonicalSkillIds, displaySkillName } from "../services/skillIntelligence";
 import type {
   AssessmentOutcome,
   AssessmentResult,
@@ -24,6 +25,8 @@ import type {
   ParentAssessmentResult,
   StreamAssessmentResult,
 } from "../types";
+
+const VISIBLE_SCORE_KEYS = new Set(["interest", "skill", "goal_specialization", "stage"]);
 
 function CareerCard({
   rec,
@@ -38,7 +41,28 @@ function CareerCard({
   onSave: () => void;
   onRemove: () => void;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const categoryTone = matchCategoryBadgeTone(rec.matchCategory);
+
+  const missingSkills = [...new Set(rec.missingSkills.map(displaySkillName))];
+  const matchingSkills = [...new Set(rec.matchingSkills.map(displaySkillName))];
+
+  const firstWhySentence =
+    rec.whyMatches.split(". ")[0]?.replace(/\.$/, "").trim() || rec.whyMatches;
+  const shortWhy = [
+    firstWhySentence,
+    missingSkills.length
+      ? `Learn ${missingSkills.slice(0, 2).join(" and ")} to become a strong match.`
+      : null,
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const visibleScores = rec.contributions.filter(
+    (contribution) =>
+      VISIBLE_SCORE_KEYS.has(contribution.key) &&
+      !contribution.detail?.startsWith("Not asked"),
+  );
+  const strengths = matchingSkills.length ? matchingSkills : rec.strengths;
 
   return (
     <AppleCardReveal delay={Math.min(rank - 1, 3) * 0.05}>
@@ -47,109 +71,128 @@ function CareerCard({
         size="large"
         className="card-surface p-6 sm:p-7 hover:border-[#C5D8F5] hover:shadow-lift"
       >
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="min-w-0">
             <p className="eyebrow">Match {rank}</p>
-            <Badge tone={categoryTone}>{rec.matchCategory}</Badge>
-            {rec.confidence ? (
-              <Badge tone={confidenceBadgeTone(rec.confidence)}>{rec.confidence}</Badge>
-            ) : null}
+            <h3 className="mt-1.5 text-[20px] sm:text-[22px] lg:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">
+              {rec.job.role}
+            </h3>
+            <p className="mt-1 text-sm text-ink-mute">
+              {rec.job.sector} · {formatSalary(rec.job.salary_lpa)}
+            </p>
+            <div className="mt-2.5 flex flex-wrap gap-1.5">
+              {missingSkills.length ? (
+                missingSkills.slice(0, 3).map((skill) => (
+                  <Badge key={skill} tone="accent">
+                    {skill}
+                  </Badge>
+                ))
+              ) : (
+                <Badge tone="positive">Core role skills covered</Badge>
+              )}
+            </div>
           </div>
-          <h3 className="mt-1.5 text-[20px] sm:text-[22px] lg:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">{rec.job.role}</h3>
-          <p className="mt-1 text-sm text-ink-mute">
-            {rec.job.sector} · {formatSalary(rec.job.salary_lpa)}
-          </p>
+          <div className="text-right">
+            <p className="text-[26px] sm:text-[28px] font-semibold tabular-nums leading-none tracking-[-0.02em] text-[#0B1729]">
+              {rec.score}%
+            </p>
+            <p className="text-[11px] font-medium text-ink-mute">Career Fit</p>
+            <Badge tone={categoryTone}>{rec.matchCategory}</Badge>
+            <p className="mt-1 text-[11px] text-ink-mute">
+              {rec.eligible ? "Eligible now" : `From ${titleCase(rec.job.min_year)}`}
+            </p>
+          </div>
         </div>
-        <div className="text-right">
-          <p className="text-[26px] sm:text-[28px] font-semibold tabular-nums leading-none tracking-[-0.02em] text-[#0B1729]">
-            {rec.score}%
-          </p>
-          <p className="text-[11px] font-medium text-ink-mute">Career Fit</p>
-          <Badge tone={rec.eligible ? "positive" : "neutral"}>
-            {rec.eligible ? "Eligible Now" : `Future Target · From ${titleCase(rec.job.min_year)}`}
-          </Badge>
-        </div>
-      </div>
 
-      {rec.matchCategory === "Skills to Develop" && rec.categoryReason ? (
-        <div className="mt-4 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3 text-xs leading-5 text-[#92400E]">
-          <strong className="font-semibold text-[#78350F]">Why “Skills to Develop”:</strong>{" "}
-          {rec.categoryReason}
-        </div>
-      ) : null}
-
-      <div className="mt-4 space-y-1.5 rounded-xl bg-[#F5F8FE] px-4 py-3 text-sm leading-6 text-[#1E2F4D]">
-        <p>
-          <strong className="font-semibold text-[#0B1729]">Why this fits ({rec.readinessStatus}):</strong>{" "}
-          {rec.whyMatches}
-        </p>
-        <p className="text-xs leading-5 text-[#52627C]">
-          <strong className="text-[#0B1729]">Eligibility &amp; Readiness:</strong> {rec.readinessSummary}
-          {rec.missingQualifications.length
-            ? ` Required qualifications & steps: ${rec.missingQualifications.join("; ")}.`
-            : ""}
-        </p>
-        <p className="text-xs leading-5 text-[#52627C]">
-          <strong className="text-[#0B1729]">Future Career Potential:</strong> {rec.futurePotentialNote}
-        </p>
-      </div>
-
-      <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-        {rec.contributions.map((contribution) => (
-          <ScoreBar
-            key={contribution.key}
-            label={contribution.label}
-            points={contribution.points}
-            max={contribution.max}
-            detail={contribution.detail}
+        <button
+          type="button"
+          onClick={() => setExpanded((value) => !value)}
+          aria-expanded={expanded}
+          className="mt-4 inline-flex touch-manipulation items-center gap-1.5 rounded-control text-sm font-semibold text-[#1466E8] transition-colors hover:text-[#1054C4] active:scale-[0.98] focus-ring"
+        >
+          {expanded ? "Hide details" : "Details"}
+          <ChevronDown
+            className={`h-4 w-4 transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
+            aria-hidden="true"
           />
-        ))}
-      </div>
+        </button>
 
-      <div className="mt-5 grid gap-4 sm:grid-cols-3">
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-ink-mute">Relevant interests</p>
-          <p className="mt-1 text-sm leading-6 text-ink-soft">
-            {rec.relevantInterests.length ? rec.relevantInterests.join(", ") : "Aligned via degree track"}
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-ink-mute">Your strengths</p>
-          <p className="mt-1 text-sm leading-6 text-ink-soft">
-            {rec.matchingSkills.length
-              ? rec.matchingSkills.join(", ")
-              : rec.strengths[0] ?? "Foundation stage"}
-          </p>
-        </div>
-        <div>
-          <p className="text-xs font-medium uppercase tracking-wide text-ink-mute">Skills to develop</p>
-          <p className="mt-1 text-sm leading-6 text-ink-soft">
-            {rec.missingSkills.length
-              ? rec.missingSkills.slice(0, 3).join(", ")
-              : "Core role skills covered"}
-          </p>
-        </div>
-      </div>
+        {expanded ? (
+          <div className="mt-3 space-y-5">
+            <p className="line-clamp-2 rounded-xl bg-[#F5F8FE] px-4 py-3 text-sm leading-6 text-[#1E2F4D]">
+              <strong className="font-semibold text-[#0B1729]">Why this fits:</strong> {shortWhy}
+            </p>
 
-      <ul className="mt-5 space-y-1.5 border-t border-line pt-4 text-sm leading-6 text-ink-soft">
-        {rec.nextSteps.map((step) => (
-          <li key={step} className="flex gap-2">
-            <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-            {step}
-          </li>
-        ))}
-      </ul>
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              {visibleScores.map((contribution) => (
+                <ScoreBar
+                  key={contribution.key}
+                  label={contribution.label}
+                  points={contribution.points}
+                  max={contribution.max}
+                  detail={contribution.detail}
+                />
+              ))}
+            </div>
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <Button variant={saved ? "secondary" : "primary"} size="sm" onClick={saved ? onRemove : onSave}>
-          {saved ? "Saved" : "Save role"}
-        </Button>
-        <LinkButton to={`/careers/${rec.job.id}`} variant="ghost" size="sm">
-          View Full Role Details
-        </LinkButton>
-        <span className="text-xs text-ink-mute">{rec.eligibilityNote}</span>
-      </div>
+            <div className="grid gap-4 sm:grid-cols-3">
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-ink-mute">
+                  Relevant interests
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {rec.relevantInterests.length ? (
+                    rec.relevantInterests.map((item) => <Badge key={item}>{item}</Badge>)
+                  ) : (
+                    <Badge>Aligned via degree track</Badge>
+                  )}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-ink-mute">
+                  Your strengths
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {strengths.length ? (
+                    strengths.map((item) => <Badge key={item}>{item}</Badge>)
+                  ) : (
+                    <Badge>Foundation stage</Badge>
+                  )}
+                </div>
+              </div>
+              <div>
+                <p className="text-xs font-medium uppercase tracking-wide text-ink-mute">
+                  Skills to develop
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {missingSkills.length ? (
+                    missingSkills.slice(0, 3).map((item) => <Badge key={item}>{item}</Badge>)
+                  ) : (
+                    <Badge tone="positive">Core role skills covered</Badge>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : null}
+
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Button
+            variant={saved ? "primary" : "secondary"}
+            size="sm"
+            onClick={saved ? onRemove : onSave}
+          >
+            {saved ? "Saved ✓" : "Save role"}
+          </Button>
+          <LinkButton
+            to={`/careers/${rec.job.id}`}
+            state={{ from: "results" }}
+            variant="secondary"
+            size="sm"
+          >
+            View Full Role Details
+          </LinkButton>
+        </div>
       </InteractiveCard>
     </AppleCardReveal>
   );
@@ -191,7 +234,7 @@ function ReportActionsBar({ outcome }: { outcome: AssessmentOutcome }) {
   return (
     <>
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Button onClick={handleGoToDashboard}>
+        <Button variant="ghost" onClick={handleGoToDashboard}>
           <LayoutDashboard className="h-4 w-4" /> Go to Dashboard
         </Button>
         <Button
@@ -211,7 +254,7 @@ function ReportActionsBar({ outcome }: { outcome: AssessmentOutcome }) {
             </>
           )}
         </Button>
-        <LinkButton to="/roadmap" variant="ghost">
+        <LinkButton to="/roadmap">
           Open Personalized Roadmap
         </LinkButton>
       </div>
@@ -237,7 +280,7 @@ function LegacyVersionBanner({ version }: { version?: number }) {
       <Link to="/assessment" className="font-semibold underline hover:text-[#0B1729]">
         Run a new assessment
       </Link>{" "}
-      to generate a v3 report with Confidence indicators, ActiveMax normalization, and updated scoring weights.
+      to generate a v3 report with clearer confidence indicators and updated scoring.
     </div>
   );
 }
@@ -245,12 +288,18 @@ function LegacyVersionBanner({ version }: { version?: number }) {
 function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result: AssessmentResult }) {
   const { profile, recommendations, roadmap } = result;
   const { saveCareer, removeCareer, isSaved } = useApp();
-  const isLegacy = (result.version ?? 1) < 3;
+  const [toast, setToast] = useState<string | null>(null);
+  const [calcOpen, setCalcOpen] = useState(false);
   const primary = recommendations.ranked.length
     ? recommendations.ranked
     : recommendations.futureRoles;
   const top = primary.slice(0, 4);
   const rest = recommendations.ranked.slice(4);
+
+  const showToast = (message: string) => {
+    setToast(message);
+    window.setTimeout(() => setToast(null), 2200);
+  };
 
   return (
     <div>
@@ -272,15 +321,6 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
           </p>
           <ReportActionsBar outcome={outcome} />
         </div>
-        <div className="flex flex-wrap gap-2">
-          {recommendations.confidence ? (
-            <Badge tone={confidenceBadgeTone(recommendations.confidence.level)}>
-              {recommendations.confidence.level}
-            </Badge>
-          ) : null}
-          <Badge tone="accent">{recommendations.totalEligible} open now</Badge>
-          <Badge>{recommendations.totalRoles} roles evaluated</Badge>
-        </div>
       </header>
 
       <LegacyVersionBanner version={result.version} />
@@ -290,17 +330,20 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="text-xs font-semibold uppercase tracking-wide text-[#52627C]">
-                Evidence Quality
+                Confidence
               </span>
               <Badge tone={confidenceBadgeTone(recommendations.confidence.level)}>
                 {recommendations.confidence.level}
               </Badge>
             </div>
-            {recommendations.activeMax ? (
-              <span className="text-xs font-medium text-[#52627C]">
-                ActiveMax denominator: {recommendations.activeMax} pts
-              </span>
-            ) : null}
+            <button
+              type="button"
+              onClick={() => setCalcOpen(true)}
+              className="inline-flex touch-manipulation items-center gap-1.5 rounded-control text-xs font-semibold text-[#1466E8] transition-colors hover:text-[#1054C4] active:scale-[0.98] focus-ring"
+            >
+              <Info className="h-3.5 w-3.5" aria-hidden="true" />
+              How is this calculated?
+            </button>
           </div>
           {recommendations.confidence.reasons.length ? (
             <p className="mt-2.5 text-sm leading-6 text-[#1E2F4D]">
@@ -315,31 +358,67 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
               ))}
             </ul>
           ) : null}
-          {recommendations.normalizationNote ? (
-            <p className="mt-2.5 border-t border-[#E6EEF8] pt-2.5 text-xs leading-5 text-[#52627C]">
-              <strong className="text-[#0B1729]">How your score was normalized:</strong>{" "}
-              {recommendations.normalizationNote}
-            </p>
-          ) : null}
         </section>
+      ) : null}
+
+      {calcOpen ? (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#0B1729]/45 p-0 backdrop-blur-xs sm:items-center sm:p-4"
+          onClick={() => setCalcOpen(false)}
+          role="presentation"
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="calc-title"
+            onClick={(event) => event.stopPropagation()}
+            className="max-h-[85dvh] w-full max-w-lg overflow-y-auto rounded-t-2xl bg-paper p-6 shadow-overlay sm:rounded-2xl"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <h2 id="calc-title" className="text-lg font-semibold text-[#0B1729]">
+                How is this calculated?
+              </h2>
+              <button
+                type="button"
+                onClick={() => setCalcOpen(false)}
+                aria-label="Close"
+                className="-m-2 flex h-10 w-10 items-center justify-center rounded-control text-ink-mute hover:bg-mist hover:text-ink focus-ring"
+              >
+                <X className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </div>
+            <p className="mt-3 text-sm leading-6 text-ink-soft">
+              Your match score compares your answers with what each role needs. It looks at your
+              interests, the skills you already have, your goal and specialization, and your current
+              education stage. Only questions you were actually shown count toward your score.
+            </p>
+            <p className="mt-3 text-sm leading-6 text-ink-soft">
+              Scores reflect six transparent pillars: Interest (30 pts), Skill readiness (25 pts),
+              Goal + Specialization (25 pts combined: Goal 15 + Specialization 10),
+              Education-stage fit (10 pts), Experience (5 pts), and Entrance Exam alignment (5 pts).
+            </p>
+            {recommendations.normalizationNote ? (
+              <p className="mt-3 border-t border-line pt-3 text-sm leading-6 text-ink-soft">
+                {recommendations.normalizationNote}
+              </p>
+            ) : null}
+            <p className="mt-3 text-xs leading-5 text-ink-mute">
+              A high score means your profile fits well. It is not a promise of a job offer.
+            </p>
+          </div>
+        </div>
       ) : null}
 
       {recommendations.ranked.length === 0 ? (
         <div className="mt-8 rounded-xl border border-[#DCE6F5] bg-[#EEF5FD] p-5 text-sm leading-6 text-[#1E2F4D]">
-          At your current academic year ({titleCase(profile.yearStage ?? "")}), entry-level roles in the source library open from Final Year or Graduation. Below are your top matched <strong>target roles</strong> so you can build the exact required skills ahead of time.
+          These roles open from Final Year or Graduation, so treat them as roles to prepare for
+          while you are still studying. Build the right skills now and you will be ready when they
+          open.
         </div>
       ) : null}
 
       <section className="mt-10">
-        <SectionHeading
-          eyebrow={recommendations.ranked.length ? "Ranked by explainable match" : "Target roles (Building toward)"}
-          title={recommendations.ranked.length ? "Your strongest career matches" : "Top roles to prepare for"}
-          description={
-            isLegacy
-              ? "Preserved career fit breakdown from your saved assessment version."
-              : "Scores reflect six transparent pillars: Interest (30 pts), Skill readiness (25 pts), Goal + Specialization (25 pts combined: Goal 15 + Specialization 10), Education-stage fit (10 pts), Experience (5 pts), and Entrance Exam alignment (5 pts). Only questions actually shown to you count toward ActiveMax."
-          }
-        />
+        <SectionHeading title="Top roles to prepare for" />
         <div className="mt-6 space-y-5">
           {top.map((rec, index) => (
             <CareerCard
@@ -347,8 +426,14 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
               rec={rec}
               rank={index + 1}
               saved={isSaved(rec.job.id)}
-              onSave={() => saveCareer(rec.job.id, rec.job.role)}
-              onRemove={() => removeCareer(rec.job.id)}
+              onSave={() => {
+                saveCareer(rec.job.id, rec.job.role);
+                showToast("Added to Saved items");
+              }}
+              onRemove={() => {
+                removeCareer(rec.job.id);
+                showToast("Removed from Saved items");
+              }}
             />
           ))}
         </div>
@@ -363,6 +448,7 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
                 <div>
                   <Link
                     to={`/careers/${rec.job.id}`}
+                    state={{ from: "results" }}
                     className="text-sm font-medium hover:text-accent-strong"
                   >
                     {rec.job.role}
@@ -374,15 +460,19 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
                 <div className="flex items-center gap-3">
                   <span className="text-sm font-semibold tabular-nums text-[#0B1729]">{rec.score}%</span>
                   <Button
-                    variant="ghost"
+                    variant="secondary"
                     size="sm"
-                    onClick={() =>
-                      isSaved(rec.job.id)
-                        ? removeCareer(rec.job.id)
-                        : saveCareer(rec.job.id, rec.job.role)
-                    }
+                    onClick={() => {
+                      if (isSaved(rec.job.id)) {
+                        removeCareer(rec.job.id);
+                        showToast("Removed from Saved items");
+                      } else {
+                        saveCareer(rec.job.id, rec.job.role);
+                        showToast("Added to Saved items");
+                      }
+                    }}
                   >
-                    {isSaved(rec.job.id) ? "Saved" : "Save"}
+                    {isSaved(rec.job.id) ? "Saved ✓" : "Save role"}
                   </Button>
                 </div>
               </div>
@@ -405,10 +495,12 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
                         to={`/skills/${canonicalSkillIds(gap.skill)[0]}`}
                         className="text-sm font-semibold text-[#0B1729] hover:text-accent-strong"
                       >
-                        {gap.skill}
+                        {displaySkillName(gap.skill)}
                       </Link>
                     ) : (
-                      <span className="text-sm font-semibold text-[#0B1729]">{gap.skill}</span>
+                      <span className="text-sm font-semibold text-[#0B1729]">
+                        {displaySkillName(gap.skill)}
+                      </span>
                     )}
                     <Badge tone={gap.priority === "High Priority" ? "caution" : "neutral"}>
                       {gap.priority}
@@ -455,6 +547,7 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
               <InteractiveLinkCard
                 key={rec.job.id}
                 to={`/careers/${rec.job.id}`}
+                state={{ from: "results" }}
                 size="default"
                 className="group block rounded-xl border border-line bg-paper p-4 transition-[border-color,box-shadow] duration-200 hover:border-[#1466E8]/40 hover:shadow-card"
               >
@@ -481,6 +574,8 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
           View saved roles
         </LinkButton>
       </div>
+
+      <Toast message={toast} />
     </div>
   );
 }

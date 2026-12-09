@@ -170,7 +170,7 @@ function SkillDetailPage({ skillId }: { skillId: string }) {
       <div className="container-content py-12">
         <EmptyState
           title="Skill not found"
-          description="That skill is not in the source taxonomy. Browse the skills dashboard to pick an existing skill."
+          description="That skill is not in our skill library. Browse the skills dashboard to pick an existing skill."
           action={<LinkButton to="/skills">Back to skills</LinkButton>}
         />
       </div>

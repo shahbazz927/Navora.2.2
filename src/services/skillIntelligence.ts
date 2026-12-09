@@ -92,6 +92,11 @@ export function canonicalSkillIds(value: string, seen = new Set<string>()): stri
   return expandLegacySkillValue(value, seen);
 }
 
+export function displaySkillName(value: string): string {
+  const id = canonicalSkillIds(value)[0];
+  return (id ? PROFILE_BY_ID.get(id)?.name : undefined) ?? value;
+}
+
 export function skillSignalsForAnswer(answer: string): string[] {
   const key = normalise(answer);
   const signalIds = ANSWER_INDEX.get(key) ?? [];
@@ -314,9 +319,7 @@ function statusExplanation(
   if (status === "Interest only") {
     return `You showed interest in this area${sourceText}. Interest is kept separate from demonstrated ability.`;
   }
-  return requirement === "core"
-    ? "This is a core role skill with no supporting assessment answer or saved learning activity."
-    : "This is a beneficial role skill with no supporting assessment answer or saved learning activity.";
+  return "None of your answers show this skill yet.";
 }
 
 export interface SkillRoadmapStep {

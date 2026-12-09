@@ -1,4 +1,4 @@
-export const CANONICAL_ORIGIN = "https://app.navoraedu.com";
+export const CANONICAL_ORIGIN = "https://www.navoraedu.com";
 export const OG_IMAGE_URL = `${CANONICAL_ORIGIN}/og-image.png`;
 export const OG_IMAGE_WIDTH = "1200";
 export const OG_IMAGE_HEIGHT = "630";
@@ -21,17 +21,17 @@ export interface RouteSeoMeta {
 
 export const STATIC_PUBLIC_SEO: Record<string, RouteSeoMeta> = {
   "/": {
-    title: "NAVORA | Navigate Your Future with Confidence",
+    title: "NAVORA | Career Guidance, Course Discovery & Career Planning",
     description:
-      "Discover career paths, explore courses, plan your education and find global opportunities with NAVORA. Make informed decisions about your future.",
-    ogTitle: "NAVORA | Navigate Your Future with Confidence",
+      "Explore career paths, discover suitable courses and understand your next steps with NAVORA's personalized career guidance and assessment platform.",
+    ogTitle: "NAVORA | Career Guidance, Course Discovery & Career Planning",
     ogDescription:
-      "Discover the right courses, career paths and global opportunities with NAVORA.",
+      "Explore career paths, discover suitable courses and plan your next steps with NAVORA.",
     ogType: "website",
     ogUrl: `${CANONICAL_ORIGIN}/`,
-    twitterTitle: "NAVORA | Navigate Your Future with Confidence",
+    twitterTitle: "NAVORA | Career Guidance, Course Discovery & Career Planning",
     twitterDescription:
-      "Discover the right courses, career paths and global opportunities with NAVORA.",
+      "Explore career paths, discover suitable courses and understand your next steps with NAVORA.",
     canonicalUrl: `${CANONICAL_ORIGIN}/`,
     robots: "index, follow",
   },
@@ -198,6 +198,51 @@ export const STATIC_PUBLIC_SEO: Record<string, RouteSeoMeta> = {
     twitterDescription:
       "Terms of Use and educational planning guidelines for NAVORA.",
     canonicalUrl: `${CANONICAL_ORIGIN}/terms`,
+    robots: "index, follow",
+  },
+  "/contact": {
+    title: "Contact NAVORA | Guidance & Support",
+    description:
+      "Contact the NAVORA guidance team for help with career assessments, saved reports, mentorship requests, privacy questions, or corrections.",
+    ogTitle: "Contact NAVORA | Guidance & Support",
+    ogDescription:
+      "Reach the NAVORA guidance team for product support, mentorship, privacy requests, or data corrections.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/contact`,
+    twitterTitle: "Contact NAVORA | Guidance & Support",
+    twitterDescription:
+      "Contact the NAVORA guidance team for support, mentorship, privacy requests, or corrections.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/contact`,
+    robots: "index, follow",
+  },
+  "/methodology": {
+    title: "Career Recommendation Methodology | NAVORA",
+    description:
+      "Understand how NAVORA's stage-aware career assessment works, how the six scoring signals are weighted, and the limits of rule-based career guidance.",
+    ogTitle: "Career Recommendation Methodology | NAVORA",
+    ogDescription:
+      "A transparent explanation of NAVORA's assessment signals, scoring, confidence levels, and guidance limits.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/methodology`,
+    twitterTitle: "Career Recommendation Methodology | NAVORA",
+    twitterDescription:
+      "See how NAVORA scores career matches and why students should treat results as guidance, not guarantees.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/methodology`,
+    robots: "index, follow",
+  },
+  "/sources": {
+    title: "Information Sources & Accuracy Policy | NAVORA",
+    description:
+      "Learn which sources NAVORA uses for career, course, salary, and study-abroad information, how data is verified, and how to report an inaccuracy.",
+    ogTitle: "Information Sources & Accuracy Policy | NAVORA",
+    ogDescription:
+      "How NAVORA sources, verifies, dates, and corrects career and study-abroad information.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/sources`,
+    twitterTitle: "Information Sources & Accuracy Policy | NAVORA",
+    twitterDescription:
+      "Review NAVORA's source standards, verification dates, and correction process.",
+    canonicalUrl: `${CANONICAL_ORIGIN}/sources`,
     robots: "index, follow",
   },
 };
@@ -421,6 +466,160 @@ export function resolveStaticRouteSeo(pathname: string): RouteSeoMeta {
   return NOT_FOUND_SEO;
 }
 
+const PAGE_LABELS: Record<string, string> = {
+  "/assessment": "Career Assessment",
+  "/careers": "Career Library",
+  "/skills": "Skills Library",
+  "/courses": "Courses & Degrees",
+  "/compare": "Compare Careers",
+  "/study-abroad": "Study Abroad",
+  "/mentor": "Career Mentors",
+  "/blog": "Blog",
+  "/about": "About NAVORA",
+  "/privacy": "Privacy Policy",
+  "/terms": "Terms of Use",
+  "/contact": "Contact",
+  "/methodology": "Methodology",
+  "/sources": "Sources & Accuracy",
+};
+
+function titleName(title: string): string {
+  return title.split(/\s+[—–-]\s+/)[0]?.trim() || title.split(" | ")[0].trim() || title;
+}
+
+function breadcrumbFor(clean: string, meta: RouteSeoMeta): Record<string, unknown> | null {
+  if (clean === "/") return null;
+
+  const items: Array<{ name: string; url: string }> = [
+    { name: "Home", url: `${CANONICAL_ORIGIN}/` },
+  ];
+
+  if (clean.startsWith("/careers/")) {
+    items.push({ name: "Career Library", url: `${CANONICAL_ORIGIN}/careers` });
+    items.push({ name: titleName(meta.title), url: `${CANONICAL_ORIGIN}${clean}` });
+  } else if (clean.startsWith("/skills/")) {
+    items.push({ name: "Skills Library", url: `${CANONICAL_ORIGIN}/skills` });
+    items.push({ name: titleName(meta.title), url: `${CANONICAL_ORIGIN}${clean}` });
+  } else if (clean.startsWith("/study-abroad/universities/")) {
+    items.push({ name: "Study Abroad", url: `${CANONICAL_ORIGIN}/study-abroad` });
+    items.push({ name: titleName(meta.title), url: `${CANONICAL_ORIGIN}${clean}` });
+  } else {
+    const label = PAGE_LABELS[clean] ?? titleName(meta.title);
+    items.push({ name: label, url: `${CANONICAL_ORIGIN}${clean}` });
+  }
+
+  return {
+    "@type": "BreadcrumbList",
+    "@id": `${CANONICAL_ORIGIN}${clean}#breadcrumb`,
+    itemListElement: items.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.url,
+    })),
+  };
+}
+
+function aboutPeople(): Array<Record<string, unknown>> {
+  const organization = { "@id": `${CANONICAL_ORIGIN}/#organization` };
+  return [
+    {
+      "@type": "Person",
+      "@id": `${CANONICAL_ORIGIN}/about#shahbaz`,
+      name: "Shahbaz",
+      jobTitle: "Co-Founder",
+      worksFor: organization,
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Osmania University" },
+    },
+    {
+      "@type": "Person",
+      "@id": `${CANONICAL_ORIGIN}/about#azhar`,
+      name: "Azhar",
+      jobTitle: "Co-Founder",
+      worksFor: organization,
+      alumniOf: [
+        { "@type": "CollegeOrUniversity", name: "Osmania University" },
+        { "@type": "CollegeOrUniversity", name: "Riga Technical University" },
+      ],
+    },
+  ];
+}
+
+export function buildRouteJsonLd(meta: RouteSeoMeta): Record<string, unknown> | null {
+  if (meta.robots.startsWith("noindex")) return null;
+
+  const url = meta.canonicalUrl ?? meta.ogUrl;
+  const clean = normalizePathname(new URL(url).pathname);
+  const pageType =
+    clean === "/careers" ||
+    clean === "/skills" ||
+    clean === "/courses" ||
+    clean === "/study-abroad" ||
+    clean === "/blog"
+      ? "CollectionPage"
+      : "WebPage";
+
+  const graph: Array<Record<string, unknown>> = [
+    {
+      "@type": pageType,
+      "@id": `${url}#webpage`,
+      url,
+      name: meta.title,
+      description: meta.description,
+      isPartOf: { "@id": `${CANONICAL_ORIGIN}/#website` },
+      about: { "@id": `${CANONICAL_ORIGIN}/#organization` },
+      inLanguage: "en-IN",
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: OG_IMAGE_URL,
+        width: Number(OG_IMAGE_WIDTH),
+        height: Number(OG_IMAGE_HEIGHT),
+      },
+    },
+  ];
+
+  const breadcrumb = breadcrumbFor(clean, meta);
+  if (breadcrumb) graph.push(breadcrumb);
+
+  if (clean === "/about") {
+    graph.push(...aboutPeople());
+  }
+
+  if (clean === "/") {
+    graph.push({
+      "@type": "WebApplication",
+      "@id": `${CANONICAL_ORIGIN}/#webapp`,
+      name: SITE_NAME,
+      url: `${CANONICAL_ORIGIN}/`,
+      applicationCategory: "EducationalApplication",
+      operatingSystem: "Any",
+      description:
+        "A stage-aware career guidance platform for students and parents with explainable matches, skill roadmaps, and study-abroad planning.",
+      isPartOf: { "@id": `${CANONICAL_ORIGIN}/#website` },
+    });
+  }
+
+  return { "@context": "https://schema.org", "@graph": graph };
+}
+
+const JSON_LD_SCRIPT_ID = "navora-route-jsonld";
+
+function syncRouteJsonLd(meta: RouteSeoMeta): void {
+  const existing = document.getElementById(JSON_LD_SCRIPT_ID) as HTMLScriptElement | null;
+  const jsonLd = buildRouteJsonLd(meta);
+  if (!jsonLd) {
+    existing?.remove();
+    return;
+  }
+  const script = existing ?? document.createElement("script");
+  script.id = JSON_LD_SCRIPT_ID;
+  script.type = "application/ld+json";
+  script.textContent = JSON.stringify(jsonLd);
+  if (!existing) {
+    document.head.appendChild(script);
+  }
+}
+
 function upsertMeta(attr: "name" | "property", key: string, content: string): void {
   let el = document.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
   if (!el) {
@@ -468,4 +667,5 @@ export function applyDocumentSeo(meta: RouteSeoMeta): void {
   upsertMeta("name", "twitter:image:alt", OG_IMAGE_ALT);
 
   syncCanonicalLink(meta.robots.startsWith("noindex") ? undefined : meta.canonicalUrl);
+  syncRouteJsonLd(meta);
 }

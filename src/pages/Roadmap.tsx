@@ -9,7 +9,11 @@ import { Badge, EmptyState, LinkButton, SectionHeading } from "../components/ui"
 import { InteractiveButtonCard } from "../components/InteractiveCard";
 import { useApp } from "../context/AppContext";
 import { latestSkillAssessment } from "../lib/assessmentSync";
-import { buildCareerSkillRoadmap, getRoleName } from "../services/skillIntelligence";
+import {
+  buildCareerSkillRoadmap,
+  displaySkillName,
+  getRoleName,
+} from "../services/skillIntelligence";
 import type { CareerRoadmap } from "../types";
 
 export default function Roadmap() {
@@ -204,7 +208,9 @@ export default function Roadmap() {
             <p className="eyebrow">Skills to build</p>
             <ul className="mt-3 space-y-1.5 text-sm text-ink-soft">
               {roadmap.skills.length ? (
-                roadmap.skills.map((skill) => <li key={skill}>{skill}</li>)
+                roadmap.skills.map((skill) => (
+                  <li key={skill}>{displaySkillName(skill)}</li>
+                ))
               ) : (
                 <li className="text-ink-mute">No skill list recorded.</li>
               )}

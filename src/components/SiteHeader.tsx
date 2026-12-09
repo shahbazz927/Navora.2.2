@@ -353,7 +353,7 @@ export function SiteHeader() {
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
               aria-expanded={mobileMenuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-[12px] border border-white/70 bg-white/75 text-[#0B1729] shadow-xs backdrop-blur-sm transition hover:bg-white active:scale-95 lg:hidden"
+              className="hidden h-10 w-10 items-center justify-center rounded-[12px] border border-white/70 bg-white/75 text-[#0B1729] shadow-xs backdrop-blur-sm transition hover:bg-white active:scale-95"
             >
               <Menu className="h-5 w-5 stroke-[2.2]" aria-hidden="true" />
             </button>

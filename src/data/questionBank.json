@@ -5583,8 +5583,8 @@
     },
     "notes": [
       "Approved NAVORA v3 100-point allocation: Interest (30), Skill (25), Goal (15) + Specialization (10), Education Stage Fit (10), Experience (5), Entrance Exam (5).",
-      "Active-question normalization divides earned points by ActiveMax (the sum of weights for questions actually shown to the student).",
-      "Explicit 'None yet' and 'Not sure' responses earn 0 points while keeping their slot weight in ActiveMax.",
+      "Only the questions a student was actually shown are counted when working out the score.",
+      "Explicit 'None yet' and 'Not sure' responses earn 0 points, but the question still counts toward the total.",
       "A role's min_year of 'second_year' is available from second year onward; 'final_year' from final year onward; 'recent_graduate' only after graduation.",
       "Roles beyond the current stage are tracked separately as future roles and never hidden from career discovery."
     ]

@@ -48,7 +48,7 @@ export default function Careers() {
       <header className="border-b border-line pb-8">
         <p className="eyebrow">Career library</p>
         <h1 className="mt-2 text-[34px] sm:text-[42px] lg:text-[48px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#0B1729]">
-          Roles in the source library
+          Roles in our career library
         </h1>
         <p className="mt-3 max-w-2xl text-[16px] sm:text-[17px] font-normal leading-[1.6] text-ink-mute">
           These records come from the fixed job library used by the assessment. Salary is a source
@@ -94,6 +94,7 @@ export default function Careers() {
             <InteractiveLinkCard
               key={job.id}
               to={`/careers/${job.id}`}
+              state={{ from: "library" }}
               size="large"
               className="group -mx-2 block rounded-xl px-2 py-5 transition-[background-color,box-shadow] duration-200 hover:bg-[#F8FAFE] hover:shadow-xs"
             >

@@ -78,6 +78,12 @@ export function SiteFooter() {
               >
                 Contact
               </button>
+              <Link to="/methodology" className="transition-colors hover:text-[#1466E8]">
+                Methodology
+              </Link>
+              <Link to="/sources" className="transition-colors hover:text-[#1466E8]">
+                Sources
+              </Link>
               <Link to="/privacy" className="transition-colors hover:text-[#1466E8]">
                 Privacy
               </Link>
@@ -142,8 +148,11 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="mt-8 border-t border-[#E6EDF7] pt-6 text-center text-xs text-[#64748B]">
-            <p>© 2025 NAVORA. All rights reserved.</p>
+          <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[#E6EDF7] pt-6 text-center text-xs text-[#64748B] sm:flex-row sm:text-left">
+            <p>Ac 2025 NAVORA. All rights reserved.</p>
+            <Link to="/contact" className="font-medium text-[#52627C] hover:text-[#1466E8]">
+              Contact page
+            </Link>
           </div>
         </div>
       </footer>

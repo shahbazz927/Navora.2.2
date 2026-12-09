@@ -61,7 +61,7 @@ export function ProtectedRoute({ children, areaLabel = "Career Dashboard" }: Pro
                 setInitialMode("signup");
                 setAuthOpen(true);
               }}
-              className="inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#162948]"
+              className="inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#1054C4]"
             >
               <UserPlus className="h-4 w-4" aria-hidden="true" />
               Create Account

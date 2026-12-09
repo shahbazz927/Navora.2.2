@@ -29,6 +29,7 @@ import {
   X,
 } from "lucide-react";
 import { AuthModal } from "../components/AuthModal";
+import { MobileTabBar } from "../components/MobileTabBar";
 import { CareerReportModal } from "../components/dashboard/CareerReportModal";
 import {
   CareerMentorSubView,
@@ -293,7 +294,7 @@ export default function Dashboard() {
           <button
             type="button"
             onClick={() => setProOpen(true)}
-            className="mt-3.5 w-full rounded-full bg-[#0B1729] py-2 text-xs font-semibold text-white transition hover:bg-[#172C4B]"
+            className="mt-3.5 w-full rounded-full bg-[#1466E8] py-2 text-xs font-semibold text-white transition hover:bg-[#1054C4]"
           >
             Upgrade Now
           </button>
@@ -326,7 +327,7 @@ export default function Dashboard() {
     <div className="flex min-h-screen bg-[#F5F8FD] text-[#0B1729]">
       <a
         href="#main-dashboard"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#0B1729] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#1466E8] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
       >
         Skip to dashboard content
       </a>
@@ -395,7 +396,7 @@ export default function Dashboard() {
           </button>
         </div>
 
-        <main id="main-dashboard" tabIndex={-1} className="mx-auto max-w-[1160px] px-4 py-5 focus:outline-none sm:px-7 sm:py-6">
+        <main id="main-dashboard" tabIndex={-1} className="mx-auto max-w-[1160px] px-4 pt-5 pb-[calc(4.5rem+env(safe-area-inset-bottom))] focus:outline-none sm:px-7 sm:pt-6 sm:pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-6">
           {/* Top Welcome Banner */}
           <section className="relative overflow-hidden rounded-[24px] border border-[#DCE8FA] bg-gradient-to-r from-[#DCEBFB] via-[#EAF3FE] to-[#F5F9FF] px-6 py-7 shadow-[0_8px_28px_-12px_rgba(11,23,41,0.08)] sm:px-9 sm:py-9">
             {/* Architectural Banner Image blended cleanly on the right */}
@@ -560,7 +561,7 @@ export default function Dashboard() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("roadmap")}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0B1729] px-5 py-2.5 text-[15px] font-semibold tracking-[-0.007em] text-white shadow-xs transition hover:bg-[#172C4B]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-5 py-2.5 text-[15px] font-semibold tracking-[-0.007em] text-white shadow-xs transition hover:bg-[#1054C4]"
                 >
                   <span>View Your Roadmap</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -802,7 +803,7 @@ export default function Dashboard() {
                         </p>
                         <Link
                           to="/assessment"
-                          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#0B1729] px-4 py-2 text-xs font-semibold text-white hover:bg-[#172C4B]"
+                          className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#1466E8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1054C4]"
                         >
                           Take Assessment <ArrowRight className="h-3.5 w-3.5" />
                         </Link>
@@ -841,7 +842,7 @@ export default function Dashboard() {
                               <span
                                 aria-hidden="true"
                                 className={`absolute left-[18px] top-8 h-[calc(100%-8px)] w-[1.5px] ${
-                                  completed ? "bg-[#0B1729]" : "bg-[#CBD5E1]"
+                                  completed ? "bg-[#1466E8]" : "bg-[#CBD5E1]"
                                 }`}
                               />
                             )}
@@ -867,7 +868,7 @@ export default function Dashboard() {
                                 <span
                                   className={`relative z-10 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
                                     completed
-                                      ? "bg-[#0B1729] text-white"
+                                      ? "bg-[#1466E8] text-white"
                                       : isCurrent
                                         ? "border-2 border-[#1466E8] bg-white"
                                         : "border-2 border-[#CBD5E1] bg-white"
@@ -1047,6 +1048,7 @@ export default function Dashboard() {
       />
       <AuthModal isOpen={authOpen} onClose={() => setAuthOpen(false)} />
       <NavoraProModal isOpen={proOpen} onClose={() => setProOpen(false)} />
+      <MobileTabBar />
     </div>
   );
 }

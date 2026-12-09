@@ -100,7 +100,7 @@ export default function UniversityDetail() {
               href={safeExternalUrl(university.website)!}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-11 items-center gap-2 rounded-control bg-ink px-4 text-[15px] font-semibold tracking-[-0.007em] text-paper transition-[background-color,transform,box-shadow] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-accent-strong hover:shadow-[0_6px_18px_-6px_rgba(11,23,41,0.35)] active:scale-[0.97]"
+              className="inline-flex h-11 items-center gap-2 rounded-control bg-[#1466E8] px-4 text-[15px] font-semibold tracking-[-0.007em] text-white transition-[background-color,transform,box-shadow] duration-150 ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#1054C4] hover:shadow-[0_6px_18px_-6px_rgba(20,102,232,0.35)] active:scale-[0.97]"
             >
               Official website
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
@@ -154,7 +154,7 @@ export default function UniversityDetail() {
           ) : (
             <div className="rounded-card border border-line bg-mist p-6">
               <p className="text-sm leading-6 text-ink-soft">
-                The source record for this institution lists only its name, location, ownership and
+                The official listing for this institution lists only its name, location, ownership and
                 website. No program, tuition or scholarship data has been published for it yet — open
                 the official website to confirm current details.
               </p>

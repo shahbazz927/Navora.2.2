@@ -255,7 +255,7 @@ export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps)
                 <button
                   type="submit"
                   disabled={submitting || !agreed}
-                  className="w-full rounded-full bg-[#0B1729] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white shadow-md hover:bg-[#1a2d4b] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
+                  className="w-full rounded-full bg-[#1466E8] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white shadow-md hover:bg-[#1054C4] active:scale-[0.98] transition-all flex items-center justify-center gap-2 disabled:opacity-60"
                 >
                   <span>{submitting ? "Submitting request…" : "Submit Call Request"}</span>
                   <ArrowRight className="h-4 w-4" />
@@ -298,7 +298,7 @@ export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps)
                 <Link
                   to="/mentor"
                   onClick={onClose}
-                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#0B1729] py-2.5 text-xs font-semibold text-white hover:bg-[#1a2d4b] transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-2 rounded-full bg-[#1466E8] py-2.5 text-xs font-semibold text-white hover:bg-[#1054C4] transition-colors"
                 >
                   <MessageSquare className="h-3.5 w-3.5" />
                   <span>View Mentor Requests</span>

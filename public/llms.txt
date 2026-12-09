@@ -27,29 +27,28 @@ NAVORA is an educational and career-guidance web platform built for students and
 
 ## Public Website Pages
 
-- [Home](https://app.navoraedu.com/): Platform overview, journey selector for students and parents, and key discovery tools.
-- [Career Assessment](https://app.navoraedu.com/assessment): Stage-aware guided questionnaire for students and parents.
-- [Career Library](https://app.navoraedu.com/careers): Searchable library of 162 roles across 12 degree tracks.
-- [Courses & Degrees](https://app.navoraedu.com/courses): Undergraduate degree families, durations, and core skills.
-- [Compare Careers](https://app.navoraedu.com/compare): Side-by-side comparison of career tracks.
-- [Study Abroad](https://app.navoraedu.com/study-abroad): 18 destination guides, visa financial proofs, post-study work routes, scholarships, and university directory.
-- [Human Career Mentors](https://app.navoraedu.com/mentor): Meet the mentorship team and request a free 15-minute call or written review.
-- [Career Guides & Blog](https://app.navoraedu.com/blog): Structured articles on academic streams, entrance planning, and global education.
-- [About NAVORA](https://app.navoraedu.com/about): Mission, philosophy, and founders Shahbaz and Azhar.
-- [Privacy Policy](https://app.navoraedu.com/privacy): Data collection, third-party processors, under-18 parental consent, and deletion requests.
-- [Terms of Use](https://app.navoraedu.com/terms): Educational guidance scope and mentor consultation terms.
+- [Home](https://www.navoraedu.com/): Platform overview, journey selector for students and parents, and key discovery tools.
+- [Career Assessment](https://www.navoraedu.com/assessment): Stage-aware guided questionnaire for students and parents.
+- [Career Library](https://www.navoraedu.com/careers): Searchable library of 162 roles across 12 degree tracks.
+- [Skills Library](https://www.navoraedu.com/skills): Career skill guides, assessment evidence, and practical exercises.
+- [Courses & Degrees](https://www.navoraedu.com/courses): Undergraduate degree families, durations, and core skills.
+- [Compare Careers](https://www.navoraedu.com/compare): Side-by-side comparison of career tracks.
+- [Study Abroad](https://www.navoraedu.com/study-abroad): 18 destination guides, visa financial proofs, post-study work routes, scholarships, and university directory.
+- [Human Career Mentors](https://www.navoraedu.com/mentor): Meet the mentorship team and request a free 15-minute call or written review.
+- [Career Guides & Blog](https://www.navoraedu.com/blog): Structured articles on academic streams, entrance planning, and global education.
+- [About NAVORA](https://www.navoraedu.com/about): Mission, philosophy, and founders Shahbaz and Azhar.
+- [Contact](https://www.navoraedu.com/contact): Guidance, privacy, correction, and support contact details.
+- [Career Recommendation Methodology](https://www.navoraedu.com/methodology): Assessment signals, scoring, confidence levels, and guidance limits.
+- [Information Sources & Accuracy Policy](https://www.navoraedu.com/sources): Source standards, verification dates, and correction process.
+- [Privacy Policy](https://www.navoraedu.com/privacy): Data collection, third-party processors, under-18 parental consent, and deletion requests.
+- [Terms of Use](https://www.navoraedu.com/terms): Educational guidance scope and mentor consultation terms.
 
-## Private & User-Specific Routes
+## Private & User-Specific Content
 
-The following routes are private or session-specific workspaces and are excluded from search indexing:
-
-- `/dashboard` (authenticated personal career dashboard)
-- `/results` (session-specific assessment report)
-- `/roadmap` (authenticated six-month action plan)
-- `/saved` (authenticated saved roles and reports)
+Account dashboards, assessment results, personalized roadmaps, saved items, and mentor request details are private or session-specific. They are excluded from search indexing and are not listed as public resources.
 
 ## Official Contact & Resources
 
-- **Official Website:** https://app.navoraedu.com/
+- **Official Website:** https://www.navoraedu.com/
 - **Contact Email:** guidance@navoraedu.com
-- **XML Sitemap:** https://app.navoraedu.com/sitemap.xml
+- **XML Sitemap:** https://www.navoraedu.com/sitemap.xml

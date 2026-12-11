@@ -292,6 +292,17 @@ export const PRIVATE_ROUTE_SEO: Record<string, RouteSeoMeta> = {
     twitterDescription: "Private NAVORA saved careers and reports.",
     robots: "noindex, nofollow",
   },
+  "/reset-password": {
+    title: "Reset Password | NAVORA",
+    description: "Set a new password for your NAVORA account.",
+    ogTitle: "Reset Password | NAVORA",
+    ogDescription: "Set a new password for your NAVORA account.",
+    ogType: "website",
+    ogUrl: `${CANONICAL_ORIGIN}/reset-password`,
+    twitterTitle: "Reset Password | NAVORA",
+    twitterDescription: "Set a new password for your NAVORA account.",
+    robots: "noindex, nofollow",
+  },
 };
 
 export const NOT_FOUND_SEO: RouteSeoMeta = {

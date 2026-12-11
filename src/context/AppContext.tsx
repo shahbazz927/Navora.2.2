@@ -1065,7 +1065,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       return { ok: false, error: SUPABASE_SETUP_MESSAGE };
     }
     const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
-      redirectTo: `${window.location.origin}/dashboard`,
+      redirectTo: `${window.location.origin}/reset-password`,
     });
     if (error) {
       return { ok: false, error: error.message };

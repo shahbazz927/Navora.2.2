@@ -19,6 +19,7 @@ const InfoPage = lazy(() => import("./pages/InfoPage"));
 const Mentor = lazy(() => import("./pages/Mentor"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 const Privacy = lazy(() => import("./pages/Privacy"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const Results = lazy(() => import("./pages/Results"));
 const Roadmap = lazy(() => import("./pages/Roadmap"));
 const Saved = lazy(() => import("./pages/Saved"));
@@ -47,6 +48,7 @@ export default function App() {
             <Route index element={<Home />} />
             <Route path="assessment" element={<Assessment />} />
             <Route path="results" element={<Results />} />
+            <Route path="reset-password" element={<ResetPassword />} />
             <Route path="courses" element={<Courses />} />
             <Route path="careers" element={<Careers />} />
             <Route path="careers/:jobId" element={<CareerDetail />} />

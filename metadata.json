@@ -1,0 +1,6 @@
+{
+  "name": "NAVORA — Navigate Your Future",
+  "description": "A structured career assessment, explainable recommendations, and a personalised roadmap for students and parents.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

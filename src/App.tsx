@@ -1,0 +1,96 @@
+import { Suspense, useState } from "react";
+import { Route, Routes } from "react-router-dom";
+import { MotionConfig } from "motion/react";
+import { AppLayout } from "./components/AppLayout";
+import { ProtectedRoute } from "./components/ProtectedRoute";
+import { LaunchSplash } from "./components/LaunchSplash";
+import { RouteSkeletonFallback } from "./components/Skeletons";
+import { lazyWithRetry } from "./lib/lazyWithRetry";
+import Home from "./pages/Home";
+
+const About = lazyWithRetry(() => import("./pages/About"));
+const Assessment = lazyWithRetry(() => import("./pages/Assessment"));
+const Blog = lazyWithRetry(() => import("./pages/Blog"));
+const CareerDetail = lazyWithRetry(() => import("./pages/CareerDetail"));
+const Careers = lazyWithRetry(() => import("./pages/Careers"));
+const Compare = lazyWithRetry(() => import("./pages/Compare"));
+const CourseDetail = lazyWithRetry(() => import("./pages/CourseDetail"));
+const Courses = lazyWithRetry(() => import("./pages/Courses"));
+const Dashboard = lazyWithRetry(() => import("./pages/Dashboard"));
+const Faq = lazyWithRetry(() => import("./pages/Faq"));
+const HowItWorks = lazyWithRetry(() => import("./pages/HowItWorks"));
+const InfoPage = lazyWithRetry(() => import("./pages/InfoPage"));
+const Mentor = lazyWithRetry(() => import("./pages/Mentor"));
+const NotFound = lazyWithRetry(() => import("./pages/NotFound"));
+const Privacy = lazyWithRetry(() => import("./pages/Privacy"));
+const Results = lazyWithRetry(() => import("./pages/Results"));
+const Roadmap = lazyWithRetry(() => import("./pages/Roadmap"));
+const Saved = lazyWithRetry(() => import("./pages/Saved"));
+const Skills = lazyWithRetry(() => import("./pages/Skills"));
+const StudyAbroad = lazyWithRetry(() => import("./pages/StudyAbroad"));
+const Terms = lazyWithRetry(() => import("./pages/Terms"));
+const UniversityDetail = lazyWithRetry(() => import("./pages/UniversityDetail"));
+
+export default function App() {
+  const [showSplash, setShowSplash] = useState(true);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      {showSplash && <LaunchSplash onComplete={() => setShowSplash(false)} />}
+      <Suspense fallback={<RouteSkeletonFallback />}>
+        <Routes>
+          <Route
+            path="dashboard"
+            element={
+              <ProtectedRoute areaLabel="your Career Dashboard">
+                <Dashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route element={<AppLayout />}>
+            <Route index element={<Home />} />
+            <Route path="how-it-works" element={<HowItWorks />} />
+            <Route path="assessment" element={<Assessment />} />
+            <Route path="results" element={<Results />} />
+            <Route path="courses" element={<Courses />} />
+            <Route path="courses/:degreeSlug" element={<CourseDetail />} />
+            <Route path="careers" element={<Careers />} />
+            <Route path="careers/:jobId" element={<CareerDetail />} />
+            <Route path="skills" element={<Skills />} />
+            <Route path="skills/:skillId" element={<Skills />} />
+            <Route path="compare" element={<Compare />} />
+            <Route
+              path="roadmap"
+              element={
+                <ProtectedRoute areaLabel="your Personalized Roadmap">
+                  <Roadmap />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="saved"
+              element={
+                <ProtectedRoute areaLabel="your Saved Reports & Roles">
+                  <Saved />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="mentor" element={<Mentor />} />
+            <Route path="blog" element={<Blog />} />
+            <Route path="about" element={<About />} />
+            <Route path="faq" element={<Faq />} />
+            <Route path="disclaimer" element={<InfoPage />} />
+            <Route path="contact" element={<InfoPage />} />
+            <Route path="methodology" element={<InfoPage />} />
+            <Route path="sources" element={<InfoPage />} />
+            <Route path="privacy" element={<Privacy />} />
+            <Route path="terms" element={<Terms />} />
+            <Route path="study-abroad" element={<StudyAbroad />} />
+            <Route path="study-abroad/universities/:universityId" element={<UniversityDetail />} />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+        </Routes>
+      </Suspense>
+    </MotionConfig>
+  );
+}

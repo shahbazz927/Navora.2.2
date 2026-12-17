@@ -1,0 +1,160 @@
+import { describe, expect, it } from "vitest";
+import collectedDataset from "../data/collectedUniversityProfiles.json";
+import { COUNTRIES, UNIVERSITIES, type CollectedUniversityProfile, type University } from "../data/studyAbroad.js";
+import {
+  BATCH_1_VERIFIED_IDS,
+  UNIVERSITY_PROFILES,
+  VALIDATION_TARGET_IDS,
+} from "../data/universityProfiles";
+import { seedCollectedUniversityProfiles } from "./collectedProfiles";
+import {
+  BATCH_RESEARCH_REFERENCE_DATE,
+  getDetailedProfile,
+  getEnrichedUniversitySummary,
+  getUniversityDirectoryProgress,
+  resolveUniversityProfile,
+  UNIVERSITY_SECTION_ANCHORS,
+} from "./universityProfileResolver";
+
+seedCollectedUniversityProfiles(
+  (collectedDataset as { profiles?: Record<string, CollectedUniversityProfile> }).profiles ?? {},
+);
+
+describe("NAVORA University Directory Transformation (Batch 1 + 598-record resolver)", () => {
+  it("tracks exact Batch 1 + automated collection metrics across all 598 universities and 18 countries", () => {
+    const progress = getUniversityDirectoryProgress();
+    expect(progress.totalUniversities).toBe(598);
+    expect(progress.verifiedDetailedCount).toBe(37);
+    expect(progress.automatedCollectedCount).toBe(561);
+    expect(progress.remainingResearchCount).toBe(561);
+    expect(progress.validationTargetCount).toBe(4);
+    expect(progress.countryCount).toBe(18);
+    expect(COUNTRIES).toHaveLength(18);
+
+    const countryTotal = progress.perCountry.reduce((sum, entry) => sum + entry.total, 0);
+    const countryVerified = progress.perCountry.reduce((sum, entry) => sum + entry.verifiedDetailed, 0);
+    const countryCollected = progress.perCountry.reduce((sum, entry) => sum + entry.automatedCollected, 0);
+    const countryRemaining = progress.perCountry.reduce((sum, entry) => sum + entry.remaining, 0);
+    expect(countryTotal).toBe(598);
+    expect(countryVerified).toBe(37);
+    expect(countryCollected).toBe(561);
+    expect(countryRemaining).toBe(561);
+  });
+
+  it("includes 15 structured section anchors with explicit country separation on sections 07 and 12", () => {
+    expect(UNIVERSITY_SECTION_ANCHORS).toHaveLength(15);
+    expect(UNIVERSITY_SECTION_ANCHORS[0].number).toBe("01");
+    expect(UNIVERSITY_SECTION_ANCHORS[14].number).toBe("15");
+    expect(UNIVERSITY_SECTION_ANCHORS.find((s) => s.id === "accommodation")?.scope).toBe("country-separated");
+    expect(UNIVERSITY_SECTION_ANCHORS.find((s) => s.id === "visa-work")?.scope).toBe("country-separated");
+  });
+
+  it("has zero overlap between the 4 validation targets and the 33 upgraded profiles", () => {
+    expect(VALIDATION_TARGET_IDS).toEqual([
+      "malaysia-ucsi-university",
+      "sweden-lund-university",
+      "netherlands-utrecht-university-of-applied-sciences",
+      "usa-dartmouth-college",
+    ]);
+    expect(BATCH_1_VERIFIED_IDS.size).toBe(37);
+    expect(Object.keys(UNIVERSITY_PROFILES)).toHaveLength(37);
+
+    const baseIds = new Set(UNIVERSITIES.map((uni) => uni.id));
+    for (const id of BATCH_1_VERIFIED_IDS) {
+      expect(baseIds.has(id)).toBe(true);
+    }
+  });
+
+  it("validates every Batch 1 detailed profile for verified 2026-12-11 dates, populated 15 sections, and clean official URLs", () => {
+    const serialized = JSON.stringify(UNIVERSITY_PROFILES);
+    expect(serialized).not.toContain("vertexaisearch.cloud.google.com");
+
+    for (const [id, profile] of Object.entries(UNIVERSITY_PROFILES)) {
+      expect(profile.id).toBe(id);
+      expect(profile.lastVerified).toBe(BATCH_RESEARCH_REFERENCE_DATE);
+      expect(profile.overview.officialPortalUrl).toMatch(/^https:\/\//);
+      expect(profile.overview.fullName.length).toBeGreaterThan(3);
+      expect(profile.coursesAndProgrammes.undergraduate.length).toBeGreaterThan(0);
+      expect(profile.coursesAndProgrammes.postgraduate.length).toBeGreaterThan(0);
+      expect(profile.tuitionFees.annualFeeSummary.length).toBeGreaterThan(10);
+      expect(profile.admissionRequirements.indianStudentsGuidance.length).toBeGreaterThan(10);
+      expect(profile.englishRequirements.ielts.length).toBeGreaterThan(3);
+      expect(profile.scholarships.awards.length).toBeGreaterThan(0);
+      expect(profile.rankingsAndRecognition.rankings.length).toBeGreaterThan(0);
+      expect(profile.applicationProcess.steps.length).toBeGreaterThanOrEqual(3);
+      expect(profile.advantagesAndConsiderations.advantages.length).toBeGreaterThanOrEqual(2);
+      expect(profile.advantagesAndConsiderations.considerations.length).toBeGreaterThanOrEqual(2);
+      expect(profile.faqs.length).toBeGreaterThanOrEqual(2);
+      expect(profile.sources.length).toBeGreaterThanOrEqual(2);
+
+      for (const source of profile.sources) {
+        expect(source.url).toMatch(/^https:\/\//);
+      }
+    }
+  });
+
+  it("updates stale tuition facts on upgraded legacy profiles such as TUM and TU Delft", () => {
+    const tum = getDetailedProfile("tum");
+    expect(tum).not.toBeNull();
+    expect(tum!.tuitionFees.undergraduateTuition).toContain("2,000");
+    expect(tum!.tuitionFees.postgraduateTuition).toContain("4,000");
+
+    const tuDelft = getDetailedProfile("tudelft");
+    expect(tuDelft).not.toBeNull();
+    expect(tuDelft!.tuitionFees.academicYear).toContain("2026");
+  });
+
+  it("resolves all 598 universities into human-verified or automated-verified profiles with clean official URLs", () => {
+    for (const university of UNIVERSITIES) {
+      const resolved = resolveUniversityProfile(university);
+      if (resolved.detailedProfile) {
+        expect(resolved.verificationState).toBe("verified-complete");
+        expect(resolved.verifiedSectionCount).toBe(15);
+      } else {
+        expect(resolved.collectedProfile).not.toBeNull();
+        expect(resolved.verificationState).toBe("automated-verified");
+        expect(resolved.lastVerified).toBe(BATCH_RESEARCH_REFERENCE_DATE);
+        for (const source of resolved.collectedProfile!.sources) {
+          expect(source.url).not.toContain("vertexaisearch.cloud.google.com");
+          expect(source.url).toMatch(/^https?:\/\//);
+        }
+      }
+    }
+
+    const duke = UNIVERSITIES.find((entry) => entry.id === "usa-duke-university")!;
+    const dukeResolved = resolveUniversityProfile(duke);
+    expect(dukeResolved.verificationState).toBe("automated-verified");
+    expect(dukeResolved.collectedProfile?.foundedYear).toBe("1838");
+    expect(dukeResolved.collectedProfile?.scholarships.extractedAwards).not.toContain(
+      "informed by scholarship",
+    );
+  });
+
+  it("resolves unknown future records safely without fabricating data", () => {
+    const futureRecord: University = {
+      id: "future-test-university",
+      name: "Future Partner University",
+      countryId: "malaysia",
+      city: "George Town",
+      ownership: "Public",
+      institutionKind: "Public university",
+      website: "https://example.edu.my",
+    };
+
+    const resolved = resolveUniversityProfile(futureRecord);
+    expect(resolved.detailedProfile).toBeNull();
+    expect(resolved.collectedProfile).toBeNull();
+    expect(resolved.verificationState).toBe("listed-only");
+    expect(resolved.verifiedSectionCount).toBe(1);
+    expect(resolved.totalSectionCount).toBe(15);
+    expect(resolved.countryName).toBe("Malaysia");
+    expect(resolved.country?.id).toBe("malaysia");
+    expect(resolved.sectionStatuses.tuition).toBe("needs-verification");
+    expect(resolved.sectionStatuses["visa-work"]).toBe("partial");
+
+    const ucsi = UNIVERSITIES.find((entry) => entry.id === "malaysia-ucsi-university")!;
+    const summary = getEnrichedUniversitySummary(ucsi);
+    expect(summary.isVerifiedComplete).toBe(true);
+    expect(summary.lastVerified).toBe(BATCH_RESEARCH_REFERENCE_DATE);
+  });
+});

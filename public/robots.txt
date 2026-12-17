@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard
+Disallow: /results
+Disallow: /saved
+Disallow: /roadmap
+Disallow: /assets/aistudio
+Sitemap: https://www.navoraedu.com/sitemap.xml

@@ -152,9 +152,9 @@ export function AuthModal({
             initial="initial"
             animate="animate"
             exit="exit"
-            className="relative z-10 my-auto w-full max-w-md overflow-hidden rounded-3xl border border-[#DCE6F5] bg-white shadow-2xl"
+            className="relative z-10 my-auto max-h-[90vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-3xl border border-[#DCE6F5] bg-white shadow-2xl"
           >
-            <div className="border-b border-[#E8EFF8] bg-gradient-to-b from-[#EEF5FD] to-white px-6 py-5">
+            <div className="border-b border-[#E8EFF8] bg-gradient-to-b from-[#EEF5FD] to-white px-5 py-4 sm:px-6 sm:py-5">
               <button
                 type="button"
                 onClick={onClose}
@@ -182,9 +182,9 @@ export function AuthModal({
           </p>
         </div>
 
-        <div className="p-6">
-          {persistenceMode === "local" && (
-            <div className="mb-4 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">
+        <div className="p-5 sm:p-6">
+          {persistenceMode === "local" && !import.meta.env.PROD && (
+            <div className="mb-3 flex items-start gap-2.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs leading-5 text-amber-900">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
               <span>
                 {authMessage ??
@@ -194,7 +194,7 @@ export function AuthModal({
           )}
 
           {!forgotPasswordMode && (
-            <div className="mb-4 grid grid-cols-2 gap-1 rounded-xl bg-[#F3F6FB] p-1 text-xs font-semibold">
+            <div className="mb-3 grid grid-cols-2 gap-1 rounded-xl bg-[#F3F6FB] p-1 text-xs font-semibold">
               <button
                 type="button"
                 onClick={() => {
@@ -225,20 +225,20 @@ export function AuthModal({
           )}
 
           {forgotPasswordMode ? (
-            <form onSubmit={handleResetPassword} className="space-y-4">
+            <form onSubmit={handleResetPassword} className="space-y-3">
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-[#334663]">
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#8092AB]" />
+                  <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-[#CBD5E1] py-2.5 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                    className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
                   />
                 </div>
               </div>
@@ -259,7 +259,7 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full rounded-full bg-[#1466E8] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white transition hover:bg-[#1054C4] disabled:opacity-60"
+                className="w-full rounded-full bg-[#1466E8] py-2.5 text-[15px] font-semibold tracking-[-0.007em] text-white transition hover:bg-[#1054C4] disabled:opacity-60"
               >
                 {submitting ? "Sending recovery link…" : "Send Recovery Link"}
               </button>
@@ -279,48 +279,50 @@ export function AuthModal({
               </div>
             </form>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-3.5">
+            <form onSubmit={handleSubmit} className="space-y-2.5">
               {mode === "signup" && (
                 <>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#334663]">
-                      Full Name
-                    </label>
-                    <div className="relative">
-                      <User className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#8092AB]" />
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Enter your full name"
-                        className="w-full rounded-xl border border-[#CBD5E1] py-2.5 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#334663]">
-                      Mobile Number
-                    </label>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        value={countryCode}
-                        onChange={(e) => setCountryCode(e.target.value)}
-                        aria-label="Country code"
-                        className="w-20 shrink-0 rounded-xl border border-[#CBD5E1] bg-[#F8FAFE] py-2.5 text-center text-sm font-semibold text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
-                      />
-                      <div className="relative flex-1">
-                        <Phone className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#8092AB]" />
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-[#334663]">
+                        Full Name
+                      </label>
+                      <div className="relative">
+                        <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
                         <input
-                          type="tel"
+                          type="text"
                           required
-                          value={mobile}
-                          onChange={(e) => setMobile(e.target.value)}
-                          placeholder="98765 43210"
-                          className="w-full rounded-xl border border-[#CBD5E1] py-2.5 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Enter your full name"
+                          className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
                         />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-[#334663]">
+                        Mobile Number
+                      </label>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={countryCode}
+                          onChange={(e) => setCountryCode(e.target.value)}
+                          aria-label="Country code"
+                          className="w-16 shrink-0 rounded-xl border border-[#CBD5E1] bg-[#F8FAFE] py-2 text-center text-sm font-semibold text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                        />
+                        <div className="relative min-w-0 flex-1">
+                          <Phone className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
+                          <input
+                            type="tel"
+                            required
+                            value={mobile}
+                            onChange={(e) => setMobile(e.target.value)}
+                            placeholder="98765 43210"
+                            className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -354,14 +356,14 @@ export function AuthModal({
                   Email Address
                 </label>
                 <div className="relative">
-                  <Mail className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#8092AB]" />
+                  <Mail className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
                   <input
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-xl border border-[#CBD5E1] py-2.5 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                    className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
                   />
                 </div>
               </div>
@@ -371,7 +373,7 @@ export function AuthModal({
                   Password
                 </label>
                 <div className="relative">
-                  <Lock className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#8092AB]" />
+                  <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
                   <input
                     type="password"
                     required
@@ -379,7 +381,7 @@ export function AuthModal({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minimum 6 characters"
-                    className="w-full rounded-xl border border-[#CBD5E1] py-2.5 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                    className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
                   />
                 </div>
               </div>
@@ -390,7 +392,7 @@ export function AuthModal({
                     Confirm Password
                   </label>
                   <div className="relative">
-                    <Lock className="pointer-events-none absolute left-3 top-3 h-4 w-4 text-[#8092AB]" />
+                    <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
                     <input
                       type="password"
                       required
@@ -398,7 +400,7 @@ export function AuthModal({
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter your password"
-                      className="w-full rounded-xl border border-[#CBD5E1] py-2.5 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                      className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -470,7 +472,7 @@ export function AuthModal({
               <button
                 type="submit"
                 disabled={submitting || (mode === "signup" && !agreed)}
-                className="mt-1 w-full rounded-full bg-[#1466E8] py-3 text-[15px] font-semibold tracking-[-0.007em] text-white transition hover:bg-[#1054C4] disabled:opacity-60"
+                className="mt-1 w-full rounded-full bg-[#1466E8] py-2.5 text-[15px] font-semibold tracking-[-0.007em] text-white transition hover:bg-[#1054C4] disabled:opacity-60"
               >
                 {submitting
                   ? "Please wait…"

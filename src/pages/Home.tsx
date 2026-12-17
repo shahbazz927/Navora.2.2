@@ -221,7 +221,7 @@ function BlueCheckBadge({ label }: { label: string }) {
 }
 
 export default function Home() {
-  const { aiMessagesRemaining } = useApp();
+  const { aiMessagesRemaining, user } = useApp();
   const [audienceTab, setAudienceTab] = useState<"students" | "parents">("students");
   const [mobileFeaturesOpen, setMobileFeaturesOpen] = useState(false);
   const [aiChatOpen, setAiChatOpen] = useState(false);
@@ -785,10 +785,10 @@ export default function Home() {
             </div>
 
             <Link
-              to="/assessment"
+              to={user.isGuest ? "/assessment" : "/dashboard"}
               className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-[#1466E8] px-6 py-3 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_8px_18px_-4px_rgba(20,102,232,0.5)] transition-[transform,background-color] duration-150 hover:bg-[#1054C4] active:scale-[0.97]"
             >
-              <span>Get Started Free</span>
+              <span>{user.isGuest ? "Get Started Free" : "Open Dashboard"}</span>
               <ArrowRight className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
           </div>
@@ -815,10 +815,10 @@ export default function Home() {
             </div>
 
             <Link
-              to="/assessment"
+              to={user.isGuest ? "/assessment" : "/dashboard"}
               className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#1466E8] px-3 py-2 text-[11px] font-semibold text-white shadow-xs transition-[transform,background-color] duration-150 hover:bg-[#1054C4] active:scale-[0.97]"
             >
-              <span>Get Started Free</span>
+              <span>{user.isGuest ? "Get Started Free" : "Open Dashboard"}</span>
               <ArrowRight className="h-3 w-3" aria-hidden="true" />
             </Link>
           </div>

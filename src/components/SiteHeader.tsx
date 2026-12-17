@@ -11,6 +11,7 @@ import {
   GitCompare,
   GraduationCap,
   Layers,
+  LogOut,
   Menu,
   MessageSquare,
   Search,
@@ -92,8 +93,25 @@ const PROTECTED_NAV_MESSAGES: Record<string, string> = {
 export function SiteHeader() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { latest, requireAuth } = useApp();
+  const { latest, requireAuth, user, signOut } = useApp();
   const isHome = pathname === "/";
+  const displayName = user.name?.trim() || user.email?.split("@")[0] || "Account";
+  const firstName = displayName.split(/\s+/)[0] || "Account";
+  const initials =
+    displayName
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0]?.toUpperCase() ?? "")
+      .join("") || "U";
+  const [profileOpen, setProfileOpen] = useState(false);
+  const profileRef = useRef<HTMLDivElement>(null);
+  const handleSignOut = async () => {
+    setProfileOpen(false);
+    setMobileMenuOpen(false);
+    await signOut();
+    navigate("/");
+  };
 
   const goToResource = (to: string) => {
     const message = PROTECTED_NAV_MESSAGES[to];
@@ -152,6 +170,24 @@ export function SiteHeader() {
       document.removeEventListener("keydown", handleKey);
     };
   }, [resourcesOpen]);
+
+  useEffect(() => {
+    if (!profileOpen) return;
+    const handleOutside = (event: MouseEvent) => {
+      if (profileRef.current && !profileRef.current.contains(event.target as Node)) {
+        setProfileOpen(false);
+      }
+    };
+    const handleKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setProfileOpen(false);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [profileOpen]);
 
   useEffect(() => {
     if (!mobileMenuOpen) return;
@@ -374,13 +410,96 @@ export function SiteHeader() {
               <Search className="h-[18px] w-[18px]" aria-hidden="true" />
             </button>
 
-            <NavLink
-              to="/assessment"
-              className="group hidden items-center gap-1.5 rounded-full bg-[#1466E8] px-5 py-2.5 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_6px_18px_-4px_rgba(20,102,232,0.4)] transition-[transform,background-color,box-shadow] duration-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#1054C4] hover:shadow-[0_10px_22px_-6px_rgba(16,84,196,0.48)] active:scale-[0.97] lg:inline-flex"
-            >
-              <span>Get Started</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
-            </NavLink>
+            {user.isGuest ? (
+              <NavLink
+                to="/assessment"
+                className="group hidden items-center gap-1.5 rounded-full bg-[#1466E8] px-5 py-2.5 text-[15px] font-semibold tracking-[-0.01em] text-white shadow-[0_6px_18px_-4px_rgba(20,102,232,0.4)] transition-[transform,background-color,box-shadow] duration-[160ms] ease-[cubic-bezier(0.16,1,0.3,1)] hover:bg-[#1054C4] hover:shadow-[0_10px_22px_-6px_rgba(16,84,196,0.48)] active:scale-[0.97] lg:inline-flex"
+              >
+                <span>Get Started</span>
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true" />
+              </NavLink>
+            ) : (
+              <div className="relative hidden lg:block" ref={profileRef}>
+                <button
+                  type="button"
+                  onClick={() => setProfileOpen((prev) => !prev)}
+                  aria-expanded={profileOpen}
+                  aria-haspopup="menu"
+                  aria-label={`Account menu for ${displayName}`}
+                  className={cn(
+                    "inline-flex items-center gap-2 rounded-full border py-1.5 pl-1.5 pr-3 text-[14px] font-semibold tracking-[-0.01em] transition-[background-color,border-color,box-shadow] duration-150 active:scale-[0.98]",
+                    profileOpen
+                      ? "border-[#1466E8]/40 bg-white text-[#0B1729] shadow-[0_6px_18px_-8px_rgba(20,102,232,0.45)]"
+                      : "border-[#D6E6FB] bg-white/80 text-[#0B1729] hover:border-[#1466E8]/35 hover:bg-white",
+                  )}
+                >
+                  <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1466E8] text-[12px] font-bold text-white">
+                    {initials}
+                  </span>
+                  <span className="max-w-[110px] truncate">{firstName}</span>
+                  <ChevronDown
+                    className={cn(
+                      "h-3.5 w-3.5 text-[#52627C] transition-transform duration-150",
+                      profileOpen && "rotate-180",
+                    )}
+                    aria-hidden="true"
+                  />
+                </button>
+
+                <AnimatePresence>
+                  {profileOpen && (
+                    <motion.div
+                      role="menu"
+                      aria-label="Account menu"
+                      variants={dropdownVariants}
+                      initial="initial"
+                      animate="animate"
+                      exit="exit"
+                      className="absolute right-0 top-full z-50 mt-3 w-64 origin-top-right rounded-2xl border border-[#DCE6F5] bg-white/95 p-2 shadow-[0_20px_48px_-12px_rgba(11,23,41,0.18)] backdrop-blur-xl"
+                    >
+                      <div className="mb-1 border-b border-[#EEF2F8] px-3 pb-3 pt-2">
+                        <p className="truncate text-[14px] font-semibold text-[#0B1729]">{displayName}</p>
+                        {user.email ? (
+                          <p className="truncate text-[12px] text-[#52627C]">{user.email}</p>
+                        ) : null}
+                      </div>
+                      {[
+                        { to: "/dashboard", label: "Career Dashboard", icon: Compass },
+                        { to: "/roadmap", label: "6-Month Roadmap", icon: GraduationCap },
+                        { to: "/saved", label: "Saved Roles & Reports", icon: Bookmark },
+                      ].map((item) => {
+                        const Icon = item.icon;
+                        return (
+                          <button
+                            key={item.to}
+                            type="button"
+                            role="menuitem"
+                            onClick={() => {
+                              setProfileOpen(false);
+                              navigate(item.to);
+                            }}
+                            className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-medium text-[#1E2F4D] transition-colors duration-150 hover:bg-[#F5F8FE] hover:text-[#1466E8] active:scale-[0.99]"
+                          >
+                            <Icon className="h-4 w-4 text-[#1466E8]" aria-hidden="true" />
+                            {item.label}
+                          </button>
+                        );
+                      })}
+                      <div className="my-1 border-t border-[#EEF2F8]" />
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={() => void handleSignOut()}
+                        className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-[14px] font-medium text-[#B42318] transition-colors duration-150 hover:bg-[#FEF3F2] active:scale-[0.99]"
+                      >
+                        <LogOut className="h-4 w-4" aria-hidden="true" />
+                        Sign out
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
 
             {/* Mobile Hamburger Button (matches mobile reference) */}
             <button
@@ -441,6 +560,29 @@ export function SiteHeader() {
               </div>
 
               <div className="flex-1 overflow-y-auto px-5 py-4">
+                {!user.isGuest ? (
+                  <div className="mb-3 rounded-2xl border border-[#DCE6F5] bg-[#F7FAFF] p-3">
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1466E8] text-sm font-bold text-white">
+                        {initials}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate text-sm font-semibold text-[#0B1729]">{displayName}</p>
+                        {user.email ? (
+                          <p className="truncate text-xs text-[#52627C]">{user.email}</p>
+                        ) : null}
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => void handleSignOut()}
+                      className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#F1D5D2] bg-white px-3 py-2 text-xs font-semibold text-[#B42318] transition-colors hover:bg-[#FEF3F2] active:scale-[0.99]"
+                    >
+                      <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                      Sign out
+                    </button>
+                  </div>
+                ) : null}
                 <button
                   type="button"
                   onClick={() => {
@@ -530,11 +672,11 @@ export function SiteHeader() {
 
               <div className="border-t border-[#E3E9F2] p-5">
                 <NavLink
-                  to="/assessment"
+                  to={user.isGuest ? "/assessment" : "/dashboard"}
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex w-full items-center justify-center gap-2 rounded-full bg-[#1466E8] px-5 py-3 text-sm font-semibold text-white shadow-sm transition-[transform,background-color] duration-150 hover:bg-[#1054C4] active:scale-[0.98]"
                 >
-                  <span>Get Started Free</span>
+                  <span>{user.isGuest ? "Get Started Free" : "Open Dashboard"}</span>
                   <ArrowRight className="h-4 w-4" />
                 </NavLink>
               </div>

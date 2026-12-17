@@ -102,7 +102,7 @@ export default function UniversityDetail() {
       </button>
       <UniversityHero resolved={resolved} />
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div className="min-w-0">
           <UniversitySections resolved={resolved} />
         </div>

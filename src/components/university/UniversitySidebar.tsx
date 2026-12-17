@@ -54,7 +54,7 @@ export function UniversitySidebar({ resolved }: { resolved: ResolvedUniversityPr
   const countryPortalUrl = country ? safeExternalUrl(country.sourceUrl) : null;
 
   return (
-    <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
+    <aside className="min-w-0 space-y-5 lg:sticky lg:top-24 lg:self-start">
       <UniversitySectionNav sectionStatuses={sectionStatuses} />
 
       {/* Quick Institutional Facts */}

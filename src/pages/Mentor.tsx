@@ -21,7 +21,7 @@ function isValidContact(value: string): boolean {
 }
 
 export default function Mentor() {
-  const { user, authLoading, latest, mentorRequests, addMentorRequest } = useApp();
+  const { user, authLoading, latest, mentorRequests, addMentorRequest, requireAuth } = useApp();
   const [bookingOpen, setBookingOpen] = useState(false);
   const [bookingMounted, setBookingMounted] = useState(false);
 
@@ -106,7 +106,21 @@ export default function Mentor() {
             >
               <Video className="h-4 w-4" /> Book Free 15-Min Mentor Call
             </Button>
-            <LinkButton to="/dashboard" variant="secondary">
+            <LinkButton
+              to="/dashboard"
+              variant="secondary"
+              onClick={(event) => {
+                if (
+                  !requireAuth({
+                    initialMode: "signin",
+                    message: "Log in to open your Career Dashboard and track your matches.",
+                    action: { type: "navigate", to: "/dashboard" },
+                  })
+                ) {
+                  event.preventDefault();
+                }
+              }}
+            >
               Back to Career Dashboard
             </LinkButton>
           </div>

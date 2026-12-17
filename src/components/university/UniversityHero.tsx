@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ChevronRight, ExternalLink, Globe, MapPin, Camera } from "lucide-react";
 import type { ResolvedUniversityProfile } from "../../data/studyAbroad";
+import { useApp } from "../../context/AppContext";
 import { safeExternalUrl } from "../../lib/text";
 import { getUniversityImage } from "../../lib/universityImageResolver";
 import { VerificationBadge } from "./VerificationBadge";
@@ -10,6 +11,7 @@ interface UniversityHeroProps {
 }
 
 export function UniversityHero({ resolved }: UniversityHeroProps) {
+  const { requireAuth } = useApp();
   const {
     university,
     countryName,
@@ -20,6 +22,7 @@ export function UniversityHero({ resolved }: UniversityHeroProps) {
     verifiedSectionCount,
     totalSectionCount,
   } = resolved;
+  const compareTo = `/study-abroad?view=compare&ids=${encodeURIComponent(university.id)}`;
   const officialUrl = safeExternalUrl(
     detailedProfile?.overview.officialPortalUrl ??
       collectedProfile?.officialPortalUrl ??
@@ -112,7 +115,18 @@ export function UniversityHero({ resolved }: UniversityHeroProps) {
               </a>
             ) : null}
             <Link
-              to={`/study-abroad?view=compare&ids=${encodeURIComponent(university.id)}`}
+              to={compareTo}
+              onClick={(event) => {
+                if (
+                  !requireAuth({
+                    initialMode: "signup",
+                    message: "Create an account to compare universities side by side.",
+                    action: { type: "navigate", to: compareTo },
+                  })
+                ) {
+                  event.preventDefault();
+                }
+              }}
               className="inline-flex h-11 items-center gap-2 rounded-control border border-[var(--color-accent-primary)] bg-[var(--color-bg-canvas)] px-4 text-[15px] font-semibold tracking-[-0.007em] text-[var(--color-accent-primary)] transition-colors hover:bg-[var(--color-bg-subtle)]"
             >
               Compare University

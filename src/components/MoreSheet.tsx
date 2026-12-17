@@ -14,7 +14,13 @@ import {
   Users,
   X,
 } from "lucide-react";
+import { useApp } from "../context/AppContext";
 import { cn } from "../lib/utils";
+
+const PROTECTED_SHEET_MESSAGES: Record<string, string> = {
+  "/dashboard": "Log in to open your Career Dashboard and track your matches.",
+  "/saved": "Log in to see your saved roles and reports.",
+};
 
 const sections = [
   {
@@ -43,6 +49,7 @@ const sections = [
 const loadDomMax = () => import("../lib/motionFeatures").then((mod) => mod.domMax);
 
 export default function MoreSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { requireAuth } = useApp();
   const reduceMotion = useReducedMotion();
   const dragControls = useDragControls();
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -165,7 +172,20 @@ export default function MoreSheet({ open, onClose }: { open: boolean; onClose: (
                     <li key={item.to}>
                       <NavLink
                         to={item.to}
-                        onClick={onClose}
+                        onClick={(event) => {
+                          const message = PROTECTED_SHEET_MESSAGES[item.to];
+                          if (
+                            message &&
+                            !requireAuth({
+                              initialMode: "signin",
+                              message,
+                              action: { type: "navigate", to: item.to },
+                            })
+                          ) {
+                            event.preventDefault();
+                          }
+                          onClose();
+                        }}
                         className={({ isActive }) =>
                           cn(
                             "flex min-h-12 touch-manipulation items-center gap-3 text-[15px] transition-colors active:bg-mist",

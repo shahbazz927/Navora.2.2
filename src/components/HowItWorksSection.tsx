@@ -16,6 +16,7 @@ import {
   UserCheck,
   Video,
 } from "lucide-react";
+import { useApp } from "../context/AppContext";
 import { HUMAN_MENTORS } from "../data/mentors";
 import { SKILL_PROFILES } from "../data/skillTaxonomy";
 import { APPLE_EASE, VIEWPORT_ONCE } from "../lib/motion";
@@ -228,6 +229,7 @@ const ROADMAP_MILESTONES = [
 ];
 
 export function HowItWorksSection({ onBookMentor, asPage = false }: HowItWorksSectionProps) {
+  const { requireAuth } = useApp();
   const shouldReduceMotion = useReducedMotion();
   const [activeStepIndex, setActiveStepIndex] = useState(0);
 
@@ -964,6 +966,17 @@ export function HowItWorksSection({ onBookMentor, asPage = false }: HowItWorksSe
                 </Link>
                 <Link
                   to="/roadmap"
+                  onClick={(event) => {
+                    if (
+                      !requireAuth({
+                        initialMode: "signin",
+                        message: "Log in to open your personalized 6-month roadmap.",
+                        action: { type: "navigate", to: "/roadmap" },
+                      })
+                    ) {
+                      event.preventDefault();
+                    }
+                  }}
                   className="text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
                 >
                   Open My Roadmap

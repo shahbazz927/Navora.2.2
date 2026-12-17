@@ -26,6 +26,7 @@ import {
   X,
 } from "lucide-react";
 import { Badge, Button } from "../components/ui";
+import { useApp } from "../context/AppContext";
 import {
   annualCostINR,
   BUDGET_RANGES,
@@ -488,6 +489,7 @@ function UniversityCard({
 
 export default function StudyAbroad() {
   const navigate = useNavigate();
+  const { requireAuth } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const collectedReady = useCollectedProfiles();
   const initialViewParam = searchParams.get("view");
@@ -513,6 +515,26 @@ export default function StudyAbroad() {
         : "landing";
 
   const [view, setView] = useState<View>(initialView);
+
+  const openCompareView = () => {
+    if (
+      !requireAuth({
+        initialMode: "signup",
+        message: "Create an account to compare universities side by side.",
+        action: {
+          type: "custom",
+          run: () => {
+            setView("compare");
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          },
+        },
+      })
+    ) {
+      return;
+    }
+    setView("compare");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   // Sync view when searchParams change (such as browser back/forward buttons or direct navigation)
   useEffect(() => {
@@ -933,7 +955,7 @@ export default function StudyAbroad() {
           )}
           <button
             type="button"
-            onClick={() => setView("compare")}
+            onClick={openCompareView}
             className="inline-flex items-center gap-1.5 rounded-full border border-[#DCE6F5] bg-[#F5F8FE] px-4 py-1.5 text-xs font-semibold text-[#1D6AE5] transition hover:bg-[#E9F1FD]"
           >
             Compare Universities ({compareIds.length}/4)
@@ -1092,10 +1114,7 @@ export default function StudyAbroad() {
               </button>
               <button
                 type="button"
-                onClick={() => {
-                  setView("compare");
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                }}
+                onClick={openCompareView}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#1466E8] px-4 py-2 text-xs font-semibold text-white hover:bg-[#1054C4]"
               >
                 Compare Side by Side <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

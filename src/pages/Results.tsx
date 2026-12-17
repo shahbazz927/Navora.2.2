@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowRight, Bookmark, Check, ChevronDown, Info, LayoutDashboard, X } from "lucide-react";
-import { AuthModal } from "../components/AuthModal";
 import { ParentClaimInviteCard, StudentParentInviteCard } from "../components/ParentInvitePanel";
 import { AppleCardReveal, AppleSectionReveal } from "../components/AppleTextReveal";
 import { ResultsPageSkeleton } from "../components/Skeletons";
@@ -280,58 +279,70 @@ function Panel({ title, items }: { title: string; items: string[] }) {
 
 function ReportActionsBar({ outcome }: { outcome: AssessmentOutcome }) {
   const navigate = useNavigate();
-  const { user, saveReport, isReportSaved } = useApp();
+  const { saveReport, isReportSaved, requireAuth } = useApp();
   const [feedback, setFeedback] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
-  const [authMounted, setAuthMounted] = useState(false);
   const alreadySaved = isReportSaved(outcome.result.id);
 
   function handleGoToDashboard() {
-    if (user.isGuest) {
-      setAuthMounted(true);
-      setAuthOpen(true);
+    if (
+      !requireAuth({
+        initialMode: "signin",
+        message: "Log in to open your Career Dashboard and track your matches.",
+        action: { type: "navigate", to: "/dashboard" },
+      })
+    ) {
       return;
     }
     navigate("/dashboard");
   }
 
-  return (
-    <>
-      <div className="mt-6 flex flex-wrap items-center gap-3">
-        <Button variant="ghost" onClick={handleGoToDashboard}>
-          <LayoutDashboard className="h-4 w-4" /> Go to Dashboard
-        </Button>
-        <Button
-          variant="secondary"
-          onClick={() => {
-            saveReport(outcome);
-            setFeedback(true);
-          }}
-        >
-          {alreadySaved || feedback ? (
-            <>
-              <Check className="h-4 w-4 text-positive" /> Report Saved
-            </>
-          ) : (
-            <>
-              <Bookmark className="h-4 w-4" /> Save Full Report
-            </>
-          )}
-        </Button>
-        <LinkButton to="/roadmap">
-          Open Personalized Roadmap
-        </LinkButton>
-      </div>
+  function handleSaveReport() {
+    if (
+      !requireAuth({
+        initialMode: "signup",
+        message: "Create an account to save your assessment results.",
+        action: { type: "save-report", outcome },
+      })
+    ) {
+      return;
+    }
+    saveReport(outcome);
+    setFeedback(true);
+  }
 
-      {authMounted ? (
-        <AuthModal
-          isOpen={authOpen}
-          onClose={() => setAuthOpen(false)}
-          initialMode="signup"
-          onAuthenticated={() => navigate("/dashboard")}
-        />
-      ) : null}
-    </>
+  return (
+    <div className="mt-6 flex flex-wrap items-center gap-3">
+      <Button variant="ghost" onClick={handleGoToDashboard}>
+        <LayoutDashboard className="h-4 w-4" /> Go to Dashboard
+      </Button>
+      <Button variant="secondary" onClick={handleSaveReport}>
+        {alreadySaved || feedback ? (
+          <>
+            <Check className="h-4 w-4 text-positive" /> Report Saved
+          </>
+        ) : (
+          <>
+            <Bookmark className="h-4 w-4" /> Save Full Report
+          </>
+        )}
+      </Button>
+      <LinkButton
+        to="/roadmap"
+        onClick={(event) => {
+          if (
+            !requireAuth({
+              initialMode: "signin",
+              message: "Log in to open your personalized 6-month roadmap.",
+              action: { type: "navigate", to: "/roadmap" },
+            })
+          ) {
+            event.preventDefault();
+          }
+        }}
+      >
+        Open Personalized Roadmap
+      </LinkButton>
+    </div>
   );
 }
 
@@ -351,7 +362,7 @@ function LegacyVersionBanner({ version }: { version?: number }) {
 
 function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result: AssessmentResult }) {
   const { profile, recommendations, roadmap } = result;
-  const { saveCareer, removeCareer, isSaved } = useApp();
+  const { saveCareer, removeCareer, isSaved, requireAuth } = useApp();
   const [toast, setToast] = useState<string | null>(null);
   const [calcOpen, setCalcOpen] = useState(false);
   const primary = recommendations.ranked.length
@@ -491,6 +502,15 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
               rank={index + 1}
               saved={isSaved(rec.job.id)}
               onSave={() => {
+                if (
+                  !requireAuth({
+                    initialMode: "signup",
+                    message: `Create an account to save ${rec.job.role} to your shortlist.`,
+                    action: { type: "save-career", jobId: rec.job.id, role: rec.job.role },
+                  })
+                ) {
+                  return;
+                }
                 saveCareer(rec.job.id, rec.job.role);
                 showToast("Added to Saved items");
               }}
@@ -531,6 +551,15 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
                         removeCareer(rec.job.id);
                         showToast("Removed from Saved items");
                       } else {
+                        if (
+                          !requireAuth({
+                            initialMode: "signup",
+                            message: `Create an account to save ${rec.job.role} to your shortlist.`,
+                            action: { type: "save-career", jobId: rec.job.id, role: rec.job.role },
+                          })
+                        ) {
+                          return;
+                        }
                         saveCareer(rec.job.id, rec.job.role);
                         showToast("Added to Saved items");
                       }
@@ -589,7 +618,21 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
           <h2 className="mt-2 text-xl font-semibold tracking-tight">{roadmap.headline}</h2>
           <p className="mt-3 text-sm leading-6 text-ink-mute">{roadmap.summary}</p>
           <div className="mt-5 flex flex-wrap gap-3">
-            <LinkButton to="/roadmap" size="sm">
+            <LinkButton
+              to="/roadmap"
+              size="sm"
+              onClick={(event) => {
+                if (
+                  !requireAuth({
+                    initialMode: "signin",
+                    message: "Log in to open your personalized 6-month roadmap.",
+                    action: { type: "navigate", to: "/roadmap" },
+                  })
+                ) {
+                  event.preventDefault();
+                }
+              }}
+            >
               Open the 6-month roadmap
             </LinkButton>
             <LinkButton to="/mentor" variant="secondary" size="sm">
@@ -634,7 +677,21 @@ function DegreeResults({ outcome, result }: { outcome: AssessmentOutcome; result
         <LinkButton to="/assessment" variant="secondary">
           Run another assessment
         </LinkButton>
-        <LinkButton to="/saved" variant="ghost">
+        <LinkButton
+          to="/saved"
+          variant="ghost"
+          onClick={(event) => {
+            if (
+              !requireAuth({
+                initialMode: "signin",
+                message: "Log in to see your saved roles and reports.",
+                action: { type: "navigate", to: "/saved" },
+              })
+            ) {
+              event.preventDefault();
+            }
+          }}
+        >
           View saved roles
         </LinkButton>
       </div>

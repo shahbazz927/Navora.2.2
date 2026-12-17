@@ -2,6 +2,7 @@ import { useEffect, useMemo } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import { EmptyState, LinkButton } from "../components/ui";
+import { useApp } from "../context/AppContext";
 import { UniversityHero } from "../components/university/UniversityHero";
 import { UniversitySections } from "../components/university/UniversitySections";
 import { UniversitySidebar } from "../components/university/UniversitySidebar";
@@ -16,6 +17,7 @@ import { useCollectedProfiles } from "../lib/useCollectedProfiles";
 
 export default function UniversityDetail() {
   const { universityId } = useParams();
+  const { requireAuth } = useApp();
   const collectedReady = useCollectedProfiles();
 
   const university: University | undefined = useMemo(
@@ -130,6 +132,17 @@ export default function UniversityDetail() {
         <div className="flex items-center gap-4">
           <Link
             to="/dashboard"
+            onClick={(event) => {
+              if (
+                !requireAuth({
+                  initialMode: "signin",
+                  message: "Log in to open your Career Dashboard and track your matches.",
+                  action: { type: "navigate", to: "/dashboard" },
+                })
+              ) {
+                event.preventDefault();
+              }
+            }}
             className="text-sm font-medium text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]"
           >
             Go to Dashboard

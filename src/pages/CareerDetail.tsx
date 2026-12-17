@@ -62,6 +62,7 @@ export default function CareerDetail() {
     saved: savedEntries,
     results,
     skillProgress,
+    requireAuth,
   } = useApp();
   const latest = latestDegreeAssessment(results);
   const [undo, setUndo] = useState<SavedCareer | null>(null);
@@ -205,6 +206,15 @@ export default function CareerDetail() {
                       removeCareer(job.id);
                       if (entry) setUndo(entry);
                     } else {
+                      if (
+                        !requireAuth({
+                          initialMode: "signup",
+                          message: `Create an account to save ${job.role} to your shortlist.`,
+                          action: { type: "save-career", jobId: job.id, role: job.role },
+                        })
+                      ) {
+                        return;
+                      }
                       saveCareer(job.id, job.role);
                       setToast("Added to Saved items");
                       window.setTimeout(() => setToast(null), 2200);

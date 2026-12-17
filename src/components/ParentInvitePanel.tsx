@@ -454,6 +454,7 @@ export function ParentClaimInviteCard({
         initialMode="signup"
         defaultRole="parent"
         onAuthenticated={() => {
+          setAuthOpen(false);
           void loadLinkedStudent();
         }}
       />

@@ -83,11 +83,32 @@ const resourceItems = [
   },
 ];
 
+const PROTECTED_NAV_MESSAGES: Record<string, string> = {
+  "/dashboard": "Log in to open your Career Dashboard and track your matches.",
+  "/roadmap": "Log in to open your personalized 6-month roadmap.",
+  "/saved": "Log in to see your saved roles and reports.",
+};
+
 export function SiteHeader() {
   const { pathname } = useLocation();
   const navigate = useNavigate();
-  const { latest } = useApp();
+  const { latest, requireAuth } = useApp();
   const isHome = pathname === "/";
+
+  const goToResource = (to: string) => {
+    const message = PROTECTED_NAV_MESSAGES[to];
+    if (
+      message &&
+      !requireAuth({
+        initialMode: "signin",
+        message,
+        action: { type: "navigate", to },
+      })
+    ) {
+      return;
+    }
+    navigate(to);
+  };
 
   const [scrolled, setScrolled] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
@@ -306,7 +327,7 @@ export function SiteHeader() {
                           role="menuitem"
                           onClick={() => {
                             setResourcesOpen(false);
-                            navigate(item.to);
+                            goToResource(item.to);
                           }}
                           className="group flex w-full items-start gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-150 hover:bg-[#F5F8FE] active:scale-[0.99]"
                         >
@@ -483,7 +504,20 @@ export function SiteHeader() {
                       <NavLink
                         key={item.to}
                         to={item.to}
-                        onClick={() => setMobileMenuOpen(false)}
+                        onClick={(event) => {
+                          setMobileMenuOpen(false);
+                          const message = PROTECTED_NAV_MESSAGES[item.to];
+                          if (
+                            message &&
+                            !requireAuth({
+                              initialMode: "signin",
+                              message,
+                              action: { type: "navigate", to: item.to },
+                            })
+                          ) {
+                            event.preventDefault();
+                          }
+                        }}
                         className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#2A3A55] transition-colors hover:bg-[#F5F8FE] active:bg-[#EEF5FD]"
                       >
                         <Icon className="h-4 w-4 text-[#1466E8]" />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { AlertCircle, CheckCircle2, Lock, Mail, Phone, ShieldCheck, User, X } from "lucide-react";
+import { AlertCircle, CheckCircle2, Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, User, X } from "lucide-react";
 import { useApp } from "../context/AppContext";
 import { validateSignUpFields } from "../lib/assessmentSync";
 import { modalBackdropVariants, modalPanelVariants } from "../lib/motion";
@@ -12,6 +12,7 @@ interface AuthModalProps {
   initialMode?: "signin" | "signup";
   defaultRole?: "student" | "parent";
   onAuthenticated?: () => void;
+  contextMessage?: string | null;
 }
 
 export function AuthModal({
@@ -20,6 +21,7 @@ export function AuthModal({
   initialMode = "signup",
   defaultRole = "student",
   onAuthenticated,
+  contextMessage,
 }: AuthModalProps) {
   const { signIn, signUp, requestPasswordReset, persistenceMode, authMessage } = useApp();
   const [mode, setMode] = useState<"signin" | "signup">(initialMode);
@@ -29,6 +31,8 @@ export function AuthModal({
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [role, setRole] = useState<"student" | "parent">(defaultRole);
   const [agreed, setAgreed] = useState(false);
   const [forgotPasswordMode, setForgotPasswordMode] = useState(false);
@@ -42,10 +46,24 @@ export function AuthModal({
       setRole(defaultRole);
       setAgreed(false);
       setForgotPasswordMode(false);
+      setShowPassword(false);
+      setShowConfirmPassword(false);
       setError(null);
       setInfoMessage(null);
     }
   }, [isOpen, initialMode, defaultRole]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [isOpen, onClose]);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -104,8 +122,11 @@ export function AuthModal({
       return;
     }
 
-    onClose();
-    onAuthenticated?.();
+    if (onAuthenticated) {
+      onAuthenticated();
+    } else {
+      onClose();
+    }
   }
 
   async function handleResetPassword(e: React.FormEvent) {
@@ -176,9 +197,11 @@ export function AuthModal({
           <p className="mt-1 text-[13px] sm:text-[14px] leading-[1.45] text-[#52627C]">
             {forgotPasswordMode
               ? "Enter your account email to receive a Supabase password recovery link."
-              : mode === "signin"
-                ? "Log in with your email and password to open your career dashboard."
-                : "Create your account to save your career results and continue your journey."}
+              : contextMessage
+                ? contextMessage
+                : mode === "signin"
+                  ? "Log in with your email and password to open your career dashboard."
+                  : "Create your account to save your career results and continue your journey."}
           </p>
         </div>
 
@@ -282,47 +305,48 @@ export function AuthModal({
             <form onSubmit={handleSubmit} className="space-y-2.5">
               {mode === "signup" && (
                 <>
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-[#334663]">
-                        Full Name
-                      </label>
-                      <div className="relative">
-                        <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-[#334663]">
+                      Full Name
+                    </label>
+                    <div className="relative">
+                      <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
+                      <input
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="Enter your full name"
+                        className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="mb-1 block text-xs font-semibold text-[#334663]">
+                      Mobile Number
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        inputMode="numeric"
+                        value={countryCode}
+                        onChange={(e) => setCountryCode(e.target.value)}
+                        aria-label="Country code"
+                        className="w-20 shrink-0 rounded-xl border border-[#CBD5E1] bg-[#F8FAFE] py-2 text-center text-sm font-semibold text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                      />
+                      <div className="relative min-w-0 flex-1">
+                        <Phone className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
                         <input
-                          type="text"
+                          type="tel"
+                          inputMode="numeric"
+                          autoComplete="tel"
                           required
-                          value={name}
-                          onChange={(e) => setName(e.target.value)}
-                          placeholder="Enter your full name"
+                          value={mobile}
+                          onChange={(e) => setMobile(e.target.value.replace(/\D/g, "").slice(0, 15))}
+                          placeholder="98765 43210"
                           className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
                         />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="mb-1 block text-xs font-semibold text-[#334663]">
-                        Mobile Number
-                      </label>
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={countryCode}
-                          onChange={(e) => setCountryCode(e.target.value)}
-                          aria-label="Country code"
-                          className="w-16 shrink-0 rounded-xl border border-[#CBD5E1] bg-[#F8FAFE] py-2 text-center text-sm font-semibold text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
-                        />
-                        <div className="relative min-w-0 flex-1">
-                          <Phone className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
-                          <input
-                            type="tel"
-                            required
-                            value={mobile}
-                            onChange={(e) => setMobile(e.target.value)}
-                            placeholder="98765 43210"
-                            className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
-                          />
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -375,14 +399,24 @@ export function AuthModal({
                 <div className="relative">
                   <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
                   <input
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     required
                     minLength={6}
+                    autoComplete={mode === "signin" ? "current-password" : "new-password"}
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="Minimum 6 characters"
-                    className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                    className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-10 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
                   />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword((prev) => !prev)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                    className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[#8092AB] transition-colors hover:bg-[#F3F6FB] hover:text-[#0B1729]"
+                  >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                  </button>
                 </div>
               </div>
 
@@ -394,14 +428,24 @@ export function AuthModal({
                   <div className="relative">
                     <Lock className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
                     <input
-                      type="password"
+                      type={showConfirmPassword ? "text" : "password"}
                       required
                       minLength={6}
+                      autoComplete="new-password"
                       value={confirmPassword}
                       onChange={(e) => setConfirmPassword(e.target.value)}
                       placeholder="Re-enter your password"
-                      className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                      className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-10 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
                     />
+                    <button
+                      type="button"
+                      onClick={() => setShowConfirmPassword((prev) => !prev)}
+                      aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+                      aria-pressed={showConfirmPassword}
+                      className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-lg text-[#8092AB] transition-colors hover:bg-[#F3F6FB] hover:text-[#0B1729]"
+                    >
+                      {showConfirmPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </button>
                   </div>
                 </div>
               )}
@@ -499,6 +543,9 @@ export function AuthModal({
               )}
             </form>
           )}
+          <p className="mt-3 text-center text-[11px] leading-4 text-[#8092AB]">
+            No spam. Your progress and saved choices stay private.
+          </p>
         </div>
       </motion.div>
     </motion.div>

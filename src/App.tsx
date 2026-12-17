@@ -2,8 +2,10 @@ import { Suspense, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import { MotionConfig } from "motion/react";
 import { AppLayout } from "./components/AppLayout";
+import { AuthModal } from "./components/AuthModal";
 import { ProtectedRoute } from "./components/ProtectedRoute";
 import { LaunchSplash } from "./components/LaunchSplash";
+import { useApp } from "./context/AppContext";
 import { RouteSkeletonFallback } from "./components/Skeletons";
 import { lazyWithRetry } from "./lib/lazyWithRetry";
 import Home from "./pages/Home";
@@ -31,12 +33,32 @@ const StudyAbroad = lazyWithRetry(() => import("./pages/StudyAbroad"));
 const Terms = lazyWithRetry(() => import("./pages/Terms"));
 const UniversityDetail = lazyWithRetry(() => import("./pages/UniversityDetail"));
 
+function GlobalAuthModal() {
+  const {
+    authModalOpen,
+    authModalMessage,
+    authModalDefaultMode,
+    closeAuthModal,
+    completeAuthModal,
+  } = useApp();
+  return (
+    <AuthModal
+      isOpen={authModalOpen}
+      onClose={closeAuthModal}
+      onAuthenticated={completeAuthModal}
+      initialMode={authModalDefaultMode}
+      contextMessage={authModalMessage}
+    />
+  );
+}
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
 
   return (
     <MotionConfig reducedMotion="user">
       {showSplash && <LaunchSplash onComplete={() => setShowSplash(false)} />}
+      <GlobalAuthModal />
       <Suspense fallback={<RouteSkeletonFallback />}>
         <Routes>
           <Route

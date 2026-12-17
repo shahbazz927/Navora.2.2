@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { motion } from "motion/react";
 import { GraduationCap, Home, Menu, Route, Target } from "lucide-react";
+import { useApp } from "../context/AppContext";
 import { APPLE_EASE } from "../lib/motion";
 import { cn } from "../lib/utils";
 
@@ -23,6 +24,7 @@ const itemClass =
   "relative flex min-h-14 touch-manipulation flex-col items-center justify-center gap-0.5 whitespace-nowrap text-[10.5px] leading-none tracking-[0.01em] transition-[transform,color,background-color] duration-150 ease-out active:scale-[0.94] motion-reduce:active:scale-100";
 
 export function MobileTabBar() {
+  const { requireAuth } = useApp();
   const [open, setOpen] = useState(false);
   const [hasOpened, setHasOpened] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -60,6 +62,18 @@ export function MobileTabBar() {
               <NavLink
                 to={item.to}
                 end={item.end}
+                onClick={(event) => {
+                  if (
+                    item.to === "/roadmap" &&
+                    !requireAuth({
+                      initialMode: "signin",
+                      message: "Log in to open your personalized 6-month roadmap.",
+                      action: { type: "navigate", to: "/roadmap" },
+                    })
+                  ) {
+                    event.preventDefault();
+                  }
+                }}
                 className={({ isActive }) =>
                   cn(
                     itemClass,

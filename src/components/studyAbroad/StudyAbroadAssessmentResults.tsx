@@ -1,6 +1,7 @@
 import { useState, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Badge, LinkButton } from "../ui";
+import { useApp } from "../../context/AppContext";
 import type { StudyAbroadAssessmentResult, UniversityMatchResult } from "../../services/studyAbroadAssessmentEngine";
 import { COUNTRIES, annualCostINR, type StudyCountry } from "../../data/studyAbroad.js";
 import {
@@ -54,12 +55,43 @@ export function StudyAbroadAssessmentResults({
   onViewPlan,
   onSelectUniversity,
 }: Props) {
+  const navigate = useNavigate();
+  const { requireAuth } = useApp();
   const { answers, summary } = result;
   const [savedIds, setSavedIds] = useState<string[]>([]);
   const [compareIds, setCompareIds] = useState<string[]>([]);
 
+  const goToDashboard = () => {
+    if (
+      !requireAuth({
+        initialMode: "signin",
+        message: "Log in to open your Career Dashboard and track your matches.",
+        action: { type: "navigate", to: "/dashboard" },
+      })
+    ) {
+      return;
+    }
+    navigate("/dashboard");
+  };
+
   const toggleSave = (id: string) => {
-    setSavedIds((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
+    const apply = () => {
+      setSavedIds((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id]));
+    };
+    if (savedIds.includes(id)) {
+      apply();
+      return;
+    }
+    if (
+      !requireAuth({
+        initialMode: "signup",
+        message: "Create an account to save this university and sync it across devices.",
+        action: { type: "custom", run: apply },
+      })
+    ) {
+      return;
+    }
+    apply();
   };
 
   const toggleCompare = (id: string) => {
@@ -109,7 +141,16 @@ export function StudyAbroadAssessmentResults({
         >
           ← Retake Assessment
         </button>
-        <LinkButton to="/dashboard" variant="secondary" size="sm" className="gap-1.5 font-medium">
+        <LinkButton
+          to="/dashboard"
+          variant="secondary"
+          size="sm"
+          className="gap-1.5 font-medium"
+          onClick={(event) => {
+            event.preventDefault();
+            goToDashboard();
+          }}
+        >
           <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
           Go to Dashboard
         </LinkButton>
@@ -665,7 +706,14 @@ export function StudyAbroadAssessmentResults({
               Review your personalized roadmap, saved universities, and study abroad milestones anytime.
             </p>
           </div>
-          <LinkButton to="/dashboard" className="gap-2">
+          <LinkButton
+            to="/dashboard"
+            className="gap-2"
+            onClick={(event) => {
+              event.preventDefault();
+              goToDashboard();
+            }}
+          >
             <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
             Open Career Dashboard
           </LinkButton>

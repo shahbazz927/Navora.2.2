@@ -8,6 +8,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { useNavigate } from "react-router-dom";
 import type {
   AppUser,
   AssessmentOutcome,
@@ -156,6 +157,18 @@ export interface MentorRequestOutcome {
   error?: string;
 }
 
+export type PendingAuthAction =
+  | { type: "navigate"; to: string }
+  | { type: "save-career"; jobId: string; role: string }
+  | { type: "save-report"; outcome: AssessmentOutcome }
+  | { type: "custom"; run: () => void };
+
+export interface RequireAuthOptions {
+  message?: string;
+  initialMode?: "signin" | "signup";
+  action?: PendingAuthAction;
+}
+
 interface AppContextValue {
   user: NavAppUser;
   authLoading: boolean;
@@ -199,13 +212,24 @@ interface AppContextValue {
   clearResults: () => void;
   aiMessagesRemaining: number;
   decrementAiMessage: () => void;
+  authModalOpen: boolean;
+  authModalMessage: string | null;
+  authModalDefaultMode: "signin" | "signup";
+  requireAuth: (options?: RequireAuthOptions) => boolean;
+  closeAuthModal: () => void;
+  completeAuthModal: () => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
 
 export function AppProvider({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
   const [user, setUser] = useState<NavAppUser>(GUEST_USER);
   const [authLoading, setAuthLoading] = useState<boolean>(isSupabaseConfigured);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMessage, setAuthModalMessage] = useState<string | null>(null);
+  const [authModalDefaultMode, setAuthModalDefaultMode] = useState<"signin" | "signup">("signup");
+  const [pendingAuthAction, setPendingAuthAction] = useState<PendingAuthAction | null>(null);
 
   const [results, setResults] = useState<AssessmentOutcome[]>(() =>
     readLegacyIfGuest("guest", "navora.results.v1", "results", []),
@@ -1110,6 +1134,44 @@ export function AppProvider({ children }: { children: ReactNode }) {
     removeKey(`navora.assessmentDraft.${user.id}.v2`);
   }, [user.id]);
 
+  const requireAuth = useCallback(
+    (options?: RequireAuthOptions) => {
+      if (!user.isGuest) return true;
+      setPendingAuthAction(options?.action ?? null);
+      setAuthModalMessage(options?.message ?? null);
+      setAuthModalDefaultMode(options?.initialMode ?? "signup");
+      setAuthModalOpen(true);
+      return false;
+    },
+    [user.isGuest],
+  );
+
+  const closeAuthModal = useCallback(() => {
+    setAuthModalOpen(false);
+    setAuthModalMessage(null);
+    setPendingAuthAction(null);
+  }, []);
+
+  const completeAuthModal = useCallback(() => {
+    setAuthModalOpen(false);
+    setAuthModalMessage(null);
+  }, []);
+
+  useEffect(() => {
+    if (!pendingAuthAction || user.isGuest) return;
+    const action = pendingAuthAction;
+    setPendingAuthAction(null);
+    if (action.type === "navigate") {
+      navigate(action.to);
+    } else if (action.type === "save-career") {
+      saveCareer(action.jobId, action.role);
+    } else if (action.type === "save-report") {
+      saveReport(action.outcome);
+    } else {
+      action.run();
+    }
+  }, [pendingAuthAction, user.isGuest, navigate, saveCareer, saveReport]);
+
   const unreadCount = useMemo(
     () => notifications.filter((n) => !n.read).length,
     [notifications],
@@ -1153,6 +1215,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       signOut,
       clearResults,
       decrementAiMessage,
+      authModalOpen,
+      authModalMessage,
+      authModalDefaultMode,
+      requireAuth,
+      closeAuthModal,
+      completeAuthModal,
     }),
     [
       user,
@@ -1188,6 +1256,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       signOut,
       clearResults,
       decrementAiMessage,
+      authModalOpen,
+      authModalMessage,
+      authModalDefaultMode,
+      requireAuth,
+      closeAuthModal,
+      completeAuthModal,
     ],
   );
 

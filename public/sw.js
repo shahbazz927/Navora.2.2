@@ -1,9 +1,10 @@
-const CACHE_NAME = "navora-v1";
+const CACHE_NAME = "navora-v2";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/manifest.webmanifest",
   "/favicon.ico",
+  "/favicon.png",
   "/favicon-16x16.png",
   "/favicon-32x32.png",
   "/apple-touch-icon.png",

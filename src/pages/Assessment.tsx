@@ -795,6 +795,7 @@ export default function Assessment() {
     setError(null);
     if (activeIndex < questions.length - 1) {
       setActiveIndex((idx) => idx + 1);
+      window.scrollTo({ top: 0, behavior: "smooth" });
       if (stage === "twelfth") markClass12Edited();
     }
   }

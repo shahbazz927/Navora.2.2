@@ -43,7 +43,7 @@ export function MatchesSubView({
 
   if (!latest) {
     return (
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-8 text-center shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-5 text-center shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-8">
         <h2 className="text-[21px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">No Career Matches Generated Yet</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-[#52627C]">
           Complete your stage-specific assessment to generate explainable career matches, fit scores, and stage suitability reports.
@@ -77,7 +77,7 @@ export function MatchesSubView({
           </div>
         ) : null}
 
-        <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+        <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -201,7 +201,7 @@ export function MatchesSubView({
             Saved under an earlier version without recalculating.
           </div>
         ) : null}
-        <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+        <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="text-xl font-bold text-[#0B1729]">{guidance.headline}</h2>
             <Link
@@ -290,7 +290,7 @@ export function MatchesSubView({
   }
 
   return (
-    <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+    <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
       <h2 className="text-xl font-bold text-[#0B1729]">{latest.result.guidance.headline}</h2>
       <p className="mt-2 text-sm text-[#52627C]">{latest.result.guidance.summary}</p>
       <div className="mt-4 space-y-2 text-sm text-[#1E2F4D]">
@@ -311,7 +311,7 @@ export function RoadmapSubView() {
 
   if (!latest || !roadmap) {
     return (
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-8 text-center shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-5 text-center shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-8">
         <h2 className="text-[21px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">Personalized Roadmap Locked</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-[#52627C]">
           Take your assessment first so NAVORA can tailor milestones and monthly actions to your current class or degree year.
@@ -328,7 +328,7 @@ export function RoadmapSubView() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             {roadmap.stageBadge && (
@@ -384,7 +384,7 @@ export function RoadmapSubView() {
         </div>
       </div>
 
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
         <h3 className="text-lg font-bold text-[#0B1729]">Month-by-Month Execution Plan</h3>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
           {roadmap.months.map((m) => (
@@ -413,7 +413,7 @@ export function RoadmapSubView() {
 export function SkillGapsSubView({ gaps }: { gaps: SkillGapItem[] }) {
   if (!gaps.length) {
     return (
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-8 text-center shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-5 text-center shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-8">
         <h2 className="text-[21px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">No Skill Gaps Computed Yet</h2>
         <p className="mx-auto mt-2 max-w-md text-sm text-[#52627C]">
           Skill gaps are derived directly from your assessment skills and top matched career requirements.
@@ -429,7 +429,7 @@ export function SkillGapsSubView({ gaps }: { gaps: SkillGapItem[] }) {
   }
 
   return (
-    <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+    <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
       <h2 className="text-[21px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">Priority Skill Gaps</h2>
       <p className="mt-1 text-xs text-[#52627C]">
         Synced directly from the requirements of your matched career roles.
@@ -538,7 +538,7 @@ export function CompareSubView({ initialJobId }: { initialJobId?: string | null 
   }
 
   return (
-    <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+    <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-[21px] sm:text-[24px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">Compare Career Options</h2>
@@ -576,7 +576,8 @@ export function CompareSubView({ initialJobId }: { initialJobId?: string | null 
       </div>
 
       {jobs.length >= 2 && (
-        <div className="mt-6 overflow-x-auto">
+        <div className="-mx-4 mt-6 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+          <p className="mb-2 text-[11px] text-[#64748B] sm:hidden">Swipe sideways to see all columns.</p>
           <table className="w-full min-w-[640px] border-collapse text-left text-sm">
             <thead>
               <tr className="border-b border-[#E6EEF8]">
@@ -654,7 +655,7 @@ export function SavedSubView() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-[19px] sm:text-[21px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">Saved Assessment Reports</h2>
@@ -701,7 +702,7 @@ export function SavedSubView() {
         )}
       </div>
 
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-[19px] sm:text-[21px] font-semibold leading-[1.28] tracking-[-0.015em] text-[#0B1729]">Saved Career Roles</h2>
@@ -805,7 +806,7 @@ export function CareerMentorSubView() {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EAF2FE] px-3 py-1 text-xs font-semibold text-[#1466E8]">
@@ -996,7 +997,7 @@ export function SettingsSubView({ onOpenAuth }: { onOpenAuth: () => void }) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-6 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
+      <div className="rounded-2xl border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
         <h2 className="text-xl font-bold text-[#0B1729]">Account &amp; Profile Settings</h2>
         <p className="mt-1 text-xs text-[#52627C]">
           Manage how NAVORA personalizes your career guidance and stores your data.

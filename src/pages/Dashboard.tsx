@@ -324,7 +324,7 @@ export default function Dashboard() {
   );
 
   return (
-    <div className="flex min-h-screen bg-[#F5F8FD] text-[#0B1729]">
+    <div className="flex min-h-screen overflow-x-hidden bg-[#F5F8FD] text-[#0B1729]">
       <a
         href="#main-dashboard"
         className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#1466E8] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white"
@@ -398,13 +398,13 @@ export default function Dashboard() {
 
         <main id="main-dashboard" tabIndex={-1} className="mx-auto max-w-[1160px] px-4 pt-5 pb-[calc(4.5rem+env(safe-area-inset-bottom))] focus:outline-none sm:px-7 sm:pt-6 sm:pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-6">
           {/* Top Welcome Banner */}
-          <section className="relative overflow-hidden rounded-[24px] border border-[#DCE8FA] bg-gradient-to-r from-[#DCEBFB] via-[#EAF3FE] to-[#F5F9FF] px-6 py-7 shadow-[0_8px_28px_-12px_rgba(11,23,41,0.08)] sm:px-9 sm:py-9">
+          <section className="relative overflow-hidden rounded-[24px] border border-[#DCE8FA] bg-gradient-to-r from-[#DCEBFB] via-[#EAF3FE] to-[#F5F9FF] px-4 py-5 shadow-[0_8px_28px_-12px_rgba(11,23,41,0.08)] sm:px-9 sm:py-9">
             {/* Architectural Banner Image blended cleanly on the right */}
             <img
               src={DASHBOARD_BANNER_IMAGE}
               alt="Modern university architecture backdrop"
               referrerPolicy="no-referrer"
-              className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover object-right opacity-85 sm:w-[68%]"
+              className="pointer-events-none absolute inset-y-0 right-0 h-full w-full object-cover object-right opacity-60 sm:w-[68%] sm:opacity-85"
             />
             <div
               className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#DFEEFD] via-[#E8F2FE]/92 to-transparent sm:via-[#E8F2FE]/80"
@@ -436,7 +436,7 @@ export default function Dashboard() {
                       initial="initial"
                       animate="animate"
                       exit="exit"
-                      className="absolute right-0 top-11 z-40 w-80 origin-top-right rounded-2xl border border-[#DCE6F5] bg-white/95 p-3 shadow-xl backdrop-blur-xl"
+                      className="fixed left-4 right-4 top-20 z-50 w-auto origin-top-right rounded-2xl border border-[#DCE6F5] bg-white/95 p-3 shadow-xl backdrop-blur-xl sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:z-40 sm:w-80"
                     >
                       <div className="flex items-center justify-between border-b border-[#EEF3FA] pb-2">
                         <span className="text-xs font-bold text-[#0B1729]">Notifications</span>
@@ -498,7 +498,7 @@ export default function Dashboard() {
                       initial="initial"
                       animate="animate"
                       exit="exit"
-                      className="absolute right-0 top-11 z-40 w-60 origin-top-right rounded-2xl border border-[#DCE6F5] bg-white/95 p-2 shadow-xl backdrop-blur-xl"
+                      className="fixed left-4 right-4 top-20 z-50 w-auto origin-top-right rounded-2xl border border-[#DCE6F5] bg-white/95 p-2 shadow-xl backdrop-blur-xl sm:absolute sm:left-auto sm:right-0 sm:top-11 sm:z-40 sm:w-60"
                     >
                       <div className="border-b border-[#EEF3FA] px-3 py-2">
                         <p className="text-xs font-bold text-[#0B1729]">
@@ -551,17 +551,17 @@ export default function Dashboard() {
 
             {/* Welcome Copy & CTA */}
             <div className="relative z-10 max-w-xl pb-4 pt-1">
-              <h1 className="text-[32px] sm:text-[38px] lg:text-[42px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0B1729]">
+              <h1 className="text-[26px] sm:text-[38px] lg:text-[42px] font-semibold leading-[1.12] tracking-[-0.025em] text-[#0B1729]">
                 {welcomeTitle}
               </h1>
-              <p className="mt-2 text-[16px] sm:text-[17px] leading-[1.55] text-[#334663]">
+              <p className="mt-2 text-[15px] sm:text-[17px] leading-[1.55] text-[#334663]">
                 Let’s continue building your future with NAVORA.
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3">
                 <button
                   type="button"
                   onClick={() => setActiveTab("roadmap")}
-                  className="inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-5 py-2.5 text-[15px] font-semibold tracking-[-0.007em] text-white shadow-xs transition hover:bg-[#1054C4]"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#1466E8] px-4 py-2 text-[14px] font-semibold tracking-[-0.007em] text-white shadow-xs transition hover:bg-[#1054C4] sm:px-5 sm:py-2.5 sm:text-[15px]"
                 >
                   <span>View Your Roadmap</span>
                   <ArrowRight className="h-3.5 w-3.5" />
@@ -581,38 +581,38 @@ export default function Dashboard() {
           {/* 4 Verified Platform Overview Statistics */}
           <section
             aria-label="Platform content statistics"
-            className="relative z-20 -mt-5 grid grid-cols-2 gap-3.5 px-1 sm:grid-cols-4 sm:gap-4 sm:px-3"
+            className="relative z-20 -mt-5 grid grid-cols-2 gap-2.5 px-0 sm:grid-cols-4 sm:gap-4 sm:px-3"
           >
-            <div className="flex items-center gap-3.5 rounded-[18px] border border-[#E6EEF8] bg-white px-4 py-3.5 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF2FE] text-[#1466E8]">
+            <div className="flex min-w-0 items-center gap-2.5 overflow-hidden rounded-[18px] border border-[#E6EEF8] bg-white px-3 py-3 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:gap-3.5 sm:px-4 sm:py-3.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2FE] text-[#1466E8] sm:h-10 sm:w-10">
                 <Briefcase className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-[17px] font-bold leading-tight tabular-nums text-[#0B1729]">
+                <p className="text-[14px] font-bold leading-tight tabular-nums text-[#0B1729] sm:text-[17px]">
                   {stats.stagesCount} Stages
                 </p>
                 <p className="truncate text-[11px] text-[#52627C]">Guided Journey</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 rounded-[18px] border border-[#E6EEF8] bg-white px-4 py-3.5 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF2FE] text-[#1466E8]">
+            <div className="flex min-w-0 items-center gap-2.5 overflow-hidden rounded-[18px] border border-[#E6EEF8] bg-white px-3 py-3 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:gap-3.5 sm:px-4 sm:py-3.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2FE] text-[#1466E8] sm:h-10 sm:w-10">
                 <GraduationCap className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-[17px] font-bold leading-tight tabular-nums text-[#0B1729]">
+                <p className="text-[14px] font-bold leading-tight tabular-nums text-[#0B1729] sm:text-[17px]">
                   {stats.degreesCount} Degrees
                 </p>
                 <p className="truncate text-[11px] text-[#52627C]">Explore Options</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 rounded-[18px] border border-[#E6EEF8] bg-white px-4 py-3.5 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF2FE] text-[#1466E8]">
+            <div className="flex min-w-0 items-center gap-2.5 overflow-hidden rounded-[18px] border border-[#E6EEF8] bg-white px-3 py-3 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:gap-3.5 sm:px-4 sm:py-3.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2FE] text-[#1466E8] sm:h-10 sm:w-10">
                 <BarChart3 className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-[17px] font-bold leading-tight tabular-nums text-[#0B1729]">
+                <p className="text-[14px] font-bold leading-tight tabular-nums text-[#0B1729] sm:text-[17px]">
                   {stats.careerRolesCount} Career Roles
                 </p>
                 <p className="truncate text-[11px] text-[#52627C]">
@@ -621,12 +621,12 @@ export default function Dashboard() {
               </div>
             </div>
 
-            <div className="flex items-center gap-3.5 rounded-[18px] border border-[#E6EEF8] bg-white px-4 py-3.5 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)]">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EAF2FE] text-[#1466E8]">
+            <div className="flex min-w-0 items-center gap-2.5 overflow-hidden rounded-[18px] border border-[#E6EEF8] bg-white px-3 py-3 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:gap-3.5 sm:px-4 sm:py-3.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAF2FE] text-[#1466E8] sm:h-10 sm:w-10">
                 <HelpCircle className="h-[18px] w-[18px]" aria-hidden="true" />
               </span>
               <div className="min-w-0">
-                <p className="text-[17px] font-bold leading-tight tabular-nums text-[#0B1729]">
+                <p className="text-[14px] font-bold leading-tight tabular-nums text-[#0B1729] sm:text-[17px]">
                   {stats.effectiveQuestionsCount} Qs
                 </p>
                 <p className="truncate text-[11px] text-[#52627C]">Question Bank</p>
@@ -675,8 +675,8 @@ export default function Dashboard() {
                 {/* Middle Row: Career Matches + Personalized Roadmap */}
                 <div className="grid gap-5 lg:grid-cols-[1.22fr_1fr]">
                   {/* Your Career Matches Card */}
-                  <section className="rounded-[22px] border border-[#E6EEF8] bg-white p-5 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
-                    <div className="flex items-center justify-between">
+                  <section className="rounded-[22px] border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <h2 className="text-[17px] font-bold tracking-tight text-[#0B1729]">
                         {latest?.kind === "stream" && latest.result.guidance.isClass10StreamDiscovery
                           ? "Class 10 Stream Directions"
@@ -710,7 +710,7 @@ export default function Dashboard() {
                                   src={getCareerThumbnail(rec.job)}
                                   alt={`${rec.job.role} visual`}
                                   referrerPolicy="no-referrer"
-                                  className="h-12 w-[72px] shrink-0 rounded-xl border border-[#E6EEF8] object-cover sm:h-[52px] sm:w-20"
+                                  className="h-11 w-16 shrink-0 rounded-xl border border-[#E6EEF8] object-cover sm:h-[52px] sm:w-20"
                                 />
                                 <div className="min-w-0">
                                   <p className="truncate text-[14.5px] font-semibold text-[#0B1729] group-hover:text-[#1466E8]">
@@ -818,8 +818,8 @@ export default function Dashboard() {
                   </section>
 
                   {/* Your Personalized Roadmap Card */}
-                  <section className="rounded-[22px] border border-[#E6EEF8] bg-white p-5 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
-                    <div className="flex items-center justify-between">
+                  <section className="rounded-[22px] border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <h2 className="text-[17px] font-bold tracking-tight text-[#0B1729]">
                         Your Personalized Roadmap
                       </h2>
@@ -906,7 +906,7 @@ export default function Dashboard() {
                 {/* Bottom Row: Priority Skill Gaps + Quick Actions */}
                 <div className="grid gap-5 lg:grid-cols-[1fr_1fr]">
                   {/* Priority Skill Gaps Card */}
-                  <section className="rounded-[22px] border border-[#E6EEF8] bg-white p-5 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
+                  <section className="rounded-[22px] border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
                     <div className="flex items-center justify-between">
                       <h2 className="text-[17px] font-bold tracking-tight text-[#0B1729]">
                         Priority Skill Gaps
@@ -971,7 +971,7 @@ export default function Dashboard() {
                   </section>
 
                   {/* Quick Actions Card */}
-                  <section className="rounded-[22px] border border-[#E6EEF8] bg-white p-5 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
+                  <section className="rounded-[22px] border border-[#E6EEF8] bg-white p-4 shadow-[0_6px_24px_-8px_rgba(11,23,41,0.06)] sm:p-6">
                     <h2 className="text-[17px] font-bold tracking-tight text-[#0B1729]">
                       Quick Actions
                     </h2>

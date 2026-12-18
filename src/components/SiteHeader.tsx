@@ -88,6 +88,11 @@ const PROTECTED_NAV_MESSAGES: Record<string, string> = {
   "/dashboard": "Log in to open your Career Dashboard and track your matches.",
   "/roadmap": "Log in to open your personalized 6-month roadmap.",
   "/saved": "Log in to see your saved roles and reports.",
+  "/compare": "Create an account to compare careers side by side.",
+};
+
+const PROTECTED_NAV_MODES: Record<string, "signin" | "signup"> = {
+  "/compare": "signup",
 };
 
 export function SiteHeader() {
@@ -118,7 +123,7 @@ export function SiteHeader() {
     if (
       message &&
       !requireAuth({
-        initialMode: "signin",
+        initialMode: PROTECTED_NAV_MODES[to] ?? "signin",
         message,
         action: { type: "navigate", to },
       })
@@ -652,7 +657,7 @@ export function SiteHeader() {
                           if (
                             message &&
                             !requireAuth({
-                              initialMode: "signin",
+                              initialMode: PROTECTED_NAV_MODES[item.to] ?? "signin",
                               message,
                               action: { type: "navigate", to: item.to },
                             })

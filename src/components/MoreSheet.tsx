@@ -20,6 +20,11 @@ import { cn } from "../lib/utils";
 const PROTECTED_SHEET_MESSAGES: Record<string, string> = {
   "/dashboard": "Log in to open your Career Dashboard and track your matches.",
   "/saved": "Log in to see your saved roles and reports.",
+  "/compare": "Create an account to compare careers side by side.",
+};
+
+const PROTECTED_SHEET_MODES: Record<string, "signin" | "signup"> = {
+  "/compare": "signup",
 };
 
 const sections = [
@@ -177,7 +182,7 @@ export default function MoreSheet({ open, onClose }: { open: boolean; onClose: (
                           if (
                             message &&
                             !requireAuth({
-                              initialMode: "signin",
+                              initialMode: PROTECTED_SHEET_MODES[item.to] ?? "signin",
                               message,
                               action: { type: "navigate", to: item.to },
                             })

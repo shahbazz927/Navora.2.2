@@ -1,6 +1,7 @@
-import { Suspense, useState } from "react";
-import { Route, Routes } from "react-router-dom";
-import { MotionConfig } from "motion/react";
+import { Suspense, useEffect, useState } from "react";
+import { Navigate, Route, Routes } from "react-router-dom";
+import { AnimatePresence, motion, MotionConfig } from "motion/react";
+import { CheckCircle2 } from "lucide-react";
 import { AppLayout } from "./components/AppLayout";
 import { AuthModal } from "./components/AuthModal";
 import { ProtectedRoute } from "./components/ProtectedRoute";
@@ -52,6 +53,35 @@ function GlobalAuthModal() {
   );
 }
 
+function AuthResumeToast() {
+  const { authResumeToast, clearAuthResumeToast } = useApp();
+
+  useEffect(() => {
+    if (!authResumeToast) return;
+    const timeout = window.setTimeout(clearAuthResumeToast, 4200);
+    return () => window.clearTimeout(timeout);
+  }, [authResumeToast, clearAuthResumeToast]);
+
+  return (
+    <AnimatePresence>
+      {authResumeToast ? (
+        <motion.div
+          initial={{ opacity: 0, y: 16, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 12, scale: 0.98 }}
+          transition={{ duration: 0.2, ease: "easeOut" }}
+          role="status"
+          aria-live="polite"
+          className="fixed inset-x-4 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-[60] mx-auto flex max-w-md items-center gap-2 rounded-2xl border border-[#DCE6F5] bg-white px-4 py-3 text-sm font-medium text-[#0B1729] shadow-[0_18px_48px_-16px_rgba(11,23,41,0.22)] lg:bottom-6"
+        >
+          <CheckCircle2 className="h-4 w-4 shrink-0 text-[#1466E8]" aria-hidden="true" />
+          <span>{authResumeToast}</span>
+        </motion.div>
+      ) : null}
+    </AnimatePresence>
+  );
+}
+
 export default function App() {
   const [showSplash, setShowSplash] = useState(true);
 
@@ -59,6 +89,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       {showSplash && <LaunchSplash onComplete={() => setShowSplash(false)} />}
       <GlobalAuthModal />
+      <AuthResumeToast />
       <Suspense fallback={<RouteSkeletonFallback />}>
         <Routes>
           <Route
@@ -76,6 +107,7 @@ export default function App() {
             <Route path="results" element={<Results />} />
             <Route path="courses" element={<Courses />} />
             <Route path="courses/:degreeSlug" element={<CourseDetail />} />
+            <Route path="career" element={<Navigate to="/careers" replace />} />
             <Route path="careers" element={<Careers />} />
             <Route path="careers/:jobId" element={<CareerDetail />} />
             <Route path="skills" element={<Skills />} />

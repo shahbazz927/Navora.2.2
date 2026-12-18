@@ -86,7 +86,7 @@ export function StudyAbroadAssessmentResults({
       !requireAuth({
         initialMode: "signup",
         message: "Create an account to save this university and sync it across devices.",
-        action: { type: "custom", run: apply },
+        action: { type: "custom", run: apply, toast: "University saved to your account." },
       })
     ) {
       return;
@@ -95,7 +95,25 @@ export function StudyAbroadAssessmentResults({
   };
 
   const toggleCompare = (id: string) => {
-    setCompareIds((prev) => (prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id].slice(0, 4)));
+    const apply = () => {
+      setCompareIds((prev) =>
+        prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id].slice(0, 4),
+      );
+    };
+    if (compareIds.includes(id)) {
+      apply();
+      return;
+    }
+    if (
+      !requireAuth({
+        initialMode: "signup",
+        message: "Create an account to compare universities side by side.",
+        action: { type: "custom", run: apply, toast: "University added to your compare list." },
+      })
+    ) {
+      return;
+    }
+    apply();
   };
 
   // Resolve target country data from genuine dataset

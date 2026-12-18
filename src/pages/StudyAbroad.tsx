@@ -632,11 +632,27 @@ export default function StudyAbroad() {
   }, [compareIds]);
 
   const toggleCompareId = (id: string) => {
-    setCompareIds((prev) => {
-      if (prev.includes(id)) return prev.filter((item) => item !== id);
-      if (prev.length >= 4) return [...prev.slice(1), id];
-      return [...prev, id];
-    });
+    const apply = () => {
+      setCompareIds((prev) => {
+        if (prev.includes(id)) return prev.filter((item) => item !== id);
+        if (prev.length >= 4) return [...prev.slice(1), id];
+        return [...prev, id];
+      });
+    };
+    if (compareIds.includes(id)) {
+      apply();
+      return;
+    }
+    if (
+      !requireAuth({
+        initialMode: "signup",
+        message: "Create an account to compare universities side by side.",
+        action: { type: "custom", run: apply, toast: "University added to your compare list." },
+      })
+    ) {
+      return;
+    }
+    apply();
   };
 
   useEffect(() => {

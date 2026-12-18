@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, CheckCircle2, Eye, EyeOff, Lock, Mail, Phone, ShieldCheck, User, X } from "lucide-react";
@@ -39,6 +39,7 @@ export function AuthModal({
   const [error, setError] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -55,14 +56,45 @@ export function AuthModal({
 
   useEffect(() => {
     if (!isOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    panelRef.current?.focus();
+
+    const focusables = () => {
+      const panel = panelRef.current;
+      if (!panel) return [] as HTMLElement[];
+      return Array.from(
+        panel.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((node) => node.offsetParent !== null);
+    };
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const nodes = focusables();
+      if (!nodes.length) return;
+      const first = nodes[0];
+      const last = nodes[nodes.length - 1];
+      if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      } else if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
       }
     };
+
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      document.body.style.overflow = previousOverflow;
+    };
   }, [isOpen, onClose]);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -169,11 +201,13 @@ export function AuthModal({
           />
 
           <motion.div
+            ref={panelRef}
+            tabIndex={-1}
             variants={modalPanelVariants}
             initial="initial"
             animate="animate"
             exit="exit"
-            className="relative z-10 my-auto max-h-[90vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-3xl border border-[#DCE6F5] bg-white shadow-2xl"
+            className="relative z-10 my-auto max-h-[90vh] w-full max-w-md overflow-y-auto overflow-x-hidden rounded-3xl border border-[#DCE6F5] bg-white shadow-2xl outline-none"
           >
             <div className="border-b border-[#E8EFF8] bg-gradient-to-b from-[#EEF5FD] to-white px-5 py-4 sm:px-6 sm:py-5">
               <button
@@ -305,48 +339,50 @@ export function AuthModal({
             <form onSubmit={handleSubmit} className="space-y-2.5">
               {mode === "signup" && (
                 <>
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#334663]">
-                      Full Name
-                    </label>
-                    <div className="relative">
-                      <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
-                      <input
-                        type="text"
-                        required
-                        value={name}
-                        onChange={(e) => setName(e.target.value)}
-                        placeholder="Enter your full name"
-                        className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="mb-1 block text-xs font-semibold text-[#334663]">
-                      Mobile Number
-                    </label>
-                    <div className="flex gap-2">
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        value={countryCode}
-                        onChange={(e) => setCountryCode(e.target.value)}
-                        aria-label="Country code"
-                        className="w-20 shrink-0 rounded-xl border border-[#CBD5E1] bg-[#F8FAFE] py-2 text-center text-sm font-semibold text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
-                      />
-                      <div className="relative min-w-0 flex-1">
-                        <Phone className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-[#334663]">
+                        Full Name
+                      </label>
+                      <div className="relative">
+                        <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-[#8092AB]" />
                         <input
-                          type="tel"
-                          inputMode="numeric"
-                          autoComplete="tel"
+                          type="text"
                           required
-                          value={mobile}
-                          onChange={(e) => setMobile(e.target.value.replace(/\D/g, "").slice(0, 15))}
-                          placeholder="98765 43210"
+                          value={name}
+                          onChange={(e) => setName(e.target.value)}
+                          placeholder="Full name"
                           className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-9 pr-3 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
                         />
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="mb-1 block text-xs font-semibold text-[#334663]">
+                        Mobile Number
+                      </label>
+                      <div className="flex gap-1.5">
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          value={countryCode}
+                          onChange={(e) => setCountryCode(e.target.value)}
+                          aria-label="Country code"
+                          className="w-16 shrink-0 rounded-xl border border-[#CBD5E1] bg-[#F8FAFE] px-1 py-2 text-center text-sm font-semibold text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                        />
+                        <div className="relative min-w-0 flex-1">
+                          <Phone className="pointer-events-none absolute left-2.5 top-2.5 h-4 w-4 text-[#8092AB]" />
+                          <input
+                            type="tel"
+                            inputMode="numeric"
+                            autoComplete="tel"
+                            required
+                            value={mobile}
+                            onChange={(e) => setMobile(e.target.value.replace(/\D/g, "").slice(0, 15))}
+                            placeholder="98765 43210"
+                            className="w-full rounded-xl border border-[#CBD5E1] py-2 pl-8 pr-2 text-sm text-[#0B1729] focus:border-[#1466E8] focus:outline-none"
+                          />
+                        </div>
                       </div>
                     </div>
                   </div>

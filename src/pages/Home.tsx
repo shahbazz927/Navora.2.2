@@ -221,7 +221,7 @@ function BlueCheckBadge({ label }: { label: string }) {
 }
 
 export default function Home() {
-  const { aiMessagesRemaining, user } = useApp();
+  const { aiMessagesRemaining, user, requireAuth } = useApp();
   const [audienceTab, setAudienceTab] = useState<"students" | "parents">("students");
   const [mobileFeaturesOpen, setMobileFeaturesOpen] = useState(false);
   const [aiChatOpen, setAiChatOpen] = useState(false);
@@ -666,6 +666,18 @@ export default function Home() {
                     <InteractiveLinkCard
                       to={feature.href}
                       size="compact"
+                      onClick={(event) => {
+                        if (
+                          feature.href === "/compare" &&
+                          !requireAuth({
+                            initialMode: "signup",
+                            message: "Create an account to compare careers side by side.",
+                            action: { type: "navigate", to: "/compare" },
+                          })
+                        ) {
+                          event.preventDefault();
+                        }
+                      }}
                       className="group flex h-full flex-col items-center justify-center rounded-[16px] border border-[#DCE6F5] bg-white px-3 py-5 text-center shadow-[0_6px_20px_-14px_rgba(11,23,41,0.12)] transition-[box-shadow,border-color] duration-200 ease-out hover:border-[#1466E8]/45 hover:shadow-elevated"
                     >
                       <Icon
@@ -735,6 +747,18 @@ export default function Home() {
                         key={feature.title}
                         to={feature.href}
                         size="compact"
+                        onClick={(event) => {
+                          if (
+                            feature.href === "/compare" &&
+                            !requireAuth({
+                              initialMode: "signup",
+                              message: "Create an account to compare careers side by side.",
+                              action: { type: "navigate", to: "/compare" },
+                            })
+                          ) {
+                            event.preventDefault();
+                          }
+                        }}
                         className="flex flex-col items-center rounded-[14px] border border-[#DCE6F5] bg-white p-3.5 text-center shadow-xs transition-[border-color,box-shadow] duration-200 hover:border-[#1466E8]/45"
                       >
                         <Icon className="h-5 w-5 text-[#1466E8]" aria-hidden="true" />

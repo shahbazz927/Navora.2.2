@@ -4,8 +4,10 @@ import { Badge, LinkButton } from "../components/ui";
 import { InteractiveLinkCard } from "../components/InteractiveCard";
 import { formatSalary, normalise, titleCase } from "../lib/utils";
 import { getDegree, questionBank } from "../services/questionBank";
+import { useApp } from "../context/AppContext";
 
 export default function Careers() {
+  const { requireAuth } = useApp();
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState("");
   const paramDegree = searchParams.get("degree");
@@ -124,7 +126,21 @@ export default function Careers() {
 
       <div className="mt-10 flex flex-wrap gap-3">
         <LinkButton to="/assessment">Run the assessment</LinkButton>
-        <LinkButton to="/compare" variant="ghost">
+        <LinkButton
+          to="/compare"
+          variant="ghost"
+          onClick={(event) => {
+            if (
+              !requireAuth({
+                initialMode: "signup",
+                message: "Create an account to compare careers side by side.",
+                action: { type: "navigate", to: "/compare" },
+              })
+            ) {
+              event.preventDefault();
+            }
+          }}
+        >
           Compare saved roles
         </LinkButton>
       </div>

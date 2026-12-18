@@ -7,10 +7,12 @@ import { Badge, EmptyState, LinkButton } from "../components/ui";
 import { DEGREE_CATALOG, getDegreeCatalogBySlug } from "../lib/degreeCatalog";
 import { applyDocumentSeo, buildCourseDetailSeo, NOT_FOUND_SEO } from "../lib/seo";
 import { formatSalary, titleCase } from "../lib/utils";
+import { useApp } from "../context/AppContext";
 
 export default function CourseDetail() {
   const { degreeSlug } = useParams();
   const degree = getDegreeCatalogBySlug(degreeSlug);
+  const { requireAuth } = useApp();
 
   useEffect(() => {
     if (!degree) {
@@ -83,7 +85,21 @@ export default function CourseDetail() {
             Filter {degree.jobs.length} careers in library
           </LinkButton>
           {degree.jobs.length >= 2 ? (
-            <LinkButton to={`/compare?ids=${compareIds}`} variant="ghost">
+            <LinkButton
+              to={`/compare?ids=${compareIds}`}
+              variant="ghost"
+              onClick={(event) => {
+                if (
+                  !requireAuth({
+                    initialMode: "signup",
+                    message: "Create an account to compare careers side by side.",
+                    action: { type: "navigate", to: `/compare?ids=${compareIds}` },
+                  })
+                ) {
+                  event.preventDefault();
+                }
+              }}
+            >
               Compare sample roles
             </LinkButton>
           ) : null}

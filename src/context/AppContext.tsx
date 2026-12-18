@@ -161,12 +161,44 @@ export type PendingAuthAction =
   | { type: "navigate"; to: string }
   | { type: "save-career"; jobId: string; role: string }
   | { type: "save-report"; outcome: AssessmentOutcome }
-  | { type: "custom"; run: () => void };
+  | { type: "custom"; run: () => void; toast?: string };
 
 export interface RequireAuthOptions {
   message?: string;
   initialMode?: "signin" | "signup";
   action?: PendingAuthAction;
+}
+
+const PENDING_ACTION_KEY = "navora.pendingAuthAction.v1";
+const PENDING_ACTION_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+type PersistedPendingAuthAction =
+  | { type: "save-career"; jobId: string; role: string }
+  | { type: "save-report"; outcome: AssessmentOutcome };
+
+function isPersistableAction(action: PendingAuthAction): action is PersistedPendingAuthAction {
+  return action.type === "save-career" || action.type === "save-report";
+}
+
+function persistPendingAuthAction(action: PendingAuthAction | null): void {
+  if (!action || !isPersistableAction(action)) {
+    removeKey(PENDING_ACTION_KEY);
+    return;
+  }
+  writeJson(PENDING_ACTION_KEY, { action, savedAt: Date.now() });
+}
+
+function readPersistedPendingAuthAction(): PendingAuthAction | null {
+  const stored = readJson<{ action?: PendingAuthAction; savedAt?: number } | null>(
+    PENDING_ACTION_KEY,
+    null,
+  );
+  if (!stored?.action || typeof stored.savedAt !== "number") return null;
+  if (Date.now() - stored.savedAt > PENDING_ACTION_TTL_MS) {
+    removeKey(PENDING_ACTION_KEY);
+    return null;
+  }
+  return isPersistableAction(stored.action) ? stored.action : null;
 }
 
 interface AppContextValue {
@@ -218,6 +250,8 @@ interface AppContextValue {
   requireAuth: (options?: RequireAuthOptions) => boolean;
   closeAuthModal: () => void;
   completeAuthModal: () => void;
+  authResumeToast: string | null;
+  clearAuthResumeToast: () => void;
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
@@ -229,7 +263,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMessage, setAuthModalMessage] = useState<string | null>(null);
   const [authModalDefaultMode, setAuthModalDefaultMode] = useState<"signin" | "signup">("signup");
-  const [pendingAuthAction, setPendingAuthAction] = useState<PendingAuthAction | null>(null);
+  const [pendingAuthAction, setPendingAuthAction] = useState<PendingAuthAction | null>(() =>
+    readPersistedPendingAuthAction(),
+  );
+  const [authResumeToast, setAuthResumeToast] = useState<string | null>(null);
 
   const [results, setResults] = useState<AssessmentOutcome[]>(() =>
     readLegacyIfGuest("guest", "navora.results.v1", "results", []),
@@ -258,6 +295,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const hydrationSeqRef = useRef(0);
   const syncingGuestRef = useRef<Promise<void> | null>(null);
+  const emailConfirmationPendingRef = useRef(false);
 
   const loadUserSliceFromLocal = useCallback((targetUserId: string) => {
     setResults(readLegacyIfGuest(targetUserId, "navora.results.v1", "results", []));
@@ -989,6 +1027,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       });
       if (error) {
         if (/email not confirmed/i.test(error.message)) {
+          emailConfirmationPendingRef.current = true;
           return {
             ok: false,
             requiresEmailConfirmation: true,
@@ -1001,6 +1040,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       if (data.session?.user) {
         await hydrateSupabaseUser(data.session.user);
       }
+      emailConfirmationPendingRef.current = false;
       return { ok: true };
     },
     [hydrateSupabaseUser],
@@ -1057,6 +1097,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       }
 
       if (data.user && !data.session) {
+        emailConfirmationPendingRef.current = true;
         return {
           ok: true,
           requiresEmailConfirmation: true,
@@ -1077,6 +1118,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
         });
         await hydrateSupabaseUser(data.session.user);
       }
+      emailConfirmationPendingRef.current = false;
 
       return { ok: true, requiresEmailConfirmation: false };
     },
@@ -1117,6 +1159,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
       await supabase.auth.signOut();
     }
     clearGuestSlices();
+    emailConfirmationPendingRef.current = false;
+    persistPendingAuthAction(null);
+    setPendingAuthAction(null);
+    setAuthResumeToast(null);
     setUser(GUEST_USER);
     setResults([]);
     setSaved([]);
@@ -1137,7 +1183,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const requireAuth = useCallback(
     (options?: RequireAuthOptions) => {
       if (!user.isGuest) return true;
+      emailConfirmationPendingRef.current = false;
       setPendingAuthAction(options?.action ?? null);
+      persistPendingAuthAction(options?.action ?? null);
       setAuthModalMessage(options?.message ?? null);
       setAuthModalDefaultMode(options?.initialMode ?? "signup");
       setAuthModalOpen(true);
@@ -1149,26 +1197,41 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const closeAuthModal = useCallback(() => {
     setAuthModalOpen(false);
     setAuthModalMessage(null);
+    if (emailConfirmationPendingRef.current) {
+      emailConfirmationPendingRef.current = false;
+      return;
+    }
     setPendingAuthAction(null);
+    persistPendingAuthAction(null);
   }, []);
 
   const completeAuthModal = useCallback(() => {
+    emailConfirmationPendingRef.current = false;
     setAuthModalOpen(false);
     setAuthModalMessage(null);
+  }, []);
+
+  const clearAuthResumeToast = useCallback(() => {
+    setAuthResumeToast(null);
   }, []);
 
   useEffect(() => {
     if (!pendingAuthAction || user.isGuest) return;
     const action = pendingAuthAction;
+    emailConfirmationPendingRef.current = false;
     setPendingAuthAction(null);
+    persistPendingAuthAction(null);
     if (action.type === "navigate") {
       navigate(action.to);
     } else if (action.type === "save-career") {
       saveCareer(action.jobId, action.role);
+      setAuthResumeToast("Saved to your account and synced across devices.");
     } else if (action.type === "save-report") {
       saveReport(action.outcome);
+      setAuthResumeToast("Assessment report saved to your account.");
     } else {
       action.run();
+      if (action.toast) setAuthResumeToast(action.toast);
     }
   }, [pendingAuthAction, user.isGuest, navigate, saveCareer, saveReport]);
 
@@ -1221,6 +1284,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       requireAuth,
       closeAuthModal,
       completeAuthModal,
+      authResumeToast,
+      clearAuthResumeToast,
     }),
     [
       user,
@@ -1262,6 +1327,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       requireAuth,
       closeAuthModal,
       completeAuthModal,
+      authResumeToast,
+      clearAuthResumeToast,
     ],
   );
 

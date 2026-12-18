@@ -4,8 +4,10 @@ import { AnimatePresence, motion } from "motion/react";
 import { CheckCircle2, Mail, Send, X } from "lucide-react";
 import { CONTACT_EMAIL } from "../lib/contact";
 import { modalBackdropVariants, modalPanelVariants } from "../lib/motion";
+import { useApp } from "../context/AppContext";
 
 export function SiteFooter() {
+  const { requireAuth } = useApp();
   const [contactOpen, setContactOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
@@ -67,7 +69,21 @@ export function SiteFooter() {
               <Link to="/skills" className="transition-colors hover:text-[#1466E8]">
                 Skills
               </Link>
-              <Link to="/compare" className="transition-colors hover:text-[#1466E8]">
+              <Link
+                to="/compare"
+                onClick={(event) => {
+                  if (
+                    !requireAuth({
+                      initialMode: "signup",
+                      message: "Create an account to compare careers side by side.",
+                      action: { type: "navigate", to: "/compare" },
+                    })
+                  ) {
+                    event.preventDefault();
+                  }
+                }}
+                className="transition-colors hover:text-[#1466E8]"
+              >
                 Compare
               </Link>
               <Link to="/study-abroad" className="transition-colors hover:text-[#1466E8]">

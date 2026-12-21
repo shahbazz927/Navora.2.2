@@ -5,4 +5,4 @@ Disallow: /results
 Disallow: /saved
 Disallow: /roadmap
 Disallow: /assets/aistudio
-Sitemap: https://navoraedu.com/sitemap.xml
+Sitemap: https://www.navoraedu.com/sitemap.xml

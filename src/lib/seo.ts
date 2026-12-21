@@ -11,7 +11,7 @@ import { titleCase } from "./text";
 import { classifyUniversity } from "./universityClassification";
 import { getDetailedProfile } from "./universityProfileResolver";
 
-export const CANONICAL_ORIGIN = "https://navoraedu.com";
+export const CANONICAL_ORIGIN = "https://www.navoraedu.com";
 export const OG_IMAGE_URL = `${CANONICAL_ORIGIN}/og-image.png`;
 export const OG_IMAGE_WIDTH = "1200";
 export const OG_IMAGE_HEIGHT = "630";

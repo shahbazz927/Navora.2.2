@@ -19,8 +19,8 @@ import { buildSitemapXml } from "./sitemap";
 import { classifyUniversity } from "./universityClassification";
 
 describe("NAVORA Technical SEO configuration", () => {
-  it("uses canonical https://navoraedu.com URLs across all static public routes", () => {
-    expect(CANONICAL_ORIGIN).toBe("https://navoraedu.com");
+  it("uses canonical https://www.navoraedu.com URLs across all static public routes", () => {
+    expect(CANONICAL_ORIGIN).toBe("https://www.navoraedu.com");
     for (const [routePath, meta] of Object.entries(STATIC_PUBLIC_SEO)) {
       const expected = routePath === "/" ? `${CANONICAL_ORIGIN}/` : `${CANONICAL_ORIGIN}${routePath}`;
       expect(meta.canonicalUrl).toBe(expected);
@@ -158,7 +158,7 @@ describe("NAVORA Technical SEO configuration", () => {
     }
   });
 
-  it("generates a clean sitemap on https://navoraedu.com with all 12 degree pages and no private URLs", () => {
+  it("generates a clean sitemap on https://www.navoraedu.com with all 12 degree pages and no private URLs", () => {
     const xml = buildSitemapXml();
     expect(xml.startsWith('<?xml version="1.0" encoding="UTF-8"?>')).toBe(true);
     expect(xml).toContain(`${CANONICAL_ORIGIN}/`);

@@ -13,15 +13,17 @@ The app is a Vite SPA deployed as Cloudflare Workers static assets via `wrangler
 
 `wrangler.jsonc` configures `not_found_handling: "single-page-application"` so BrowserRouter deep links work. The canonical public domain is `https://www.navoraedu.com`.
 
-### 301 redirect from the old domain
+### Canonical host redirects
 
-Cloudflare `_redirects` rules match paths, not hostnames, so the `app.navoraedu.com` → `www.navoraedu.com` redirect must be configured in the Cloudflare dashboard:
+The canonical public origin is `https://www.navoraedu.com`. Cloudflare `_redirects` rules match paths, not hostnames, so apex-to-www and HTTP-to-HTTPS redirects must be configured in the Cloudflare dashboard. Do not add host-level rules to `public/_redirects`.
 
-1. Open **Cloudflare Dashboard → navoraedu.com → Rules → Redirect Rules**.
-2. Create a rule with **When incoming requests match**: `Hostname equals app.navoraedu.com`.
-3. Set **Then redirect to**: `https://www.navoraedu.com` with **Preserve query string** enabled and status **301**.
-4. Ensure the `app` DNS record is proxied so the redirect rule can run, and confirm the `www` record serves the Worker.
-5. Keep the custom domain `www.navoraedu.com` as the primary/Worker route; do not add a rule that redirects `www` back to `app`.
+1. Confirm `www.navoraedu.com` is attached to the Worker and serves the app over HTTPS.
+2. Open **Cloudflare Dashboard → navoraedu.com → Rules → Redirect Rules**.
+3. Create an apex-to-www rule with **When incoming requests match**: `Hostname equals navoraedu.com`.
+4. Set **Then redirect to**: `https://www.navoraedu.com` with **Preserve query string** enabled and status **301**.
+5. Handle HTTP-to-HTTPS for `www.navoraedu.com` with **Always Use HTTPS** or an equivalent Redirect Rule. The apex rule already sends HTTP apex requests to HTTPS `www`.
+6. Do not match or redirect `app.navoraedu.com`. Leave its DNS and Worker configuration unchanged, and validate it separately before making any host-level change there.
+7. Enable HSTS only after HTTPS is verified on `www` and all required subdomains. Avoid `includeSubDomains` until every subdomain is confirmed HTTPS-only.
 
 Do not add duplicate domain-level rules in `_redirects`; they will not work for hostname matching.
 

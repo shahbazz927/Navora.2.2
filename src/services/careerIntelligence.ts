@@ -1586,7 +1586,7 @@ export function getCareerIntelligence(job: Job): CareerIntelligenceProfile {
     sources: [
       {
         organization: "NAVORA Career Intelligence Research",
-        url: "https://navoraedu.com/",
+        url: "https://www.navoraedu.com/",
         lastVerified: "December 2026",
       },
     ],

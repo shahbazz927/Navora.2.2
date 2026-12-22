@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
+import placeholderSource from "../../public/images/universities/university-photo-placeholder.svg?raw";
 import collectedDataset from "../data/collectedUniversityProfiles.json";
+import universityImagesData from "../data/universityImages.json";
 import { COUNTRIES, UNIVERSITIES, type CollectedUniversityProfile, type University } from "../data/studyAbroad.js";
 import {
   BATCH_1_VERIFIED_IDS,
@@ -7,6 +9,11 @@ import {
   VALIDATION_TARGET_IDS,
 } from "../data/universityProfiles";
 import { seedCollectedUniversityProfiles } from "./collectedProfiles";
+import {
+  getUniversityImage,
+  UNIVERSITY_IMAGE_PLACEHOLDER,
+  type CollectedImageRecord,
+} from "./universityImageResolver";
 import {
   BATCH_RESEARCH_REFERENCE_DATE,
   getDetailedProfile,
@@ -156,5 +163,72 @@ describe("NAVORA University Directory Transformation (Batch 1 + 598-record resol
     const summary = getEnrichedUniversitySummary(ucsi);
     expect(summary.isVerifiedComplete).toBe(true);
     expect(summary.lastVerified).toBe(BATCH_RESEARCH_REFERENCE_DATE);
+  });
+});
+
+describe("NAVORA University Image Audit Resolution", () => {
+  const images = (
+    (universityImagesData as unknown as { images?: Record<string, CollectedImageRecord> }).images ??
+    {}
+  );
+  const verifiedIds = new Set(Object.keys(images));
+
+  it("resolves all 598 university records to a safe, existing image reference", () => {
+    expect(UNIVERSITIES).toHaveLength(598);
+
+    for (const university of UNIVERSITIES) {
+      const image = getUniversityImage(university.id, university.countryId);
+      expect(image.src).not.toMatch(/^\/src\//);
+      expect(image.src).not.toContain("campus_north_america");
+      expect(image.src).not.toContain("campus_europe_continental");
+      expect(image.src).not.toContain("campus_asia_hub");
+      expect(image.src).not.toContain("campus_uk_ireland");
+      expect(image.src).not.toContain("campus_middle_east_uae");
+      expect(image.src).not.toContain("campus_oceania_anz");
+      expect(
+        image.src === UNIVERSITY_IMAGE_PLACEHOLDER || /^https:\/\//.test(image.src),
+      ).toBe(true);
+    }
+  });
+
+  it("uses the neutral placeholder for every university without a verified image", () => {
+    const unverified = UNIVERSITIES.filter((university) => !verifiedIds.has(university.id));
+    expect(unverified).toHaveLength(598 - verifiedIds.size);
+
+    for (const university of unverified) {
+      const image = getUniversityImage(university.id, university.countryId);
+      expect(image.isPlaceholder).toBe(true);
+      expect(image.isVerified).toBe(false);
+      expect(image.src).toBe(UNIVERSITY_IMAGE_PLACEHOLDER);
+      expect(image.author).toBeUndefined();
+      expect(image.license).toBeUndefined();
+      expect(image.sourceUrl).toBeUndefined();
+    }
+  });
+
+  it("never exposes collected image records without verifiable provenance", () => {
+    for (const [id, record] of Object.entries(images)) {
+      expect(record.id).toBe(id);
+      expect(record.src?.trim()).toBeTruthy();
+      expect(record.sourceUrl).toMatch(/^https:\/\//);
+      expect(record.license?.trim()).toBeTruthy();
+      expect(record.author?.trim()).toBeTruthy();
+      expect(record.verifiedAt?.trim()).toBeTruthy();
+
+      const image = getUniversityImage(id);
+      expect(image.isPlaceholder).toBe(false);
+      expect(image.isVerified).toBe(true);
+      expect(image.src).toBe(record.src);
+      expect(image.sourceUrl).toBe(record.sourceUrl);
+    }
+  });
+
+  it("ships a lightweight local neutral placeholder asset", () => {
+    expect(UNIVERSITY_IMAGE_PLACEHOLDER).toBe(
+      "/images/universities/university-photo-placeholder.svg",
+    );
+    expect(placeholderSource).toContain("University photo unavailable");
+    expect(placeholderSource).toContain("Neutral placeholder");
+    expect(placeholderSource.length).toBeLessThan(8 * 1024);
   });
 });

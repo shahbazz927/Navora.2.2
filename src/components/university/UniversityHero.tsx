@@ -1,9 +1,13 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ChevronRight, ExternalLink, Globe, MapPin, Camera } from "lucide-react";
+import { ChevronRight, ExternalLink, Globe, MapPin, Camera, ImageOff } from "lucide-react";
 import type { ResolvedUniversityProfile } from "../../data/studyAbroad";
 import { useApp } from "../../context/AppContext";
 import { safeExternalUrl } from "../../lib/text";
-import { getUniversityImage } from "../../lib/universityImageResolver";
+import {
+  getUniversityImage,
+  UNIVERSITY_IMAGE_PLACEHOLDER,
+} from "../../lib/universityImageResolver";
 import { VerificationBadge } from "./VerificationBadge";
 
 interface UniversityHeroProps {
@@ -49,6 +53,15 @@ export function UniversityHero({ resolved }: UniversityHeroProps) {
       : `NAVORA directory profile for ${university.name} in ${university.city}, ${countryName}.`;
 
   const uniImage = getUniversityImage(university.id, university.countryId);
+  const [imageFailed, setImageFailed] = useState(false);
+
+  useEffect(() => {
+    setImageFailed(false);
+  }, [university.id]);
+
+  const showPlaceholder = uniImage.isPlaceholder || imageFailed;
+  const imageSrc = showPlaceholder ? UNIVERSITY_IMAGE_PLACEHOLDER : uniImage.src;
+  const isVerifiedPhoto = !showPlaceholder;
 
   return (
     <header className="relative overflow-hidden rounded-[22px] border border-[var(--color-border-subtle)] bg-gradient-to-br from-[var(--color-bg-canvas)] via-[var(--color-bg-subtle)] to-[#F4F0FD] p-6 sm:p-8 lg:p-10 shadow-card">
@@ -138,19 +151,40 @@ export function UniversityHero({ resolved }: UniversityHeroProps) {
         <div className="overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white shadow-sm">
           <div className="relative aspect-[16/10] w-full bg-[var(--color-bg-subtle)]">
             <img
-              src={uniImage.src}
-              alt={`${university.name} campus architecture`}
+              src={imageSrc}
+              alt={
+                showPlaceholder
+                  ? `${university.name} — university photograph unavailable`
+                  : `${university.name} campus photograph`
+              }
+              width={800}
+              height={500}
               className="h-full w-full object-cover"
-              referrerPolicy="no-referrer"
-              loading="lazy"
+              referrerPolicy={showPlaceholder ? undefined : "no-referrer"}
+              loading="eager"
+              decoding="async"
+              fetchPriority={showPlaceholder ? "low" : "high"}
+              onError={() => {
+                if (!showPlaceholder) setImageFailed(true);
+              }}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-            <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-medium text-white">
-              <span className="flex items-center gap-1 drop-shadow-sm">
-                <Camera className="h-3 w-3" aria-hidden="true" />
-                {uniImage.isWikimedia ? "Wikimedia Commons verified" : `${countryName} campus architecture`}
+            {isVerifiedPhoto ? (
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            ) : null}
+            <div
+              className={`absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-medium ${
+                isVerifiedPhoto ? "text-white" : "text-[#334155]"
+              }`}
+            >
+              <span className={`flex items-center gap-1 ${isVerifiedPhoto ? "drop-shadow-sm" : ""}`}>
+                {isVerifiedPhoto ? (
+                  <Camera className="h-3 w-3" aria-hidden="true" />
+                ) : (
+                  <ImageOff className="h-3 w-3" aria-hidden="true" />
+                )}
+                {isVerifiedPhoto ? "Wikimedia Commons verified" : "Image unavailable"}
               </span>
-              {uniImage.sourceUrl && uniImage.license ? (
+              {isVerifiedPhoto && uniImage.sourceUrl && uniImage.license ? (
                 <a
                   href={uniImage.sourceUrl}
                   target="_blank"
@@ -165,7 +199,9 @@ export function UniversityHero({ resolved }: UniversityHeroProps) {
           <div className="p-3 bg-[var(--color-bg-subtle)]/60 text-xs text-[var(--color-text-secondary)]">
             <p className="font-medium text-[var(--color-text-primary)] truncate">{university.name}</p>
             <p className="mt-0.5 truncate text-[11px]">
-              {uniImage.isWikimedia ? `Photo credit: Open commons license` : `Regional campus architectural showcase`}
+              {isVerifiedPhoto
+                ? `Photo credit: ${uniImage.author ?? "Open commons license"}`
+                : "Neutral placeholder — verified photo not available"}
             </p>
           </div>
         </div>

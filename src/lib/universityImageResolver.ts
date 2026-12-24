@@ -2,11 +2,18 @@ import universityImagesData from "../data/universityImages.json";
 
 export interface CollectedImageRecord {
   id: string;
-  src: string;
-  sourceUrl: string;
-  license: string;
-  author: string;
   title: string;
+  author: string;
+  license: string;
+  licenseUrl: string;
+  sourceUrl: string;
+  src: string;
+  directImageUrl: string;
+  sourceRevision: string;
+  sourcePageRevisionId: string;
+  imageSha1: string;
+  attribution: string;
+  modificationStatus: string;
   width: number;
   height: number;
   verifiedAt: string;
@@ -24,9 +31,15 @@ export const UNIVERSITY_IMAGE_PLACEHOLDER =
 
 export interface UniversityImageResolution {
   src: string;
+  title?: string;
   author?: string;
   license?: string;
+  licenseUrl?: string;
   sourceUrl?: string;
+  attribution?: string;
+  modificationStatus?: string;
+  width?: number;
+  height?: number;
   isWikimedia: boolean;
   isVerified: boolean;
   isPlaceholder: boolean;
@@ -37,14 +50,34 @@ const imagesMap = new Map<string, CollectedImageRecord>(
   Object.entries(imagesFile.images ?? {}),
 );
 
-function hasVerifiedProvenance(record: CollectedImageRecord | undefined): record is CollectedImageRecord {
+function isHttpsUrl(value: string): boolean {
+  try {
+    return new URL(value).protocol === "https:";
+  } catch {
+    return false;
+  }
+}
+
+function hasVerifiedProvenance(
+  record: CollectedImageRecord | undefined,
+): record is CollectedImageRecord {
   if (!record) return false;
   return Boolean(
-    record.src?.trim() &&
-      record.sourceUrl?.trim() &&
-      record.license?.trim() &&
+    record.title?.trim() &&
       record.author?.trim() &&
-      record.verifiedAt?.trim(),
+      record.license?.trim() &&
+      record.licenseUrl?.trim() &&
+      record.sourceUrl?.trim() &&
+      record.src?.trim() &&
+      record.directImageUrl?.trim() &&
+      record.sourceRevision?.trim() &&
+      record.attribution?.trim() &&
+      record.modificationStatus?.trim() &&
+      record.verifiedAt?.trim() &&
+      isHttpsUrl(record.src) &&
+      isHttpsUrl(record.directImageUrl) &&
+      isHttpsUrl(record.sourceUrl) &&
+      isHttpsUrl(record.licenseUrl),
   );
 }
 
@@ -56,9 +89,15 @@ export function getUniversityImage(
   if (hasVerifiedProvenance(verified)) {
     return {
       src: verified.src,
+      title: verified.title,
       author: verified.author,
       license: verified.license,
+      licenseUrl: verified.licenseUrl,
       sourceUrl: verified.sourceUrl,
+      attribution: verified.attribution,
+      modificationStatus: verified.modificationStatus,
+      width: verified.width,
+      height: verified.height,
       isWikimedia: true,
       isVerified: true,
       isPlaceholder: false,

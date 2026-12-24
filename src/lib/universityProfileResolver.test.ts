@@ -172,10 +172,62 @@ describe("NAVORA University Image Audit Resolution", () => {
     {}
   );
   const verifiedIds = new Set(Object.keys(images));
+  const expectedImageTitles: Record<string, string> = {
+    taylors: "Taylors Lakeside Campus.jpg",
+    "monash-my": "Cmglee Sunway Monash University.jpg",
+    utm: "Sultan Ibrahim Chancellor Building.jpg",
+    um: "Dewan Tunku Canselor UM 2021 01.jpg",
+    ntu: "The Hive, NTU (I).jpg",
+    nus: "NUS Science, February 2020.jpg",
+    sit: "Singapore Institute of Technology Punggol Campus 07-08-2025(2).jpg",
+    smu: "Administration Building, Singapore Management University - 20120926.jpg",
+    sutd: "Singapore University of Technology and Design (SUTD) campus.jpg",
+    rwth: "Templergraben Aachen August 2020 RWTH Aachen Hauptgebäude.jpg",
+    tum: "Arcisstr. 21 TUM Muenchen-1.jpg",
+    hecf: "Chateau, HEC Paris, Jouy-en-Josas, South view 20160501 1.jpg",
+    tudelft: "Delft - TU-gebouw van werktuigbouw.jpg",
+    polimi: "Polimi Leonardo campus main building.jpg",
+    tcd: "Trinity College Dublin from street.JPG",
+    "ku-leuven": "KU Leuven library 1.JPG",
+    ub: "Barcelona University Campus Mundet 01.jpg",
+    "georgiatech-usa": "Tech Tower lawn.jpg",
+    "eth-like-usa2":
+      "Dana Natural Resources Building University of Michigan Ann Arbor Michigan.JPG",
+    uoe: "Old College, Edinburgh University (7002983883).jpg",
+    uoft: "Toronto Campus August 2017.jpg",
+    unsw: "Australian School of Business UNSW.jpg",
+    kth: "Main Building, KTH Royal Institute of Technology, June 29 2023.jpg",
+    ntnu: "NTNU Trondheim Mainbuilding.jpg",
+    uwarsaw: "University of Warsaw Main Campus, Warsaw, Poland, 2019, 04.jpg",
+    rtu: "Rīgas Tehniskā universitāte.jpg",
+    aus: "American University of Sharjah Main esplanade.jpg",
+  };
+  const placeholderIds = [
+    "apu",
+    "hw-dubai",
+    "khalifa",
+    "uaeu",
+    "birmingham-dubai",
+    "uowd",
+  ];
+
+  it("preserves all 598 records and maps exactly the 27 approved images", () => {
+    expect(UNIVERSITIES).toHaveLength(598);
+    expect((universityImagesData as unknown as { totalCollected: number }).totalCollected).toBe(27);
+    expect(Object.keys(images)).toEqual(Object.keys(expectedImageTitles));
+
+    const universityIds = new Set(UNIVERSITIES.map((university) => university.id));
+    for (const [id, expectedTitle] of Object.entries(expectedImageTitles)) {
+      expect(universityIds.has(id)).toBe(true);
+      expect(images[id]?.id).toBe(id);
+      expect(images[id]?.title).toBe(expectedTitle);
+    }
+
+    expect(images["aus"]?.title).toBe("American University of Sharjah Main esplanade.jpg");
+    expect(Object.values(images).some((record) => record.title.includes("(33)"))).toBe(false);
+  });
 
   it("resolves all 598 university records to a safe, existing image reference", () => {
-    expect(UNIVERSITIES).toHaveLength(598);
-
     for (const university of UNIVERSITIES) {
       const image = getUniversityImage(university.id, university.countryId);
       expect(image.src).not.toMatch(/^\/src\//);
@@ -191,35 +243,83 @@ describe("NAVORA University Image Audit Resolution", () => {
     }
   });
 
-  it("uses the neutral placeholder for every university without a verified image", () => {
+  it("keeps the six unapproved universities and all other unverified records on the neutral placeholder", () => {
+    for (const id of placeholderIds) {
+      expect(images[id]).toBeUndefined();
+      expect(UNIVERSITIES.some((university) => university.id === id)).toBe(true);
+
+      const image = getUniversityImage(id);
+      expect(image.isPlaceholder).toBe(true);
+      expect(image.isVerified).toBe(false);
+      expect(image.src).toBe(UNIVERSITY_IMAGE_PLACEHOLDER);
+      expect(image.title).toBeUndefined();
+      expect(image.author).toBeUndefined();
+      expect(image.license).toBeUndefined();
+      expect(image.licenseUrl).toBeUndefined();
+      expect(image.sourceUrl).toBeUndefined();
+      expect(image.attribution).toBeUndefined();
+      expect(image.modificationStatus).toBeUndefined();
+    }
+
     const unverified = UNIVERSITIES.filter((university) => !verifiedIds.has(university.id));
-    expect(unverified).toHaveLength(598 - verifiedIds.size);
+    expect(unverified).toHaveLength(598 - Object.keys(expectedImageTitles).length);
 
     for (const university of unverified) {
       const image = getUniversityImage(university.id, university.countryId);
       expect(image.isPlaceholder).toBe(true);
-      expect(image.isVerified).toBe(false);
       expect(image.src).toBe(UNIVERSITY_IMAGE_PLACEHOLDER);
-      expect(image.author).toBeUndefined();
-      expect(image.license).toBeUndefined();
-      expect(image.sourceUrl).toBeUndefined();
     }
   });
 
-  it("never exposes collected image records without verifiable provenance", () => {
+  it("stores complete and internally consistent provenance for every approved image", () => {
     for (const [id, record] of Object.entries(images)) {
       expect(record.id).toBe(id);
-      expect(record.src?.trim()).toBeTruthy();
-      expect(record.sourceUrl).toMatch(/^https:\/\//);
-      expect(record.license?.trim()).toBeTruthy();
-      expect(record.author?.trim()).toBeTruthy();
-      expect(record.verifiedAt?.trim()).toBeTruthy();
+      expect(record.title.trim()).toBeTruthy();
+      expect(record.author.trim()).toBeTruthy();
+      expect(record.license).toMatch(/^CC BY(?:-SA)? (?:2\.0|3\.0|4\.0)$/);
+      expect(record.license).not.toMatch(/(?:NC|ND)/);
 
+      const licensePath = record.license.startsWith("CC BY-SA ") ? "by-sa" : "by";
+      const licenseVersion = record.license.split(" ").at(-1);
+      expect(record.licenseUrl).toBe(
+        `https://creativecommons.org/licenses/${licensePath}/${licenseVersion}/`,
+      );
+      expect(record.sourceUrl).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+      expect(record.src).toBe(record.directImageUrl);
+      expect(record.directImageUrl).toMatch(
+        /^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//,
+      );
+      expect(record.sourceRevision).toMatch(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+      expect(record.sourcePageRevisionId).toMatch(/^\d+$/);
+      expect(record.imageSha1).toMatch(/^[0-9a-f]{40}$/);
+      expect(record.attribution).toContain(record.title);
+      expect(record.attribution).toContain(record.author);
+      expect(record.attribution).toContain(record.license);
+      expect(record.attribution).toContain("Wikimedia Commons");
+      expect(record.modificationStatus).toContain("Resized for responsive display");
+      expect(record.modificationStatus).toContain("not cropped");
+      expect(Number.isInteger(record.width) && record.width > 0).toBe(true);
+      expect(Number.isInteger(record.height) && record.height > 0).toBe(true);
+      expect(record.verifiedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    }
+  });
+
+  it("resolves complete attribution metadata for every approved image", () => {
+    for (const [id, record] of Object.entries(images)) {
       const image = getUniversityImage(id);
       expect(image.isPlaceholder).toBe(false);
       expect(image.isVerified).toBe(true);
-      expect(image.src).toBe(record.src);
+      expect(image.isWikimedia).toBe(true);
+      expect(image.src).toBe(record.directImageUrl);
+      expect(image.title).toBe(record.title);
+      expect(image.author).toBe(record.author);
+      expect(image.license).toBe(record.license);
+      expect(image.licenseUrl).toBe(record.licenseUrl);
       expect(image.sourceUrl).toBe(record.sourceUrl);
+      expect(image.attribution).toBe(record.attribution);
+      expect(image.modificationStatus).toBe(record.modificationStatus);
+      expect(image.width).toBe(record.width);
+      expect(image.height).toBe(record.height);
     }
   });
 

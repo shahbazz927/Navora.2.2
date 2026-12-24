@@ -62,6 +62,7 @@ export function UniversityHero({ resolved }: UniversityHeroProps) {
   const showPlaceholder = uniImage.isPlaceholder || imageFailed;
   const imageSrc = showPlaceholder ? UNIVERSITY_IMAGE_PLACEHOLDER : uniImage.src;
   const isVerifiedPhoto = !showPlaceholder;
+  const isShareAlike = Boolean(uniImage.license?.includes("BY-SA"));
 
   return (
     <header className="relative overflow-hidden rounded-[22px] border border-[var(--color-border-subtle)] bg-gradient-to-br from-[var(--color-bg-canvas)] via-[var(--color-bg-subtle)] to-[#F4F0FD] p-6 sm:p-8 lg:p-10 shadow-card">
@@ -147,19 +148,21 @@ export function UniversityHero({ resolved }: UniversityHeroProps) {
           </div>
         </div>
 
-        {/* Campus Photograph Card with Open License Attribution */}
-        <div className="overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white shadow-sm">
+        <figure
+          aria-label={isVerifiedPhoto ? uniImage.attribution : undefined}
+          className="overflow-hidden rounded-2xl border border-[var(--color-border-subtle)] bg-white shadow-sm"
+        >
           <div className="relative aspect-[16/10] w-full bg-[var(--color-bg-subtle)]">
             <img
               src={imageSrc}
               alt={
                 showPlaceholder
                   ? `${university.name} — university photograph unavailable`
-                  : `${university.name} campus photograph`
+                  : `${university.name} campus photograph: ${uniImage.title}`
               }
-              width={800}
-              height={500}
-              className="h-full w-full object-cover"
+              width={uniImage.width ?? 800}
+              height={uniImage.height ?? 500}
+              className="h-full w-full object-contain"
               referrerPolicy={showPlaceholder ? undefined : "no-referrer"}
               loading="eager"
               decoding="async"
@@ -168,43 +171,79 @@ export function UniversityHero({ resolved }: UniversityHeroProps) {
                 if (!showPlaceholder) setImageFailed(true);
               }}
             />
-            {isVerifiedPhoto ? (
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+            {!isVerifiedPhoto ? (
+              <div className="absolute bottom-2.5 left-3 right-3 flex items-center gap-1 text-[11px] font-medium text-[#334155]">
+                <ImageOff className="h-3 w-3 shrink-0" aria-hidden="true" />
+                Image unavailable
+              </div>
             ) : null}
-            <div
-              className={`absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-medium ${
-                isVerifiedPhoto ? "text-white" : "text-[#334155]"
-              }`}
-            >
-              <span className={`flex items-center gap-1 ${isVerifiedPhoto ? "drop-shadow-sm" : ""}`}>
-                {isVerifiedPhoto ? (
-                  <Camera className="h-3 w-3" aria-hidden="true" />
-                ) : (
-                  <ImageOff className="h-3 w-3" aria-hidden="true" />
-                )}
-                {isVerifiedPhoto ? "Wikimedia Commons verified" : "Image unavailable"}
-              </span>
-              {isVerifiedPhoto && uniImage.sourceUrl && uniImage.license ? (
+          </div>
+
+          {isVerifiedPhoto &&
+          uniImage.title &&
+          uniImage.author &&
+          uniImage.license &&
+          uniImage.licenseUrl &&
+          uniImage.sourceUrl &&
+          uniImage.modificationStatus ? (
+            <figcaption className="border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-subtle)]/60 p-3.5 text-xs text-[var(--color-text-secondary)]">
+              <p className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.12em] text-[var(--color-accent-primary)]">
+                <Camera className="h-3 w-3 shrink-0" aria-hidden="true" />
+                Wikimedia Commons
+              </p>
+              <p className="mt-1.5 break-words text-[13px] font-semibold leading-snug text-[var(--color-text-primary)]">
+                {uniImage.title}
+              </p>
+              <p className="mt-1.5 break-words leading-relaxed">
+                Photo by{" "}
                 <a
                   href={uniImage.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded bg-black/50 px-1.5 py-0.5 text-[10px] text-white/90 hover:bg-black/70 hover:underline"
+                  className="font-medium text-[var(--color-text-primary)] underline decoration-[var(--color-border-subtle)] underline-offset-2 hover:decoration-current"
+                >
+                  {uniImage.author}
+                </a>
+                {" · "}
+                <a
+                  href={uniImage.licenseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-[var(--color-text-primary)] underline decoration-[var(--color-border-subtle)] underline-offset-2 hover:decoration-current"
                 >
                   {uniImage.license}
                 </a>
+              </p>
+              <p className="mt-1.5 leading-relaxed">{uniImage.modificationStatus}</p>
+              {isShareAlike ? (
+                <p className="mt-1 leading-relaxed">
+                  ShareAlike: adaptations must be shared under the same licence ({uniImage.license}).
+                </p>
               ) : null}
-            </div>
-          </div>
-          <div className="p-3 bg-[var(--color-bg-subtle)]/60 text-xs text-[var(--color-text-secondary)]">
-            <p className="font-medium text-[var(--color-text-primary)] truncate">{university.name}</p>
-            <p className="mt-0.5 truncate text-[11px]">
-              {isVerifiedPhoto
-                ? `Photo credit: ${uniImage.author ?? "Open commons license"}`
-                : "Neutral placeholder — verified photo not available"}
-            </p>
-          </div>
-        </div>
+              <p className="mt-2 flex flex-wrap items-center gap-1.5">
+                <a
+                  href={uniImage.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 font-medium text-[var(--color-accent-primary)] underline-offset-2 hover:underline"
+                >
+                  View source on Wikimedia Commons
+                  <ExternalLink className="h-3 w-3 shrink-0" aria-hidden="true" />
+                </a>
+              </p>
+              <p className="mt-1.5 text-[10px] leading-relaxed">
+                No endorsement by the photographer, university, or Wikimedia is implied.
+              </p>
+            </figcaption>
+          ) : (
+            <figcaption className="bg-[var(--color-bg-subtle)]/60 p-3 text-xs text-[var(--color-text-secondary)]">
+              <p className="font-medium text-[var(--color-text-primary)]">{university.name}</p>
+              <p className="mt-0.5 text-[11px]">
+                Neutral placeholder — verified photo not available
+              </p>
+            </figcaption>
+          )}
+        </figure>
       </div>
     </header>
   );

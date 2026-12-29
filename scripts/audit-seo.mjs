@@ -194,6 +194,108 @@ for (const token of ['"ContactPoint"', '"publishingPrinciples"', '"founder"']) {
   if (!siteScripts.includes(token)) fail(`/: site JSON-LD missing ${token}`);
 }
 
+const siteNodes = [];
+for (const block of jsonLdBlocks(homeHtml)) {
+  try {
+    const data = JSON.parse(block[1]);
+    siteNodes.push(...(Array.isArray(data["@graph"]) ? data["@graph"] : [data]));
+  } catch {
+    fail("/: invalid site JSON-LD");
+  }
+}
+const organization = siteNodes.find((node) => node?.["@type"] === "Organization");
+const website = siteNodes.find((node) => node?.["@type"] === "WebSite");
+if (!organization) fail("/: missing Organization JSON-LD");
+if (!website) fail("/: missing WebSite JSON-LD");
+if (organization) {
+  if (organization.name !== "NAVORA") fail(`/: Organization name is ${organization.name}`);
+  if (organization.url !== `${ORIGIN}/`) fail(`/: Organization url is ${organization.url}`);
+  if (organization.alternateName !== undefined && organization.alternateName !== "NAVORA Education") {
+    fail("/: Organization alternateName must be absent or 'NAVORA Education'");
+  }
+  const logo = organization.logo;
+  const expectedLogo = `${ORIGIN}/images/navora-logo.png`;
+  if (!logo || logo.url !== expectedLogo || logo.width < 112 || logo.height < 112) {
+    fail("/: Organization logo must be the 336x410 official logo with width/height >= 112");
+  }
+  const logoFile = path.join(distDir, "images", "navora-logo.png");
+  if (!fs.existsSync(logoFile)) {
+    fail("/: official logo file missing from dist");
+  } else {
+    const logoBuf = fs.readFileSync(logoFile);
+    const logoPng = logoBuf.subarray(0, 8).toString("hex") === "89504e470d0a1a0a";
+    const logoW = logoPng ? logoBuf.readUInt32BE(16) : 0;
+    const logoH = logoPng ? logoBuf.readUInt32BE(20) : 0;
+    if (logoW !== logo?.width || logoH !== logo?.height || logoW < 112 || logoH < 112) {
+      fail(`/: logo file dimensions ${logoW}x${logoH} do not match JSON-LD ${logo?.width}x${logo?.height}`);
+    }
+  }
+}
+if (website) {
+  if (website.name !== "NAVORA") fail(`/: WebSite name is ${website.name}`);
+  if (website.url !== `${ORIGIN}/`) fail(`/: WebSite url is ${website.url}`);
+  if (website.alternateName !== undefined && website.alternateName !== "NAVORA Education") {
+    fail("/: WebSite alternateName keyword variants are not allowed");
+  }
+}
+
+const iconLinks = (homeHtml.match(/<link\b[^>]*rel="icon"[^>]*>/gi) ?? []);
+if (iconLinks.length !== 1) fail(`/: expected exactly one rel="icon" declaration, found ${iconLinks.length}`);
+const primaryIcon = iconLinks[0] ?? "";
+for (const token of ['type="image/png"', 'sizes="96x96"', 'href="/favicon.png"']) {
+  if (!primaryIcon.includes(token)) fail(`/: primary favicon declaration missing ${token}`);
+}
+if (!/<link\b[^>]*rel="apple-touch-icon"[^>]*href="\/apple-touch-icon\.png"/i.test(homeHtml)) {
+  fail("/: missing apple-touch-icon declaration");
+}
+if (/<link\b[^>]*rel="(?:shortcut icon|icon)"[^>]*(?:favicon\.ico|favicon-16|favicon-32|android-chrome)/i.test(homeHtml)) {
+  fail("/: conflicting favicon declaration found");
+}
+
+function pngDimensions(relativePath) {
+  const file = path.join(distDir, relativePath);
+  if (!fs.existsSync(file)) {
+    fail(`missing favicon asset /${relativePath}`);
+    return { width: 0, height: 0 };
+  }
+  const buf = fs.readFileSync(file);
+  if (buf.subarray(0, 8).toString("hex") !== "89504e470d0a1a0a") {
+    fail(`/${relativePath} is not a PNG`);
+    return { width: 0, height: 0 };
+  }
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+const primaryPng = pngDimensions("favicon.png");
+if (primaryPng.width !== primaryPng.height || primaryPng.width < 48) {
+  fail(`favicon.png must be square and at least 48x48 (got ${primaryPng.width}x${primaryPng.height})`);
+}
+const applePng = pngDimensions("apple-touch-icon.png");
+if (applePng.width !== applePng.height || applePng.width < 180) {
+  fail(`apple-touch-icon.png must be square and 180x180 (got ${applePng.width}x${applePng.height})`);
+}
+for (const iconPath of ["android-chrome-192x192.png", "android-chrome-512x512.png"]) {
+  const dims = pngDimensions(iconPath);
+  if (dims.width !== dims.height) fail(`/${iconPath} must be square`);
+}
+const icoFile = path.join(distDir, "favicon.ico");
+if (!fs.existsSync(icoFile)) {
+  fail("missing /favicon.ico");
+} else {
+  const ico = fs.readFileSync(icoFile);
+  if (ico.subarray(0, 4).toString("hex") !== "00000100") fail("/favicon.ico is not a valid ICO");
+  const count = ico.readUInt16LE(4);
+  const sizes = [];
+  for (let i = 0; i < count; i++) {
+    const offset = 6 + i * 16;
+    sizes.push([ico[offset] || 256, ico[offset + 1] || 256]);
+  }
+  if (!sizes.some(([w, h]) => w === h && w >= 48)) fail("/favicon.ico has no square entry at least 48x48");
+}
+for (const blocked of ["/favicon", "/apple-touch-icon", "/android-chrome", "/images/navora-logo"]) {
+  const disallow = new RegExp(`Disallow:\\s*${blocked.replace("/", "\\/")}`, "i");
+  if (disallow.test(robotsTxt)) fail(`robots.txt blocks ${blocked}`);
+}
+
 const indexable = [...routes.keys()].filter((route) => {
   const robots = attr(routes.get(route), /<meta\s+name="robots"\s+content="([^"]+)"/i) ?? "";
   return !robots.includes("noindex");

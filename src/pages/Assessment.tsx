@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, CheckCircle2, ListChecks, Sparkles } from "lucid
 import { Button } from "../components/ui";
 import { InteractiveButtonCard, InteractiveLabelCard } from "../components/InteractiveCard";
 import { useApp } from "../context/AppContext";
+import { trackEvent } from "../lib/analytics";
 import { APPLE_EASE } from "../lib/motion";
 import { isStageId, stageNotes } from "../lib/stages";
 import { cn, titleCase } from "../lib/utils";
@@ -853,6 +854,7 @@ export default function Assessment() {
           void clearRemoteSessionDraft(user.id, "twelfth");
         }
         addResult(outcome);
+        trackEvent("assessment_completed", { stage });
         setIsAnalyzing(false);
         navigate("/results");
       } catch (cause) {
@@ -1015,7 +1017,10 @@ export default function Assessment() {
                     key={entry.id}
                     type="button"
                     size="default"
-                    onClick={() => resetForStage(entry.id as StageId)}
+                    onClick={() => {
+                      trackEvent("assessment_stage_selected", { stage: entry.id });
+                      resetForStage(entry.id as StageId);
+                    }}
                     className="card-interactive group flex flex-col items-start p-5 text-left hover:border-[#1466E8]/45"
                   >
                     <span className="text-[15px] font-semibold text-[#0B1729]">{entry.label}</span>

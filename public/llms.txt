@@ -22,9 +22,24 @@ NAVORA is an educational and career-guidance web platform built for students and
 - **Degree & Course Exploration:** 12 dedicated undergraduate degree pathway pages covering 55 courses, durations, specialisations, core skills, and linked careers.
 - **Skills Library:** 45 documented career skills across 7 categories with practical exercises, tools, and role connections.
 - **Side-by-Side Career Comparison:** Interactive comparison of roles across degree family, sector, salary bands, entry stage, specialisations, and goals.
-- **Study Abroad Guidance:** Country profiles for 18 destinations (USA, UK, Canada, Australia, Germany, France, Netherlands, Italy, Ireland, Sweden, Norway, Belgium, Spain, Poland, Latvia, Malaysia, Singapore, and UAE) with official government source links, as-of verification dates, scholarships to explore, and detailed profiles for 33 core institutions.
+- **Study Abroad Guidance:** Country profiles for 18 destinations (USA, UK, Canada, Australia, Germany, France, Netherlands, Italy, Ireland, Sweden, Norway, Belgium, Spain, Poland, Latvia, Malaysia, Singapore, and UAE) with official government source links, as-of verification dates, scholarships to explore, and a 598-institution directory that includes 37 detailed, indexable university profiles.
 - **Human Career Mentorship:** Free 15-minute introductory 1-on-1 video call requests and written question reviews with human mentors Shahbaz and Azhar.
 - **Educational Guides:** Practical articles covering stream choice, entrance exam balance, study-abroad ROI, and family career conversations.
+
+## Data Coverage (reviewed December 2026)
+
+- 12 undergraduate degree families, 55 courses, and clear typical durations.
+- 162 structured career profiles with core and supporting skill expectations, entry stage, specialisations, and salary planning bands in INR LPA.
+- 45 documented skills across 7 categories with practical exercises, tools, and related roles.
+- 18 study-abroad destination guides with official government source links, plus 598 university directory records (37 detailed, indexable profiles; 561 directory-only listings marked noindex).
+- Every degree, career, and skill page includes data-derived FAQs; degree, career, skill, university, FAQ, and blog pages expose JSON-LD structured data.
+
+## How to Cite NAVORA
+
+- Cite pages with their canonical URL, for example `https://www.navoraedu.com/careers/software-engineer`.
+- Attribute salary bands, fit scores, and course summaries as NAVORA planning guidance, not official statistics or guarantees.
+- For study-abroad costs and visa rules, cite the official government or university source linked from the relevant NAVORA page and confirm the current rule there.
+- Flag corrections or outdated details to navora.careers@gmail.com; see https://www.navoraedu.com/sources for the accuracy policy and https://www.navoraedu.com/methodology for assessment scoring.
 
 ## Public Website Pages
 
@@ -56,3 +71,5 @@ Account dashboards, assessment results, personalized roadmaps, saved items, and 
 - **Official Website:** https://www.navoraedu.com/
 - **Contact Email:** navora.careers@gmail.com
 - **XML Sitemap:** https://www.navoraedu.com/sitemap.xml
+- **Content Reviewed:** December 2026
+- **Contact URL:** https://www.navoraedu.com/contact

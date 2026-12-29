@@ -10,8 +10,12 @@ import {
 } from "../data/studyAbroad.js";
 import { HUMAN_MENTORS } from "../data/mentors";
 import { SKILL_CATEGORIES, SKILL_PROFILES } from "../data/skillTaxonomy";
-import { getCareerSkillRequirements, getSkillProfile } from "../services/skillIntelligence";
+import { getCareerSkillRequirements, getSkillDetail, getSkillProfile } from "../services/skillIntelligence";
 import { seedCollectedUniversityProfiles } from "./collectedProfiles";
+import {
+  DEGREE_COMPARISON_ROWS,
+  STUDY_ABROAD_COMPARISON_ROWS,
+} from "./comparisonTables";
 import { CONTACT_EMAIL } from "./contact";
 import {
   DEGREE_CATALOG,
@@ -20,7 +24,15 @@ import {
   getDegreeCatalogBySlug,
   type DegreeCatalogEntry,
 } from "./degreeCatalog";
-import { NAVORA_FAQS } from "./faqContent";
+import {
+  CONTENT_REVIEWED,
+  DATA_COVERAGE,
+  NAVORA_FAQS,
+  buildCareerFaqs,
+  buildCourseFaqs,
+  buildSkillFaqs,
+  type FaqItem,
+} from "./faqContent";
 import { PRIVATE_ROUTE_SEO, normalizePathname } from "./seo";
 import { stageNotes } from "./stages";
 import { formatSalary, safeExternalUrl, titleCase } from "./text";
@@ -167,6 +179,49 @@ function salary(value: string | [number, number]): string {
 function formatRange(range: { min: number; max: number; currency: string }): string {
   const fmt = (value: number) => new Intl.NumberFormat("en-IN").format(value);
   return `${range.currency} ${fmt(range.min)}–${fmt(range.max)}`;
+}
+
+function faqHtml(items: FaqItem[]): string {
+  if (!items.length) return "";
+  return [
+    '<section id="faqs">',
+    "<h2>Frequently asked questions</h2>",
+    ...items.map((item) => `<h3>${esc(item.question)}</h3><p>${esc(item.answer)}</p>`),
+    "</section>",
+  ].join("\n");
+}
+
+interface DataTableRow {
+  head: string;
+  headHref?: string;
+  cells: string[];
+  sourceHref?: string;
+}
+
+function dataTableHtml(caption: string, headers: string[], rows: DataTableRow[]): string {
+  return [
+    '<div style="overflow-x:auto">',
+    "<table>",
+    `<caption>${esc(caption)}</caption>`,
+    "<thead><tr>",
+    ...headers.map((header) => `<th scope="col">${esc(header)}</th>`),
+    "</tr></thead>",
+    "<tbody>",
+    ...rows.map((row) => {
+      const cells = [
+        `<th scope="row">${row.headHref ? a(row.headHref, row.head) : esc(row.head)}</th>`,
+        ...row.cells.map((cell, index) =>
+          index === row.cells.length - 1 && row.sourceHref
+            ? `<td><a href="${esc(row.sourceHref)}" rel="noopener noreferrer">Official source</a></td>`
+            : `<td>${esc(cell)}</td>`,
+        ),
+      ];
+      return `<tr>${cells.join("")}</tr>`;
+    }),
+    "</tbody>",
+    "</table>",
+    "</div>",
+  ].join("\n");
 }
 
 function homeMain(): string {
@@ -413,11 +468,22 @@ function careerDetailMain(job: PrerenderJob): string {
           "</section>",
         ].join("\n")
       : "",
+    faqHtml(
+      buildCareerFaqs(
+        job,
+        degree,
+        roleRequirements
+          .filter((req) => req.requirement === "core")
+          .map((req) => req.skill!.name)
+          .slice(0, 5),
+      ),
+    ),
     "<section>",
     "<h2>Next steps</h2>",
     `<p>${a("/careers", "Browse the career library")} · ${a(`/compare?ids=${job.id}`, "Compare this role")} · ${a("/assessment", "Run the assessment")} · ${a("/mentor", "Ask the mentor")}</p>`,
     "</section>",
     "<p>Salary figures show an indicative Indian LPA planning range from NAVORA's career library, not a job offer or guarantee. Confirm current openings, eligibility, and compensation on official employer pages.</p>",
+    `<p>See ${a("/methodology", "Methodology")} and ${a("/sources", "Sources & Accuracy Policy")}. Content reviewed ${esc(CONTENT_REVIEWED)}.</p>`,
   ].join("\n");
 }
 
@@ -458,6 +524,19 @@ function coursesMain(): string {
     "<section>",
     "<h2>Degree families</h2>",
     sections,
+    "</section>",
+    "<section>",
+    "<h2>Compare degree families</h2>",
+    dataTableHtml(
+      "Undergraduate degree families on NAVORA compared by course count, typical duration, mapped career roles and salary planning span.",
+      ["Degree family", "Courses", "Typical duration", "Mapped careers", "Salary planning span (INR LPA)"],
+      DEGREE_COMPARISON_ROWS.map((row) => ({
+        head: row.name,
+        headHref: row.path,
+        cells: [String(row.courseCount), row.durations, String(row.roleCount), row.salarySpan],
+      })),
+    ),
+    "<p>Salary spans are planning bands from NAVORA's career library, not guarantees. Confirm current fees, eligibility, and placements on official portals.</p>",
     "</section>",
     "<section>",
     "<h2>Next steps</h2>",
@@ -511,9 +590,11 @@ function courseDetailMain(degree: DegreeCatalogEntry): string {
       )
       .join("")}</ul>`,
     "</section>",
+    faqHtml(buildCourseFaqs(degree)),
     "<section>",
     "<h2>Next steps</h2>",
     `<p>${a("/assessment?stage=twelfth", "Check fit in Career Assessment")} · ${a("/mentor", "Talk to a Human Mentor")} · ${a("/courses", "Browse all degree families")}</p>`,
+    `<p>See ${a("/methodology", "Methodology")} and ${a("/sources", "Sources & Accuracy Policy")}. Content reviewed ${esc(CONTENT_REVIEWED)}.</p>`,
     "</section>",
   ].join("\n");
 }
@@ -539,6 +620,22 @@ function compareMain(): string {
       "Specializations",
       "Goals",
     ]),
+    "</section>",
+    "<section>",
+    "<h2>Sample comparison table</h2>",
+    dataTableHtml(
+      "Side-by-side comparison of six sample career roles across degree family, sector, salary planning band, entry point, specialisations and goals.",
+      ["Field", ...samples.map((job) => job.role)],
+      [
+        { head: "Degree", cells: samples.map((job) => degreeName(job.degree_id)) },
+        { head: "Sector", cells: samples.map((job) => job.sector) },
+        { head: "Salary planning span", cells: samples.map((job) => salary(job.salary_lpa)) },
+        { head: "Entry point", cells: samples.map((job) => titleCase(job.min_year)) },
+        { head: "Specialisations", cells: samples.map((job) => job.spec_tags.join(", ")) },
+        { head: "Goals", cells: samples.map((job) => job.goal_tags.join(", ")) },
+      ],
+    ),
+    "<p>A higher salary span does not make a role a better fit. Use the assessment to compare your own interests, skills, and goals.</p>",
     "</section>",
     "<section>",
     "<h2>Open any two roles</h2>",
@@ -591,7 +688,28 @@ function studyAbroadMain(): string {
     "<section>",
     "<h1>Study Abroad Guide: Costs, Visas &amp; Scholarships</h1>",
     `<p>Compare ${COUNTRIES.length} study-abroad destinations by tuition and living costs, visa proof-of-funds rules, post-study work routes, and scholarships with official links.</p>`,
-    "<p>Figures reflect official country guidance checked on 2026-11-30. A visa financial requirement is not the same as living cost. Confirm current rules on the linked official government portal.</p>",
+    "<p>Each destination guide shows its own verification date. A visa financial requirement is not the same as living cost. Confirm current rules on the linked official government portal.</p>",
+    "</section>",
+    "<section>",
+    "<h2>Compare destinations</h2>",
+    dataTableHtml(
+      "Study-abroad destinations compared by tuition, living cost, estimated annual cost in INR, post-study work route and official source verification date.",
+      [
+        "Destination",
+        "Tuition (per year)",
+        "Living cost (per month)",
+        "Estimated annual cost (INR)",
+        "Post-study work route",
+        "Source verified",
+        "Official source",
+      ],
+      STUDY_ABROAD_COMPARISON_ROWS.map((row) => ({
+        head: row.name,
+        cells: [row.tuition, row.living, row.annualCostInr, row.postStudy, row.lastVerified, ""],
+        sourceHref: row.sourceUrl,
+      })),
+    ),
+    "<p>Annual cost in INR is an indicative conversion using NAVORA's planning exchange rates; actual costs depend on the university, city, course, and exchange rate. Verify visa proof-of-funds and post-study work rules on the linked official government portal.</p>",
     "</section>",
     "<section>",
     "<h2>Destination guides</h2>",
@@ -1266,9 +1384,16 @@ function skillDetailMain(skill: (typeof SKILL_PROFILES)[number]): string {
     "<h2>Career growth</h2>",
     `<p>${esc(skill.careerGrowth)}</p>`,
     "</section>",
+    faqHtml(
+      buildSkillFaqs(
+        skill,
+        getSkillDetail(skill.id)?.relatedRoles.map((role) => role.role) ?? [],
+      ),
+    ),
     "<section>",
     "<h2>Next steps</h2>",
     `<p>${a("/skills", "Browse all skills")} · ${a("/assessment", "Run the assessment")} · ${a("/careers", "Explore careers")}</p>`,
+    `<p>See ${a("/methodology", "Methodology")} and ${a("/sources", "Sources & Accuracy Policy")}. Content reviewed ${esc(CONTENT_REVIEWED)}.</p>`,
     "</section>",
   ].join("\n");
 }
@@ -1360,6 +1485,7 @@ function methodologyMain(): string {
     "<section>",
     "<h1>Career recommendation methodology</h1>",
     "<p>NAVORA uses a stage-aware, rule-based assessment. The goal is to explain why a role appears in your results, not to promise an outcome.</p>",
+    `<p>Last reviewed: ${esc(CONTENT_REVIEWED)}.</p>`,
     "</section>",
     "<section>",
     "<h2>What the assessment does</h2>",
@@ -1395,6 +1521,16 @@ function sourcesMain(): string {
     "<section>",
     "<h1>Information sources and accuracy policy</h1>",
     "<p>NAVORA separates its own structured guidance from facts that must be verified on official external sources.</p>",
+    `<p>Content reviewed: ${esc(CONTENT_REVIEWED)}.</p>`,
+    "</section>",
+    "<section>",
+    "<h2>What NAVORA covers</h2>",
+    ul([
+      `${DATA_COVERAGE.degrees} undergraduate degree families and ${DATA_COVERAGE.courses} courses`,
+      `${DATA_COVERAGE.roles} structured career roles with core and supporting skill expectations`,
+      `${DATA_COVERAGE.skills} documented skills across ${DATA_COVERAGE.skillCategories} categories`,
+      `${DATA_COVERAGE.countries} study-abroad destination guides and ${DATA_COVERAGE.universities} university directory records`,
+    ]),
     "</section>",
     "<section>",
     "<h2>Career and course information</h2>",
@@ -1413,6 +1549,10 @@ function sourcesMain(): string {
     "<section>",
     "<h2>AI career assistant</h2>",
     "<p>The optional AI assistant uses a third-party language model. It can misunderstand a question or produce an incorrect detail. Use it for brainstorming and explanation, and verify important facts on official sources.</p>",
+    "</section>",
+    "<section>",
+    "<h2>How to cite NAVORA</h2>",
+    "<p>Cite pages with their canonical URL and attribute salary bands, fit scores, and course summaries as NAVORA planning guidance rather than official statistics. For study-abroad costs, visas, and university facts, cite the official government or institution source linked from the page and confirm the current rule there.</p>",
     "</section>",
     "<section>",
     "<h2>Corrections and feedback</h2>",

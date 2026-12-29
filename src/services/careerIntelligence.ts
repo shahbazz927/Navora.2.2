@@ -1341,7 +1341,7 @@ const BUSINESS_ANALYST_INTELLIGENCE: Partial<CareerIntelligenceProfile> = {
     seniorLpa: "₹18 – ₹28 LPA",
     leadLpa: "₹30 – ₹45+ LPA",
     factors: ["Tier-1 business school or engineering college pedigree", "Proficiency in SQL, Python, and Tableau", "Domain expertise in Fintech, SaaS, or Healthcare consulting"],
-    source: "NASSCOM & India Salary Benchmark Reports",
+    source: "NAVORA Career Library planning band",
     lastVerified: "December 2026",
   },
   growthOpportunities: [
@@ -1552,7 +1552,7 @@ export function getCareerIntelligence(job: Job): CareerIntelligenceProfile {
       seniorLpa: "₹16 – ₹26 LPA",
       leadLpa: "₹28 – ₹40+ LPA",
       factors: ["Institution tier and academic performance", "Domain specialization and technical depth", "Practical project portfolio and internship experience"],
-      source: "India Career & Industry Compensation Index",
+      source: "NAVORA Career Library planning band",
       lastVerified: "December 2026",
     },
     growthOpportunities: [
@@ -1585,8 +1585,13 @@ export function getCareerIntelligence(job: Job): CareerIntelligenceProfile {
     },
     sources: [
       {
-        organization: "NAVORA Career Intelligence Research",
-        url: "https://www.navoraedu.com/",
+        organization: "NAVORA Career Library Methodology",
+        url: "https://www.navoraedu.com/methodology",
+        lastVerified: "December 2026",
+      },
+      {
+        organization: "NAVORA Sources & Accuracy Policy",
+        url: "https://www.navoraedu.com/sources",
         lastVerified: "December 2026",
       },
     ],

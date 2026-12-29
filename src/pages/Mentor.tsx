@@ -8,6 +8,7 @@ import { MentorRequestsSkeleton } from "../components/Skeletons";
 import { Badge, Button, LinkButton } from "../components/ui";
 import { InteractiveCard } from "../components/InteractiveCard";
 import { useApp } from "../context/AppContext";
+import { trackEvent } from "../lib/analytics";
 import { HUMAN_MENTORS } from "../data/mentors";
 import { CONTACT_EMAIL } from "../lib/contact";
 import { APPLE_EASE, DURATIONS } from "../lib/motion";
@@ -73,6 +74,7 @@ export default function Mentor() {
 
     setQuestion("");
     setSubmittedInfo({ persistedToDb: res.persistedToDb });
+    trackEvent("mentor_question_submitted", { persistedToDb: res.persistedToDb });
   };
 
   return (

@@ -4,7 +4,9 @@ import { ArrowLeft, ArrowRight, BookOpen, Briefcase, Clock, Compass, GraduationC
 import { AppleSectionReveal } from "../components/AppleTextReveal";
 import { InteractiveLinkCard } from "../components/InteractiveCard";
 import { Badge, EmptyState, LinkButton } from "../components/ui";
+import { trackEvent } from "../lib/analytics";
 import { DEGREE_CATALOG, getDegreeCatalogBySlug } from "../lib/degreeCatalog";
+import { CONTENT_REVIEWED, buildCourseFaqs } from "../lib/faqContent";
 import { applyDocumentSeo, buildCourseDetailSeo, NOT_FOUND_SEO } from "../lib/seo";
 import { formatSalary, titleCase } from "../lib/utils";
 import { useApp } from "../context/AppContext";
@@ -39,6 +41,7 @@ export default function CourseDetail() {
     .map((job) => job.id)
     .join(",");
   const otherDegrees = DEGREE_CATALOG.filter((entry) => entry.id !== degree.id).slice(0, 6);
+  const faqs = buildCourseFaqs(degree);
 
   return (
     <div className="container-content py-10 sm:py-14">
@@ -77,8 +80,22 @@ export default function CourseDetail() {
           ) : null}
         </div>
 
+        <p className="mt-3 text-xs text-ink-mute">
+          Last reviewed {CONTENT_REVIEWED} ·{" "}
+          <Link to="/methodology" className="underline hover:text-ink">
+            Methodology
+          </Link>{" "}
+          ·{" "}
+          <Link to="/sources" className="underline hover:text-ink">
+            Sources &amp; accuracy
+          </Link>
+        </p>
+
         <div className="mt-6 flex flex-wrap gap-3">
-          <LinkButton to="/assessment?stage=twelfth">
+          <LinkButton
+            to="/assessment?stage=twelfth"
+            onClick={() => trackEvent("course_assessment_cta_clicked", { degree: degree.id })}
+          >
             Check fit in Career Assessment
           </LinkButton>
           <LinkButton to={`/careers?degree=${encodeURIComponent(degree.id)}`} variant="secondary">
@@ -113,7 +130,7 @@ export default function CourseDetail() {
               Courses &amp; Typical Durations
             </h2>
             <p className="mt-1.5 text-sm text-ink-mute">
-              Course structures below come from NAVORA&apos;s verified curriculum library. Always confirm
+              Course structures below come from NAVORA&apos;s structured curriculum library. Always confirm
               current seat intake, entrance exams, and university eligibility on official institutional portals.
             </p>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
@@ -267,6 +284,20 @@ export default function CourseDetail() {
           </div>
         </aside>
       </AppleSectionReveal>
+
+      <section id="faqs" className="mt-12 border-t border-line pt-8">
+        <h2 className="text-lg font-semibold tracking-tight text-[#0B1729]">
+          Frequently Asked Questions
+        </h2>
+        <dl className="mt-5 space-y-5">
+          {faqs.map((item) => (
+            <div key={item.id}>
+              <dt className="text-[15px] font-semibold text-[#0B1729]">{item.question}</dt>
+              <dd className="mt-1.5 text-sm leading-6 text-ink-soft">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       <section className="mt-12 border-t border-line pt-8">
         <h2 className="text-lg font-semibold tracking-tight text-[#0B1729]">

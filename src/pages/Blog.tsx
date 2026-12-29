@@ -1,16 +1,45 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, BookOpen, Clock, Compass, Globe, Users } from "lucide-react";
 import { Badge, LinkButton } from "../components/ui";
 import { InteractiveCard, InteractiveLinkCard } from "../components/InteractiveCard";
 import { BLOG_ARTICLES, type BlogArticle as GuideArticle } from "../data/blogArticles";
+import { trackEvent } from "../lib/analytics";
 import { APPLE_EASE, APPLE_SPRING, DURATIONS } from "../lib/motion";
 
 const ARTICLES: GuideArticle[] = BLOG_ARTICLES;
+
+function articleFromHash(): GuideArticle | null {
+  if (typeof window === "undefined") return null;
+  const id = window.location.hash.replace(/^#/, "");
+  return ARTICLES.find((article) => article.id === id) ?? null;
+}
+
 export default function Blog() {
   const [selectedCategory, setSelectedCategory] = useState("All");
-  const [activeArticle, setActiveArticle] = useState<GuideArticle | null>(null);
+  const [activeArticle, setActiveArticle] = useState<GuideArticle | null>(() => articleFromHash());
+
+  useEffect(() => {
+    const onHashChange = () => setActiveArticle(articleFromHash());
+    window.addEventListener("hashchange", onHashChange);
+    return () => window.removeEventListener("hashchange", onHashChange);
+  }, []);
+
+  const openArticle = (article: GuideArticle) => {
+    setActiveArticle(article);
+    trackEvent("guide_opened", { guide: article.id });
+    if (window.location.hash !== `#${article.id}`) {
+      window.history.replaceState(null, "", `#${article.id}`);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const closeArticle = () => {
+    setActiveArticle(null);
+    window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const categories = ["All", "Class 10", "Class 12", "Study Abroad", "For Parents"];
 
@@ -24,6 +53,7 @@ export default function Blog() {
       {activeArticle ? (
         <motion.div
           key={`article-${activeArticle.id}`}
+          id={activeArticle.id}
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
@@ -33,7 +63,7 @@ export default function Blog() {
           <div className="mx-auto max-w-3xl">
             <button
               type="button"
-              onClick={() => setActiveArticle(null)}
+              onClick={closeArticle}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#52627C] transition-colors duration-150 hover:text-[#0B1729]"
             >
               <ArrowLeft className="h-4 w-4" /> All expert guides
@@ -154,15 +184,18 @@ export default function Blog() {
                 </div>
 
                 <div className="mt-6 flex items-center justify-between border-t border-[#E3E9F2] pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setActiveArticle(article)}
+                  <a
+                    href={`#${article.id}`}
+                    onClick={(event) => {
+                      event.preventDefault();
+                      openArticle(article);
+                    }}
                     className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#1466E8] transition-transform duration-150 hover:underline active:scale-[0.98]"
                   >
                     <BookOpen className="h-4 w-4" />
                     Read guide
                     <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
+                  </a>
                   <Link
                     to={article.ctaTo}
                     className="text-xs font-medium text-[#52627C] transition-colors duration-150 hover:text-[#0B1729]"

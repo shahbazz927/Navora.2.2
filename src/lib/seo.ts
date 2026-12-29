@@ -1,12 +1,20 @@
 import questionBankRaw from "../data/questionBank.json";
 import { SKILL_CATEGORIES, SKILL_PROFILES } from "../data/skillTaxonomy";
 import { COUNTRIES, UNIVERSITIES, type University } from "../data/studyAbroad.js";
+import { BLOG_ARTICLES } from "../data/blogArticles";
 import {
   DEGREE_CATALOG,
   getDegreeCatalogBySlug,
   type DegreeCatalogEntry,
 } from "./degreeCatalog";
-import { NAVORA_FAQS } from "./faqContent";
+import {
+  NAVORA_FAQS,
+  buildCareerFaqs,
+  buildCourseFaqs,
+  buildSkillFaqs,
+  faqsToJsonLd,
+} from "./faqContent";
+import { getCareerSkillRequirements, getSkillDetail, getSkillProfile } from "../services/skillIntelligence";
 import { titleCase } from "./text";
 import { classifyUniversity } from "./universityClassification";
 import { getDetailedProfile } from "./universityProfileResolver";
@@ -699,6 +707,15 @@ function breadcrumbFor(clean: string, meta: RouteSeoMeta): Record<string, unknow
   };
 }
 
+function careerFaqItems(job: CareerSeoInput, degreeName?: string) {
+  const coreSkillNames = getCareerSkillRequirements(job.id)
+    .filter((req) => req.requirement === "core")
+    .map((req) => getSkillProfile(req.skillId)?.name)
+    .filter((name): name is string => Boolean(name))
+    .slice(0, 5);
+  return buildCareerFaqs(job, degreeName, coreSkillNames);
+}
+
 function aboutPeople(): Array<Record<string, unknown>> {
   const organization = { "@id": `${CANONICAL_ORIGIN}/#organization` };
   return [
@@ -792,7 +809,52 @@ export function buildRouteJsonLd(meta: RouteSeoMeta): Record<string, unknown> | 
         inLanguage: "en-IN",
         provider: { "@id": `${CANONICAL_ORIGIN}/#organization` },
       });
+      graph.push(faqsToJsonLd(buildCourseFaqs(degree), url));
     }
+  }
+
+  if (clean.startsWith("/careers/")) {
+    const job = JOB_BY_ID.get(clean.slice("/careers/".length));
+    if (job) {
+      graph.push(
+        faqsToJsonLd(
+          careerFaqItems(job as CareerSeoInput, DEGREE_NAME_BY_ID.get(job.degree_id)),
+          url,
+        ),
+      );
+    }
+  }
+
+  if (clean.startsWith("/skills/")) {
+    const skill = SKILL_BY_ID.get(clean.slice("/skills/".length));
+    if (skill) {
+      const relatedRoleNames =
+        getSkillDetail(skill.id)?.relatedRoles.map((role) => role.role) ?? [];
+      graph.push(faqsToJsonLd(buildSkillFaqs(skill, relatedRoleNames), url));
+    }
+  }
+
+  if (clean === "/blog") {
+    graph.push({
+      "@type": "Blog",
+      "@id": `${url}#blog`,
+      url,
+      name: "NAVORA Career Guides & Blog",
+      inLanguage: "en-IN",
+      publisher: { "@id": `${CANONICAL_ORIGIN}/#organization` },
+      blogPost: BLOG_ARTICLES.map((article) => ({
+        "@type": "BlogPosting",
+        "@id": `${url}#${article.id}`,
+        url: `${url}#${article.id}`,
+        headline: article.title,
+        description: article.summary,
+        articleSection: article.category,
+        inLanguage: "en-IN",
+        author: { "@id": `${CANONICAL_ORIGIN}/#organization` },
+        publisher: { "@id": `${CANONICAL_ORIGIN}/#organization` },
+        isPartOf: { "@id": `${url}#blog` },
+      })),
+    });
   }
 
   if (clean === "/courses") {

@@ -37,6 +37,8 @@ import {
   type StudyCountry,
   type University,
 } from "../data/studyAbroad.js";
+import { trackEvent } from "../lib/analytics";
+import { STUDY_ABROAD_COMPARISON_ROWS } from "../lib/comparisonTables";
 import { modalBackdropVariants, modalPanelVariants } from "../lib/motion";
 import {
   InteractiveButtonCard,
@@ -1150,6 +1152,9 @@ export default function StudyAbroad() {
           onCancel={() => setView("landing")}
           onComplete={(res) => {
             setAssessmentResult(res);
+            trackEvent("study_abroad_assessment_completed", {
+              topCountry: res.summary.destinationRecommendations[0]?.id,
+            });
             try {
               window.localStorage.setItem("navora_study_abroad_result_v2", JSON.stringify(res));
             } catch {
@@ -1294,10 +1299,11 @@ export default function StudyAbroad() {
           <p className="mt-2.5 text-[16px] sm:text-[17px] font-normal leading-[1.6] text-[#52627C]">
             Discover top study destinations and find the perfect place for your future.
           </p>
-          <div className="mt-5 flex flex-wrap gap-3">
+          <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button
               variant="primary"
               onClick={() => {
+                trackEvent("study_abroad_assessment_started", { source: "landing" });
                 setView("assessment");
                 window.scrollTo({ top: 0, behavior: "smooth" });
               }}
@@ -1306,6 +1312,12 @@ export default function StudyAbroad() {
               <Sparkles className="h-4 w-4" />
               <span>Take Study Abroad Assessment</span>
             </Button>
+            <a
+              href="#compare-destinations"
+              className="inline-flex items-center gap-1 text-sm font-semibold text-[#1D6AE5] hover:underline"
+            >
+              Compare all {COUNTRIES.length} destinations ↓
+            </a>
           </div>
         </div>
 
@@ -1499,6 +1511,83 @@ export default function StudyAbroad() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* DESTINATION COMPARISON TABLE */}
+      <section id="compare-destinations" className="container-content py-8 sm:py-12 border-t border-[#E3E9F2]/60">
+        <div className="max-w-2xl">
+          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">
+            COMPARE DESTINATIONS
+          </p>
+          <h2 className="mt-2 text-[26px] sm:text-[32px] lg:text-[36px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#0B1729]">
+            Costs, Work Routes &amp; Official Sources
+          </h2>
+          <p className="mt-2 text-[15px] leading-[1.6] text-[#52627C]">
+            Tuition, living costs, estimated annual cost in INR, post-study work routes, and
+            official government sources for every destination. Figures are planning benchmarks —
+            confirm current rules on the linked official portal.
+          </p>
+        </div>
+
+        <div className="mt-5 overflow-x-auto rounded-[20px] border border-[#E3E9F2] bg-white">
+          <table className="w-full min-w-[980px] border-collapse text-left text-sm">
+            <caption className="sr-only">
+              Study-abroad destinations compared by tuition, living cost, estimated annual cost in
+              INR, post-study work route, and official source verification date.
+            </caption>
+            <thead>
+              <tr className="border-b border-[#E3E9F2] bg-[#F7FAFE]">
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#52627C]">
+                  Destination
+                </th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#52627C]">
+                  Tuition (per year)
+                </th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#52627C]">
+                  Living cost (per month)
+                </th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#52627C]">
+                  Est. annual cost (INR)
+                </th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#52627C]">
+                  Post-study work route
+                </th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-[#52627C]">
+                  Official source
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {STUDY_ABROAD_COMPARISON_ROWS.map((row) => (
+                <tr key={row.id} className="border-b border-[#EDF2F8] last:border-b-0">
+                  <th scope="row" className="px-4 py-3 text-left font-semibold text-[#0B1729]">
+                    {row.name}
+                  </th>
+                  <td className="px-4 py-3 text-[#334663]">{row.tuition}</td>
+                  <td className="px-4 py-3 text-[#334663]">{row.living}</td>
+                  <td className="px-4 py-3 text-[#334663]">{row.annualCostInr}</td>
+                  <td className="px-4 py-3 text-[#334663]">{row.postStudy}</td>
+                  <td className="px-4 py-3 text-xs text-[#52627C]">
+                    <a
+                      href={safeExternalUrl(row.sourceUrl) ?? "#"}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-[#1466E8] hover:underline"
+                    >
+                      Official source
+                    </a>
+                    <span className="mt-0.5 block">Verified {row.lastVerified}</span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-3 text-xs leading-5 text-[#52627C]">
+          Est. annual cost in INR uses NAVORA&rsquo;s indicative planning exchange rates; actual
+          costs depend on the university, city, course, and exchange rate. Verify proof-of-funds
+          and post-study work rules on the linked official portal.
+        </p>
       </section>
 
       {/* 3. SCHOLARSHIPS & FUNDING SECTION (Matches Lower Half of Screen 2) */}

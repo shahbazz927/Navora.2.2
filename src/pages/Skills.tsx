@@ -3,8 +3,10 @@ import { Link, useParams } from "react-router-dom";
 import { Badge, Button, EmptyState, LinkButton, PageHeader } from "../components/ui";
 import { useApp } from "../context/AppContext";
 import { SKILL_CATEGORIES } from "../data/skillTaxonomy";
+import { trackEvent } from "../lib/analytics";
 import { latestSkillAssessment } from "../lib/assessmentSync";
 import { DEGREE_CATALOG } from "../lib/degreeCatalog";
+import { CONTENT_REVIEWED, buildSkillFaqs } from "../lib/faqContent";
 import { applyDocumentSeo, buildSkillDetailSeo, NOT_FOUND_SEO, resolveStaticRouteSeo } from "../lib/seo";
 import {
   buildSkillEvidence,
@@ -184,6 +186,10 @@ function SkillDetailPage({ skillId }: { skillId: string }) {
   const status = skillEvidenceStatus(skillId, evidence, skillProgress[skillId]);
   const saved = isSkillSaved(skillId);
   const progress = skillProgress[skillId]?.status ?? "not-started";
+  const faqs = buildSkillFaqs(
+    detail,
+    detail.relatedRoles.map((role) => role.role),
+  );
 
   return (
     <div className="container-content py-10 sm:py-14">
@@ -385,6 +391,54 @@ function SkillDetailPage({ skillId }: { skillId: string }) {
           </ul>
         </section>
       </div>
+
+      <section id="faqs" className="mt-10 border-t border-line pt-8">
+        <h2 className="text-lg font-semibold tracking-tight text-[#0B1729]">
+          Frequently Asked Questions
+        </h2>
+        <dl className="mt-4 space-y-4">
+          {faqs.map((item) => (
+            <div key={item.id}>
+              <dt className="text-[15px] font-semibold text-[#0B1729]">{item.question}</dt>
+              <dd className="mt-1 text-sm leading-6 text-ink-soft">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <section className="mt-10 rounded-2xl border border-[#D4E4FA] bg-[#F2F7FE] p-6 sm:p-8">
+        <h2 className="text-lg font-semibold tracking-tight text-[#0B1729]">
+          Ready to build {detail.name}?
+        </h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-ink-soft">
+          Check how your current skills and interests align with roles that use {detail.name}, then
+          follow a stage-wise roadmap or discuss your next step with a human mentor.
+        </p>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <LinkButton
+            to="/assessment"
+            onClick={() => trackEvent("skill_assessment_cta_clicked", { skill: skillId })}
+          >
+            Start Career Assessment
+          </LinkButton>
+          <LinkButton to="/careers" variant="secondary">
+            Explore careers that use {detail.name}
+          </LinkButton>
+          <LinkButton to="/mentor" variant="ghost">
+            Talk to a Human Mentor
+          </LinkButton>
+        </div>
+        <p className="mt-4 text-xs text-ink-mute">
+          Last reviewed {CONTENT_REVIEWED} ·{" "}
+          <Link to="/methodology" className="underline hover:text-ink">
+            Methodology
+          </Link>{" "}
+          ·{" "}
+          <Link to="/sources" className="underline hover:text-ink">
+            Sources &amp; accuracy
+          </Link>
+        </p>
+      </section>
     </div>
   );
 }

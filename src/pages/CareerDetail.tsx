@@ -6,8 +6,10 @@ import { Badge, Button, EmptyState, LinkButton, Toast } from "../components/ui";
 import { InteractiveLinkCard } from "../components/InteractiveCard";
 import { UndoToast } from "../components/UndoToast";
 import { useApp } from "../context/AppContext";
+import { trackEvent } from "../lib/analytics";
 import { latestDegreeAssessment } from "../lib/assessmentSync";
 import { degreePathForId } from "../lib/degreeCatalog";
+import { CONTENT_REVIEWED, buildCareerFaqs } from "../lib/faqContent";
 import { matchCategoryBadgeTone } from "../lib/matchCategory";
 import { applyDocumentSeo, buildCareerDetailSeo, NOT_FOUND_SEO } from "../lib/seo";
 import { formatSalary, titleCase } from "../lib/utils";
@@ -134,6 +136,14 @@ export default function CareerDetail() {
     .filter((req) => req.skill !== null);
 
   const degreePath = degreePathForId(job.degree_id);
+  const faqs = buildCareerFaqs(
+    job,
+    degree?.name,
+    roleRequirements
+      .filter((req) => req.requirement === "core")
+      .map((req) => req.skill!.name)
+      .slice(0, 5),
+  );
 
   return (
     <div className="min-h-screen bg-[var(--color-bg-primary,#FAF9F7)] text-[var(--color-text-primary,#10243A)] py-10 sm:py-14">
@@ -168,7 +178,7 @@ export default function CareerDetail() {
                 <span>·</span>
                 <span className="tabular-nums font-semibold text-[var(--color-text-primary,#10243A)]">{formatSalary(job.salary_lpa)}</span>
                 <span>·</span>
-                <span className="text-[var(--color-text-secondary,#526882)]">Demand: High</span>
+                <span className="text-[var(--color-text-secondary,#526882)]">Career Library salary planning band</span>
               </div>
             </div>
 
@@ -190,8 +200,8 @@ export default function CareerDetail() {
                 </div>
               ) : (
                 <div>
-                  <p className="text-xs font-semibold uppercase text-[var(--color-text-secondary,#526882)]">Career Intelligence</p>
-                  <p className="text-sm font-semibold text-[var(--color-text-primary,#10243A)]">Complete Verified Dossier</p>
+                  <p className="text-xs font-semibold uppercase text-[var(--color-text-secondary,#526882)]">Career Library</p>
+                  <p className="text-sm font-semibold text-[var(--color-text-primary,#10243A)]">Structured Career Dossier</p>
                 </div>
               )}
 
@@ -204,6 +214,7 @@ export default function CareerDetail() {
                     if (saved) {
                       const entry = savedEntries.find((item) => item.jobId === job.id);
                       removeCareer(job.id);
+                      trackEvent("career_unsaved", { role: job.id });
                       if (entry) setUndo(entry);
                     } else {
                       if (
@@ -216,6 +227,7 @@ export default function CareerDetail() {
                         return;
                       }
                       saveCareer(job.id, job.role);
+                      trackEvent("career_saved", { role: job.id });
                       setToast("Added to Saved items");
                       window.setTimeout(() => setToast(null), 2200);
                     }
@@ -227,6 +239,15 @@ export default function CareerDetail() {
                   Ask Mentor
                 </LinkButton>
               </div>
+              <LinkButton
+                to="/assessment"
+                variant="primary"
+                size="sm"
+                className="w-full"
+                onClick={() => trackEvent("career_assessment_cta_clicked", { role: job.id })}
+              >
+                Check your fit in the assessment
+              </LinkButton>
             </div>
           </div>
         </header>
@@ -491,7 +512,7 @@ export default function CareerDetail() {
         <AppleSectionReveal className="mt-8 rounded-2xl border border-[var(--color-border-subtle,#DCE6F5)] bg-white p-6 sm:p-8 shadow-xs">
           <div className="flex items-center gap-2.5 border-b border-[var(--color-border-subtle,#DCE6F5)] pb-4">
             <TrendingUp className="h-5 w-5 text-[var(--color-accent-primary,#2D67A5)]" />
-            <h2 className="text-xl font-semibold text-[var(--color-text-primary,#10243A)]">7. Job Opportunities &amp; Salary Benchmark (India)</h2>
+            <h2 className="text-xl font-semibold text-[var(--color-text-primary,#10243A)]">7. Job Opportunities &amp; Salary Planning Band (India)</h2>
           </div>
           <div className="mt-6 grid gap-6 md:grid-cols-3">
             <div className="rounded-xl border border-[var(--color-border-subtle,#DCE6F5)] bg-[var(--color-bg-subtle,#EAF2F8)] p-5">
@@ -520,8 +541,17 @@ export default function CareerDetail() {
                 </li>
               ))}
             </ul>
-            <p className="mt-3 text-[11px] text-[var(--color-text-secondary,#526882)]">
-              Source: {intel.salary.source} · Verified {intel.salary.lastVerified}
+            <p className="mt-3 text-[11px] leading-5 text-[var(--color-text-secondary,#526882)]">
+              Source: {intel.salary.source} · Library review {intel.salary.lastVerified}. These are
+              planning ranges, not verified market statistics or offers. See{" "}
+              <Link to="/methodology" className="font-semibold underline">
+                Methodology
+              </Link>{" "}
+              and{" "}
+              <Link to="/sources" className="font-semibold underline">
+                Sources &amp; Accuracy
+              </Link>
+              .
             </p>
           </div>
           <div className="mt-6">
@@ -653,15 +683,33 @@ export default function CareerDetail() {
           </AppleSectionReveal>
         )}
 
+        {/* FAQ */}
+        <AppleSectionReveal className="mt-8 rounded-2xl border border-[var(--color-border-subtle,#DCE6F5)] bg-white p-6 sm:p-8 shadow-xs">
+          <div className="flex items-center gap-2.5 border-b border-[var(--color-border-subtle,#DCE6F5)] pb-4">
+            <HelpCircle className="h-5 w-5 text-[var(--color-accent-primary,#2D67A5)]" />
+            <h2 className="text-xl font-semibold text-[var(--color-text-primary,#10243A)]">Frequently Asked Questions</h2>
+          </div>
+          <dl className="mt-5 space-y-5">
+            {faqs.map((item) => (
+              <div key={item.id}>
+                <dt className="text-sm font-semibold text-[var(--color-text-primary,#10243A)]">{item.question}</dt>
+                <dd className="mt-1.5 text-sm leading-relaxed text-[var(--color-text-secondary,#526882)]">{item.answer}</dd>
+              </div>
+            ))}
+          </dl>
+        </AppleSectionReveal>
+
         {/* SECTION 11: SOURCES & TRANSPARENCY */}
         <AppleSectionReveal className="mt-8 rounded-2xl border border-[var(--color-border-subtle,#DCE6F5)] bg-white p-6 sm:p-8 shadow-xs">
           <div className="flex items-center gap-2.5 border-b border-[var(--color-border-subtle,#DCE6F5)] pb-4">
             <HelpCircle className="h-5 w-5 text-[var(--color-accent-primary,#2D67A5)]" />
             <h2 className="text-xl font-semibold text-[var(--color-text-primary,#10243A)]">11. Sources &amp; Data Transparency</h2>
           </div>
-          <div className="mt-4 space-y-3 text-xs text-[var(--color-text-secondary,#526882)]">
+          <div className="mt-4 space-y-3 text-xs leading-6 text-[var(--color-text-secondary,#526882)]">
             <p>
-              NAVORA career intelligence dossiers are compiled using verified industry reports, academic skill taxonomies, and professional accreditation standards.
+              This dossier combines NAVORA&rsquo;s curated career library, skill taxonomy, and publicly
+              available professional frameworks. Salary figures are planning bands, not verified market
+              statistics, and reference links below are starting points for your own verification.
             </p>
             <div className="flex flex-wrap gap-4 pt-2">
               {intel.sources.map((src, i) => (
@@ -672,10 +720,23 @@ export default function CareerDetail() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-semibold text-[var(--color-accent-primary,#2D67A5)] hover:underline"
                 >
-                  {src.organization} (Verified {src.lastVerified}) <ExternalLink className="h-3 w-3" />
+                  {src.organization} (Reviewed {src.lastVerified}) <ExternalLink className="h-3 w-3" />
                 </a>
               ))}
+              <Link
+                to="/methodology"
+                className="font-semibold text-[var(--color-accent-primary,#2D67A5)] hover:underline"
+              >
+                Assessment Methodology
+              </Link>
+              <Link
+                to="/sources"
+                className="font-semibold text-[var(--color-accent-primary,#2D67A5)] hover:underline"
+              >
+                Sources &amp; Accuracy Policy
+              </Link>
             </div>
+            <p className="pt-2">Content reviewed {CONTENT_REVIEWED}.</p>
           </div>
         </AppleSectionReveal>
       </div>

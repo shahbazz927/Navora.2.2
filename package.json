@@ -18,6 +18,7 @@
     "test": "vitest run",
     "questionbank": "node scripts/build-question-bank.mjs",
     "check:engines": "tsx scripts/check-engines.mjs",
+    "audit:seo": "node scripts/audit-seo.mjs",
     "collect:universities": "tsx scripts/collect-university-data.ts",
     "collect:images": "tsx scripts/collect-university-images.ts"
   },

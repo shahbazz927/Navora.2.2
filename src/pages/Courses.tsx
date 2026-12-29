@@ -4,6 +4,7 @@ import { ArrowRight, BookOpen, Clock, GraduationCap, Search } from "lucide-react
 import { AppleStaggerGroup, AppleStaggerItem } from "../components/AppleTextReveal";
 import { Badge, LinkButton } from "../components/ui";
 import { InteractiveCard } from "../components/InteractiveCard";
+import { DEGREE_COMPARISON_ROWS } from "../lib/comparisonTables";
 import { getDegreeCatalogById } from "../lib/degreeCatalog";
 import { normalise } from "../lib/utils";
 import { questionBank } from "../services/questionBank";
@@ -193,6 +194,58 @@ export default function Courses() {
           </p>
         </div>
       )}
+
+      <section className="mt-12 border-t border-line pt-8">
+        <h2 className="text-lg font-semibold tracking-tight text-[#0B1729]">
+          Compare Degree Families
+        </h2>
+        <p className="mt-1.5 text-sm text-[#52627C]">
+          Course counts, typical durations, mapped career roles, and salary planning spans side by
+          side. Salary spans are planning bands from NAVORA&apos;s career library, not guarantees.
+        </p>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+            <caption className="sr-only">
+              Undergraduate degree families on NAVORA compared by course count, typical duration,
+              mapped career roles, and salary planning span.
+            </caption>
+            <thead>
+              <tr className="border-b border-line">
+                <th scope="col" className="py-3 pr-4 text-xs font-medium uppercase tracking-wide text-ink-mute">
+                  Degree family
+                </th>
+                <th scope="col" className="py-3 pr-4 text-xs font-medium uppercase tracking-wide text-ink-mute">
+                  Courses
+                </th>
+                <th scope="col" className="py-3 pr-4 text-xs font-medium uppercase tracking-wide text-ink-mute">
+                  Typical duration
+                </th>
+                <th scope="col" className="py-3 pr-4 text-xs font-medium uppercase tracking-wide text-ink-mute">
+                  Mapped careers
+                </th>
+                <th scope="col" className="py-3 pr-4 text-xs font-medium uppercase tracking-wide text-ink-mute">
+                  Salary planning span
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {DEGREE_COMPARISON_ROWS.map((row) => (
+                <tr key={row.id} className="border-b border-line">
+                  <th scope="row" className="py-3 pr-4 text-left font-medium text-[#0B1729]">
+                    <Link to={row.path} className="hover:text-[#1466E8] hover:underline">
+                      {row.name}
+                    </Link>
+                  </th>
+                  <td className="py-3 pr-4 text-ink-soft">{row.courseCount}</td>
+                  <td className="py-3 pr-4 text-ink-soft">{row.durations}</td>
+                  <td className="py-3 pr-4 text-ink-soft">{row.roleCount}</td>
+                  <td className="py-3 pr-4 text-ink-soft">{row.salarySpan}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
 
       <div className="mt-10 flex flex-wrap gap-3">
         <LinkButton to="/assessment">Take Career Assessment</LinkButton>

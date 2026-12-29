@@ -6,3 +6,22 @@ Disallow: /saved
 Disallow: /roadmap
 Disallow: /assets/aistudio
 Sitemap: https://www.navoraedu.com/sitemap.xml
+
+# AI search and answer engines are welcome on public educational pages.
+# Private account pages stay excluded for every group.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+Allow: /
+Disallow: /dashboard
+Disallow: /results
+Disallow: /saved
+Disallow: /roadmap
+Disallow: /assets/aistudio
+Sitemap: https://www.navoraedu.com/sitemap.xml

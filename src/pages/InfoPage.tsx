@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { CONTACT_EMAIL } from "../lib/contact";
+import { CONTENT_REVIEWED, DATA_COVERAGE } from "../lib/faqContent";
 import { normalizePathname } from "../lib/seo";
 
 interface InfoSection {
@@ -12,6 +13,7 @@ interface InfoPageContent {
   eyebrow: string;
   title: string;
   intro: string;
+  reviewed?: string;
   sections: InfoSection[];
 }
 
@@ -60,6 +62,7 @@ const CONTENT: Record<string, InfoPageContent> = {
     title: "Career recommendation methodology",
     intro:
       "NAVORA uses a stage-aware, rule-based assessment. The goal is to explain why a role appears in your results, not to promise an outcome.",
+    reviewed: CONTENT_REVIEWED,
     sections: [
       {
         heading: "What the assessment does",
@@ -109,7 +112,20 @@ const CONTENT: Record<string, InfoPageContent> = {
     title: "Information sources and accuracy policy",
     intro:
       "NAVORA separates its own structured guidance from facts that must be verified on official external sources.",
+    reviewed: CONTENT_REVIEWED,
     sections: [
+      {
+        heading: "What NAVORA covers",
+        paragraphs: [
+          "Coverage figures are generated from NAVORA's own structured libraries, so they always match the pages you can browse.",
+        ],
+        list: [
+          `${DATA_COVERAGE.degrees} undergraduate degree families and ${DATA_COVERAGE.courses} courses`,
+          `${DATA_COVERAGE.roles} structured career roles with core and supporting skill expectations`,
+          `${DATA_COVERAGE.skills} documented skills across ${DATA_COVERAGE.skillCategories} categories`,
+          `${DATA_COVERAGE.countries} study-abroad destination guides and ${DATA_COVERAGE.universities} university directory records`,
+        ],
+      },
       {
         heading: "Career and course information",
         paragraphs: [
@@ -134,6 +150,13 @@ const CONTENT: Record<string, InfoPageContent> = {
         heading: "AI career assistant",
         paragraphs: [
           "The optional AI assistant uses a third-party language model. It can misunderstand a question or produce an incorrect detail. Use it for brainstorming and explanation, and verify important facts on official sources.",
+        ],
+      },
+      {
+        heading: "How to cite NAVORA",
+        paragraphs: [
+          "Cite pages with their canonical URL and attribute salary bands, fit scores, and course summaries as NAVORA planning guidance rather than official statistics.",
+          "For study-abroad costs, visas, and university facts, cite the official government or institution source linked from the page and confirm the current rule there.",
         ],
       },
       {
@@ -191,6 +214,9 @@ export default function InfoPage() {
           {content.title}
         </h1>
         <p className="mt-3 text-[15px] leading-7 text-[#334663]">{content.intro}</p>
+        {content.reviewed ? (
+          <p className="mt-2 text-xs text-[#52627C]">Last reviewed: {content.reviewed}</p>
+        ) : null}
 
         <div className="mt-8 space-y-8 text-[15px] leading-7 text-[#2A3A55]">
           {content.sections.map((section) => (

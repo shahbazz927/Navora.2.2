@@ -41,6 +41,27 @@ function escapeHtmlText(value: string): string {
     .replace(/>/g, '&gt;');
 }
 
+function moveBundledStylesheetBeforeScripts(html: string): string {
+  const stylesheet = html.match(
+    /<link\b(?=[^>]*\brel="stylesheet")(?=[^>]*\bhref="\/assets\/[^"]+\.css")[^>]*>/i,
+  );
+  if (!stylesheet) {
+    throw new Error('Built application stylesheet link not found in dist/index.html');
+  }
+
+  const htmlWithoutStylesheet = html.replace(stylesheet[0], '');
+  const firstScriptIndex = htmlWithoutStylesheet.search(/<script\b/i);
+  if (firstScriptIndex < 0) {
+    throw new Error('Script tag not found in dist/index.html');
+  }
+
+  return [
+    htmlWithoutStylesheet.slice(0, firstScriptIndex),
+    `${stylesheet[0]}\n    `,
+    htmlWithoutStylesheet.slice(firstScriptIndex),
+  ].join('');
+}
+
 function renderSeoHeadBlock(meta: RouteSeoMeta): string {
   const lines = [
     `<title>${escapeHtmlText(meta.title)}</title>`,
@@ -144,7 +165,11 @@ export default defineConfig(() => {
           if (!fs.existsSync(baseIndexPath)) {
             return;
           }
-          const baseHtml = fs.readFileSync(baseIndexPath, 'utf8');
+          const builtHtml = fs.readFileSync(baseIndexPath, 'utf8');
+          const baseHtml = moveBundledStylesheetBeforeScripts(builtHtml);
+          if (baseHtml !== builtHtml) {
+            fs.writeFileSync(baseIndexPath, baseHtml, 'utf8');
+          }
           const seoBlockRegex =
             /<title>[\s\S]*?<meta\s+name="twitter:image:alt"[^>]*\/?>/;
           if (!seoBlockRegex.test(baseHtml)) {

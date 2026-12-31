@@ -240,7 +240,7 @@ function homeMain(): string {
   return [
     "<section>",
     "<p><strong>Your Future. Your Path. Your Next Step.</strong></p>",
-    "<h1>Free Career Guidance &amp; Study Abroad for Indian Students</h1>",
+    "<h1>Let's find the right path for your future.</h1>",
     "<p>Explore courses after Class 10 and Class 12, career pathways, skills and global study opportunities. Understand your options, discover where they can lead and make informed decisions about your future.</p>",
     "<p>NAVORA's mission is to make career guidance free and transparent for Indian students and parents: start with a stage-aware career assessment, compare degrees and careers, and check study-abroad costs, scholarships and admission requirements before you commit.</p>",
     `<p>${a("/assessment", "Start your journey")} · ${a("/how-it-works", "How It Works")} · ${a("/mentor", "Talk to a human mentor")}</p>`,

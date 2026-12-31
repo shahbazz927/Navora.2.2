@@ -1,11 +1,10 @@
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 import { CheckCircle2 } from "lucide-react";
 import { AppLayout } from "./components/AppLayout";
 import { AuthModal } from "./components/AuthModal";
 import { ProtectedRoute } from "./components/ProtectedRoute";
-import { LaunchSplash } from "./components/LaunchSplash";
 import { useApp } from "./context/AppContext";
 import { RouteSkeletonFallback } from "./components/Skeletons";
 import { lazyWithRetry } from "./lib/lazyWithRetry";
@@ -83,11 +82,8 @@ function AuthResumeToast() {
 }
 
 export default function App() {
-  const [showSplash, setShowSplash] = useState(true);
-
   return (
     <MotionConfig reducedMotion="user">
-      {showSplash && <LaunchSplash onComplete={() => setShowSplash(false)} />}
       <GlobalAuthModal />
       <AuthResumeToast />
       <Suspense fallback={<RouteSkeletonFallback />}>

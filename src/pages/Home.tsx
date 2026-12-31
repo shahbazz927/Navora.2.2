@@ -265,10 +265,10 @@ export default function Home() {
           <div className="relative min-h-[430px] pb-8 pt-3 sm:min-h-[470px] lg:grid lg:min-h-[500px] lg:grid-cols-12 lg:items-center lg:pb-12 lg:pt-6">
             {/* Hero Student Photography positioned right & blended seamlessly */}
             <div
-              className="pointer-events-none absolute bottom-0 right-[-10%] top-[86px] w-[68%] select-none overflow-hidden opacity-85 sm:right-[-2%] sm:top-[36px] sm:w-[66%] lg:top-0 lg:w-[68%] lg:opacity-100 xl:w-[64%]"
+              className="pointer-events-none absolute bottom-0 right-0 top-[86px] w-[76%] select-none overflow-hidden opacity-85 sm:top-[36px] sm:w-[72%] lg:top-0 lg:w-[68%] lg:opacity-100 xl:w-[64%]"
               style={{
-                maskImage: "linear-gradient(to right, transparent 0%, transparent 10%, black 38%)",
-                WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 10%, black 38%)",
+                maskImage: "linear-gradient(to right, transparent 0%, transparent 4%, black 24%)",
+                WebkitMaskImage: "linear-gradient(to right, transparent 0%, transparent 4%, black 24%)",
               }}
               aria-hidden="true"
             >
@@ -297,7 +297,7 @@ export default function Home() {
               </p>
 
               <h1 className="mt-1.5 text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0B1729] sm:text-[38px] lg:text-[46px] xl:text-[52px]">
-                <span>Free Career Guidance &amp; <span className="italic text-[#1466E8]">Study Abroad</span> for Indian Students</span>
+                <span>Let's find the right path for your future.</span>
               </h1>
 
               <AppleParagraph

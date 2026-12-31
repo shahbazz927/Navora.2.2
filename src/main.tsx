@@ -4,7 +4,6 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { AppProvider } from "./context/AppContext";
 import { ErrorBoundary } from "./components/ErrorBoundary";
-import "./index.css";
 
 // Handle Vite dynamic import preload failures (e.g. after server restart or network interruption)
 window.addEventListener("vite:preloadError", () => {

@@ -48,7 +48,7 @@ describe("static prerendered route HTML", () => {
 
   it("renders the homepage with updated H1, tagline, India focus, and key section links", () => {
     const html = renderPrerenderedBody("/");
-    expect(html).toContain("<h1>Free Career Guidance &amp; Study Abroad for Indian Students</h1>");
+    expect(html).toContain("<h1>Let's find the right path for your future.</h1>");
     expect(html).toContain("Your Future. Your Path. Your Next Step.");
     expect(html).toContain("free and transparent for Indian students and parents");
     expect(html).toContain("India");

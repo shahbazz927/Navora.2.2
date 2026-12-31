@@ -10,7 +10,6 @@ import { InteractiveCard } from "../components/InteractiveCard";
 import { useApp } from "../context/AppContext";
 import { trackEvent } from "../lib/analytics";
 import { HUMAN_MENTORS } from "../data/mentors";
-import { CONTACT_EMAIL } from "../lib/contact";
 import { APPLE_EASE, DURATIONS } from "../lib/motion";
 import { formatDate } from "../lib/utils";
 
@@ -55,26 +54,35 @@ export default function Mentor() {
 
     setErrorMsg(null);
     setSubmitting(true);
-    const res = await addMentorRequest({
-      type: "question",
-      name: name.trim(),
-      contact: contact.trim(),
-      stage: latest?.result.profile.stageLabel ?? "General Guidance",
-      topic,
-      question: question.trim(),
-      mentorName: preferredMentor,
-      status: "Submitted",
-    });
-    setSubmitting(false);
+    try {
+      const res = await addMentorRequest({
+        type: "question",
+        name: name.trim(),
+        contact: contact.trim(),
+        stage: latest?.result.profile.stageLabel ?? "General Guidance",
+        topic,
+        question: question.trim(),
+        mentorName: preferredMentor,
+        status: "Submitted",
+      });
 
-    if (!res.ok) {
-      setErrorMsg(res.error ?? "Unable to record your question right now.");
-      return;
+      if (!res.ok) {
+        setErrorMsg(res.error ?? "Unable to record your question right now.");
+        return;
+      }
+      if (!res.persistedToDb) {
+        setErrorMsg("Your question was not saved. Please try again.");
+        return;
+      }
+
+      setQuestion("");
+      setSubmittedInfo({ persistedToDb: true });
+      trackEvent("mentor_question_submitted", { persistedToDb: true });
+    } catch (error) {
+      setErrorMsg(error instanceof Error ? error.message : String(error));
+    } finally {
+      setSubmitting(false);
     }
-
-    setQuestion("");
-    setSubmittedInfo({ persistedToDb: res.persistedToDb });
-    trackEvent("mentor_question_submitted", { persistedToDb: res.persistedToDb });
   };
 
   return (
@@ -262,9 +270,7 @@ export default function Mentor() {
                 >
                   <CheckCircle2 className="h-4 w-4 shrink-0" />
                   <span>
-                    {submittedInfo.persistedToDb
-                      ? "Your question has been saved to your NAVORA account for human mentor review."
-                      : `Your question has been recorded locally. Sign in or email ${CONTACT_EMAIL} for advisor follow-up.`}
+                    Your question has been saved to your NAVORA account for human mentor review.
                   </span>
                 </motion.div>
               ) : null}

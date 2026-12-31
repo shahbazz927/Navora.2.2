@@ -922,10 +922,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
         createdAt: new Date().toISOString(),
       };
 
-      let persistedToDb = false;
-      if (isSupabaseConfigured && supabase && !user.isGuest) {
+      const failed = (error: string): MentorRequestOutcome => ({
+        ok: false,
+        persistedToDb: false,
+        request: created,
+        error,
+      });
+
+      if (!isSupabaseConfigured || !supabase) {
+        return failed(SUPABASE_SETUP_MESSAGE);
+      }
+
+      try {
+        const { data, error: sessionError } = await supabase.auth.getSession();
+        if (sessionError) return failed(sessionError.message);
+        if (!data.session) return failed("Sign in to submit a mentor request.");
+
         const { error } = await supabase.from("mentor_requests").insert({
-          user_id: user.id,
+          user_id: data.session.user.id,
           request_type: created.type,
           name: created.name,
           contact: created.contact,
@@ -937,14 +951,13 @@ export function AppProvider({ children }: { children: ReactNode }) {
           status: created.status,
         });
         if (error) {
-          return {
-            ok: false,
-            persistedToDb: false,
-            request: created,
-            error: error.message || "Could not save your mentor request to the database.",
-          };
+          const errorDetails = [error.message, error.details, error.hint, error.code]
+            .filter(Boolean)
+            .join(" — ");
+          return failed(errorDetails || "Could not save your mentor request to the database.");
         }
-        persistedToDb = true;
+      } catch (error) {
+        return failed(error instanceof Error ? error.message : String(error));
       }
 
       setMentorRequests((curr) => [created, ...curr]);
@@ -954,9 +967,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         href: "/dashboard?tab=mentor",
       });
 
-      return { ok: true, persistedToDb, request: created };
+      return { ok: true, persistedToDb: true, request: created };
     },
-    [user.id, user.isGuest, pushNotification],
+    [pushNotification],
   );
 
   const markNotificationRead = useCallback((id: string) => {

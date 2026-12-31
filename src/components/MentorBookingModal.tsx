@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { AlertCircle, ArrowRight, Calendar, CheckCircle2, Clock, MessageSquare, Video, X } from "lucide-react";
 import { useApp } from "../context/AppContext";
-import { CONTACT_EMAIL } from "../lib/contact";
 import { modalBackdropVariants, modalPanelVariants } from "../lib/motion";
 import { InteractiveButtonCard } from "./InteractiveCard";
 
@@ -21,7 +20,7 @@ function isValidContact(value: string): boolean {
 }
 
 export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps) {
-  const { user, latest, persistenceMode, addMentorRequest } = useApp();
+  const { user, latest, addMentorRequest } = useApp();
   const [name, setName] = useState(user.isGuest ? "" : user.name);
   const [email, setEmail] = useState(user.email || "");
   const [stage, setStage] = useState(latest?.result.profile.stageLabel ?? "Class 12");
@@ -67,23 +66,32 @@ export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps)
 
     setErrorMsg(null);
     setSubmitting(true);
-    const res = await addMentorRequest({
-      type: "call",
-      name: name.trim(),
-      contact: email.trim(),
-      stage,
-      topic,
-      slot: selectedSlot,
-      mentorName: "NAVORA Career Counsellor",
-      status: "Requested",
-    });
-    setSubmitting(false);
+    try {
+      const res = await addMentorRequest({
+        type: "call",
+        name: name.trim(),
+        contact: email.trim(),
+        stage,
+        topic,
+        slot: selectedSlot,
+        mentorName: "NAVORA Career Counsellor",
+        status: "Requested",
+      });
 
-    if (!res.ok) {
-      setErrorMsg(res.error ?? "Unable to record your request right now.");
-      return;
+      if (!res.ok) {
+        setErrorMsg(res.error ?? "Unable to record your request right now.");
+        return;
+      }
+      if (!res.persistedToDb) {
+        setErrorMsg("Your request was not saved. Please try again.");
+        return;
+      }
+      setBookingResult({ persistedToDb: true });
+    } catch (error) {
+      setErrorMsg(error instanceof Error ? error.message : String(error));
+    } finally {
+      setSubmitting(false);
     }
-    setBookingResult({ persistedToDb: res.persistedToDb });
   };
 
   return (
@@ -276,11 +284,7 @@ export function MentorBookingModal({ isOpen, onClose }: MentorBookingModalProps)
               <p className="text-sm text-[#52627C] max-w-sm mx-auto">
                 Thank you, <strong className="text-[#0B1729]">{name}</strong>. Your preferred slot{" "}
                 <span className="font-semibold text-[#1E5BB8]">{selectedSlot}</span> has been recorded.{" "}
-                {bookingResult.persistedToDb
-                  ? "It is saved to your NAVORA account while our team confirms your session."
-                  : persistenceMode === "supabase"
-                    ? `Sign in to save this request to your cloud profile, or email ${CONTACT_EMAIL} with your preferred slot.`
-                    : `Automated calendar/email dispatch is not connected in local mode — please also email ${CONTACT_EMAIL} to confirm your live call.`}
+                It is saved to your NAVORA account while our team confirms your session.
               </p>
 
               <div className="rounded-2xl border border-[#E3E9F2] bg-[#F8FAFC] p-4 text-left space-y-2 text-xs text-[#52627C]">

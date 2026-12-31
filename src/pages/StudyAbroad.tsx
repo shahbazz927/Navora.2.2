@@ -39,6 +39,7 @@ import {
 } from "../data/studyAbroad.js";
 import { trackEvent } from "../lib/analytics";
 import { STUDY_ABROAD_COMPARISON_ROWS } from "../lib/comparisonTables";
+import { STUDY_ABROAD_FAQS } from "../lib/faqContent";
 import { modalBackdropVariants, modalPanelVariants } from "../lib/motion";
 import {
   InteractiveButtonCard,
@@ -1292,12 +1293,12 @@ export default function StudyAbroad() {
             EXPLORE DESTINATIONS
           </p>
           <h1 className="mt-2 text-[34px] sm:text-[42px] lg:text-[48px] font-semibold leading-[1.14] tracking-[-0.025em] text-[#0B1729]">
-            Dream Bigger.
+            Study Abroad Guide
             <br />
-            Go Global.
+            for Indian Students
           </h1>
           <p className="mt-2.5 text-[16px] sm:text-[17px] font-normal leading-[1.6] text-[#52627C]">
-            Discover top study destinations and find the perfect place for your future.
+            Compare destinations by tuition, living costs, scholarships, eligibility and admission requirements. Dream bigger, go global, and plan with official sources.
           </p>
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button
@@ -1664,6 +1665,29 @@ export default function StudyAbroad() {
             <ArrowRight className="h-4 w-4 shrink-0 text-[#1D6AE5] transition-transform group-hover:translate-x-1" />
           </InteractiveLinkCard>
         </div>
+      </section>
+
+      {/* STUDY ABROAD FAQS */}
+      <section id="study-abroad-faqs" className="container-content py-8 sm:py-12 border-t border-[#E3E9F2]/60">
+        <div className="max-w-2xl">
+          <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-[#1D6AE5]">
+            STUDY ABROAD FAQS
+          </p>
+          <h2 className="mt-2 text-[26px] sm:text-[32px] lg:text-[36px] font-semibold leading-[1.2] tracking-[-0.025em] text-[#0B1729]">
+            Costs, Scholarships &amp; Admission Answers
+          </h2>
+          <p className="mt-2 text-[15px] leading-[1.6] text-[#52627C]">
+            Clear answers for Indian students planning undergraduate or postgraduate study abroad.
+          </p>
+        </div>
+        <dl className="mt-5 grid gap-4 md:grid-cols-2">
+          {STUDY_ABROAD_FAQS.map((item) => (
+            <div key={item.id} className="rounded-[18px] border border-[#E3E9F2] bg-white p-5">
+              <dt className="text-[15px] font-semibold text-[#0B1729]">{item.question}</dt>
+              <dd className="mt-2 text-sm leading-6 text-[#52627C]">{item.answer}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       {/* FOOTER NOTICE */}

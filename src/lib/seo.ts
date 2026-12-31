@@ -9,6 +9,7 @@ import {
 } from "./degreeCatalog";
 import {
   NAVORA_FAQS,
+  STUDY_ABROAD_FAQS,
   buildCareerFaqs,
   buildCourseFaqs,
   buildSkillFaqs,
@@ -61,17 +62,17 @@ function fitTitle(candidates: string[], fallback: string): string {
 
 export const STATIC_PUBLIC_SEO: Record<string, RouteSeoMeta> = {
   "/": {
-    title: "NAVORA | Career Guidance, Courses & Career Paths in India",
+    title: "NAVORA | Free Career Guidance & Study Abroad for Indian Students",
     description:
-      "Explore courses, degrees and career paths with NAVORA. Get clear career guidance, compare opportunities and understand the skills needed for your next step. For students and parents across India.",
-    ogTitle: "NAVORA | Career Guidance, Courses & Career Paths in India",
+      "Free career guidance for Indian students. Explore courses after Class 10 & 12, take a career assessment, and compare study abroad costs and scholarships.",
+    ogTitle: "NAVORA | Free Career Guidance & Study Abroad for Indian Students",
     ogDescription:
-      "Explore courses, degrees and career paths with NAVORA. Get clear career guidance, compare opportunities and understand the skills needed for your next step. For students and parents across India.",
+      "Free career guidance and study abroad planning for Indian students. Explore courses, careers, assessments, costs, universities and scholarships.",
     ogType: "website",
     ogUrl: `${CANONICAL_ORIGIN}/`,
-    twitterTitle: "NAVORA | Career Guidance, Courses & Career Paths in India",
+    twitterTitle: "NAVORA | Free Career Guidance & Study Abroad for Indian Students",
     twitterDescription:
-      "Explore courses, degrees and career paths with NAVORA for students and parents across India.",
+      "Free career guidance for Indian students: explore courses after Class 10 and 12, take a career assessment, and compare study abroad options.",
     canonicalUrl: `${CANONICAL_ORIGIN}/`,
     robots: "index, follow",
   },
@@ -157,14 +158,14 @@ export const STATIC_PUBLIC_SEO: Record<string, RouteSeoMeta> = {
     robots: "index, follow",
   },
   "/study-abroad": {
-    title: "Study Abroad Guide: Costs, Visas & Scholarships | NAVORA",
-    description: `Compare ${COUNTRY_COUNT} study-abroad destinations by tuition and living costs, visa proof-of-funds rules, post-study work routes, and scholarships with official links.`,
-    ogTitle: "Study Abroad Guide: Costs, Visas & Scholarships | NAVORA",
-    ogDescription: `Compare ${COUNTRY_COUNT} global study destinations with transparent cost benchmarks, visa rules, and official government links.`,
+    title: "Study Abroad for Indian Students: Costs, Visas & Scholarships",
+    description: `Compare ${COUNTRY_COUNT} study-abroad destinations for Indian students: tuition, living costs, scholarships, eligibility, admission requirements and post-study work routes.`,
+    ogTitle: "Study Abroad for Indian Students: Costs, Visas & Scholarships",
+    ogDescription: `Compare ${COUNTRY_COUNT} study-abroad destinations by tuition, living costs, scholarships, admission requirements, visas and official government links.`,
     ogType: "website",
     ogUrl: `${CANONICAL_ORIGIN}/study-abroad`,
-    twitterTitle: "Study Abroad Guide: Costs, Visas & Scholarships | NAVORA",
-    twitterDescription: `Compare ${COUNTRY_COUNT} countries by living costs, visa funds, post-study work rights, and scholarships.`,
+    twitterTitle: "Study Abroad for Indian Students: Costs, Visas & Scholarships",
+    twitterDescription: `Compare ${COUNTRY_COUNT} countries for Indian students by cost, scholarships, admission requirements, visa funds and post-study work rights.`,
     canonicalUrl: `${CANONICAL_ORIGIN}/study-abroad`,
     robots: "index, follow",
   },
@@ -436,6 +437,7 @@ export function buildCourseDetailSeo(degree: DegreeCatalogEntry): RouteSeoMeta {
   const courseList = degree.courses.slice(0, 3).map((course) => course.name).join(", ");
   const title = fitTitle(
     [
+      `${degree.name} Courses after 12th & Careers | NAVORA`,
       `${degree.name} Courses & Career Paths | NAVORA`,
       `${degree.name} Courses & Careers | NAVORA`,
       `${degree.name} Degrees | NAVORA`,
@@ -444,8 +446,8 @@ export function buildCourseDetailSeo(degree: DegreeCatalogEntry): RouteSeoMeta {
     `${degree.name} | NAVORA`,
   );
   const coursePhrase = courseList ? ` including ${courseList}` : "";
-  const description = `Explore ${degree.name} pathways on NAVORA: ${degree.courses.length} course${degree.courses.length === 1 ? "" : "s"}${coursePhrase}, core skills, specialisations, and ${degree.jobs.length} career roles.`;
-  const socialDesc = `${degree.name}: ${degree.courses.length} course${degree.courses.length === 1 ? "" : "s"}, core skills, and ${degree.jobs.length} career paths on NAVORA.`;
+  const description = `Explore ${degree.name} courses after Class 12 on NAVORA: ${degree.courses.length} course${degree.courses.length === 1 ? "" : "s"}${coursePhrase}, core skills, specialisations, and ${degree.jobs.length} career roles.`;
+  const socialDesc = `${degree.name}: ${degree.courses.length} course${degree.courses.length === 1 ? "" : "s"} after Class 12, core skills, and ${degree.jobs.length} career paths on NAVORA.`;
 
   return {
     title,
@@ -565,7 +567,7 @@ export function buildUniversityDetailSeo(uni: UniversitySeoInput): RouteSeoMeta 
     ],
     `${uni.name} | NAVORA`,
   );
-  const description = `Explore ${uni.name} in ${uni.city}, ${uni.countryName}: verified courses, tuition fees, admission & IELTS criteria, scholarships, housing & visa context on NAVORA.`;
+  const description = `Explore ${uni.name} in ${uni.city}, ${uni.countryName} for Indian students: verified courses, tuition fees, admission & IELTS criteria, scholarships, housing & visa context on NAVORA.`;
   const socialDesc = `${uni.name} (${uni.city}, ${uni.countryName}) — verified courses, fees, scholarships, admissions & official links on NAVORA.`;
 
   return {
@@ -795,6 +797,10 @@ export function buildRouteJsonLd(meta: RouteSeoMeta): Record<string, unknown> | 
 
   if (clean === "/about") {
     graph.push(...aboutPeople());
+  }
+
+  if (clean === "/study-abroad") {
+    graph.push(faqsToJsonLd(STUDY_ABROAD_FAQS, url));
   }
 
   if (clean.startsWith("/courses/")) {

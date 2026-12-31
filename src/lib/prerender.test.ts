@@ -48,9 +48,9 @@ describe("static prerendered route HTML", () => {
 
   it("renders the homepage with updated H1, tagline, India focus, and key section links", () => {
     const html = renderPrerenderedBody("/");
-    expect(html).toContain("<h1>Find Your Direction. Build Your Future.</h1>");
+    expect(html).toContain("<h1>Free Career Guidance &amp; Study Abroad for Indian Students</h1>");
     expect(html).toContain("Your Future. Your Path. Your Next Step.");
-    expect(html).toContain("Your future is yours to choose. NAVORA helps you see the possibilities.");
+    expect(html).toContain("free and transparent for Indian students and parents");
     expect(html).toContain("India");
     expect(html).not.toMatch(/AI-powered/i);
     for (const path of [
@@ -75,7 +75,14 @@ describe("static prerendered route HTML", () => {
       expect(html).toContain(`<h1>${escapeHtml(degree.name)}</h1>`);
       expect(html).toContain("Courses &amp; Typical Durations");
       expect(html).toContain(`Career Roles Linked to ${escapeHtml(degree.name)}`);
+      expect(html).toContain(`Compare ${escapeHtml(degree.name)} with other degree families`);
+      expect(html).toContain("Which stream or subjects after Class 10 help");
     }
+    const sb = renderPrerenderedBody("/study-abroad");
+    expect(sb).toContain("<h2>Frequently asked questions</h2>");
+    expect(sb).toContain("Study Abroad Guide for Indian Students");
+    expect(sb).toContain("Are scholarships available for Indian students studying abroad?");
+    expect(sb).toContain("What are the admission requirements for Indian students?");
   });
 
   it("renders career detail content with public skill links and degree links", () => {

@@ -30,8 +30,11 @@ describe("NAVORA Technical SEO configuration", () => {
       expect(meta.description.length).toBeGreaterThan(30);
     }
     expect(STATIC_PUBLIC_SEO["/"]?.title).toBe(
-      "NAVORA | Career Guidance, Courses & Career Paths in India",
+      "NAVORA | Free Career Guidance & Study Abroad for Indian Students",
     );
+    expect(STATIC_PUBLIC_SEO["/"]?.description).toContain("Free career guidance");
+    expect(STATIC_PUBLIC_SEO["/study-abroad"]?.title).toContain("Indian Students");
+    expect(STATIC_PUBLIC_SEO["/study-abroad"]?.description).toContain("admission requirements");
     expect(STATIC_PUBLIC_SEO["/assessment"]?.description).toContain("Class 10");
     expect(STATIC_PUBLIC_SEO["/skills"]?.description).toContain(`${SKILL_PROFILES.length}`);
   });

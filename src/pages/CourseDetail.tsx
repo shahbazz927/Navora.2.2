@@ -5,6 +5,7 @@ import { AppleSectionReveal } from "../components/AppleTextReveal";
 import { InteractiveLinkCard } from "../components/InteractiveCard";
 import { Badge, EmptyState, LinkButton } from "../components/ui";
 import { trackEvent } from "../lib/analytics";
+import { DEGREE_COMPARISON_ROWS } from "../lib/comparisonTables";
 import { DEGREE_CATALOG, getDegreeCatalogBySlug } from "../lib/degreeCatalog";
 import { CONTENT_REVIEWED, buildCourseFaqs } from "../lib/faqContent";
 import { applyDocumentSeo, buildCourseDetailSeo, NOT_FOUND_SEO } from "../lib/seo";
@@ -58,9 +59,8 @@ export default function CourseDetail() {
           {degree.name}
         </h1>
         <p className="mt-3 max-w-3xl text-[16px] sm:text-[17px] font-normal leading-[1.6] text-ink-soft">
-          Explore {degree.courses.length} structured {degree.courses.length === 1 ? "course" : "courses"},
-          {" "}
-          {degree.specializations.length} specialisation areas, and {degree.jobs.length} career
+          Explore {degree.courses.length} structured {degree.courses.length === 1 ? "course" : "courses"}
+          {" "}after Class 12, {degree.specializations.length} specialisation areas, and {degree.jobs.length} career
           pathways linked to {degree.name} on NAVORA.
         </p>
 
@@ -297,6 +297,46 @@ export default function CourseDetail() {
             </div>
           ))}
         </dl>
+      </section>
+
+      <section className="mt-12 border-t border-line pt-8">
+        <h2 className="text-lg font-semibold tracking-tight text-[#0B1729]">
+          Compare {degree.name} with other degree families
+        </h2>
+        <p className="mt-1.5 text-sm text-ink-mute">
+          Compare course counts, typical durations, mapped career roles, and salary planning spans. Salary spans are planning bands from NAVORA&apos;s career library, not guarantees.
+        </p>
+        <div className="mt-4 overflow-x-auto rounded-xl border border-line">
+          <table className="w-full min-w-[720px] border-collapse text-left text-sm">
+            <caption className="sr-only">
+              Undergraduate degree families compared with {degree.name} by course count, typical duration, mapped career roles and salary planning span.
+            </caption>
+            <thead>
+              <tr className="border-b border-line bg-[#F8FAFE]">
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-mute">Degree family</th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-mute">Courses</th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-mute">Typical duration</th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-mute">Mapped careers</th>
+                <th scope="col" className="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-ink-mute">Salary planning span (INR LPA)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {DEGREE_COMPARISON_ROWS.map((row) => (
+                <tr key={row.id} className={`border-b border-line last:border-b-0 ${row.id === degree.id ? "bg-[#F5F9FF]" : ""}`}>
+                  <th scope="row" className="px-4 py-3 text-left font-semibold text-[#0B1729]">
+                    <Link to={row.path} className="hover:text-[#1466E8] hover:underline">
+                      {row.name}
+                    </Link>
+                  </th>
+                  <td className="px-4 py-3 text-ink-soft">{row.courseCount}</td>
+                  <td className="px-4 py-3 text-ink-soft">{row.durations}</td>
+                  <td className="px-4 py-3 text-ink-soft">{row.roleCount}</td>
+                  <td className="px-4 py-3 text-ink-soft">{row.salarySpan}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section className="mt-12 border-t border-line pt-8">

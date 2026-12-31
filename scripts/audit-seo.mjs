@@ -119,6 +119,11 @@ for (const [route, html] of routes.entries()) {
   }
   if (route === "/study-abroad") {
     if (!withoutScripts.includes("Compare destinations")) fail("/study-abroad: missing comparison table");
+    if (!types.includes("FAQPage")) fail("/study-abroad: missing FAQPage JSON-LD");
+    if (!withoutScripts.includes("Frequently asked questions")) fail("/study-abroad: missing visible FAQ");
+    if (!withoutScripts.includes("Study Abroad Guide for Indian Students")) {
+      fail("/study-abroad: missing Indian-student focused H1");
+    }
     const sourceLinks = (withoutScripts.match(/>Official source</g) ?? []).length;
     if (sourceLinks < 18) fail(`/study-abroad: expected 18 official source links, found ${sourceLinks}`);
   }

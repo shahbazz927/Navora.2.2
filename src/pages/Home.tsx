@@ -297,7 +297,7 @@ export default function Home() {
               </p>
 
               <h1 className="mt-1.5 text-[28px] font-semibold leading-[1.12] tracking-[-0.03em] text-[#0B1729] sm:text-[38px] lg:text-[46px] xl:text-[52px]">
-                <span>Let’s Find the Right Path for <span className="italic text-[#1466E8]">Your Future.</span></span>
+                <span>Free Career Guidance &amp; <span className="italic text-[#1466E8]">Study Abroad</span> for Indian Students</span>
               </h1>
 
               <AppleParagraph
@@ -305,7 +305,7 @@ export default function Home() {
                 delay={0.3}
                 className="mt-3 max-w-[520px] text-[13px] font-normal leading-[1.55] text-[#243958] sm:text-[15px] lg:mt-4 lg:text-[17px] lg:leading-[1.6]"
               >
-                Explore courses, careers and study abroad opportunities to decide what comes next.
+                Explore courses after Class 10 and 12, careers and study abroad opportunities with free, transparent guidance built for Indian students and parents.
               </AppleParagraph>
 
               {/* CTA Buttons */}
